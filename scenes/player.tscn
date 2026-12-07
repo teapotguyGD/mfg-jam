@@ -2,17 +2,23 @@
 
 [ext_resource type="Texture2D" uid="uid://cnyateoyxgk1n" path="res://assets/sprites/test guy.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://dw3m7qlt2q0xk" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://bmnw47v45qhlr" path="res://assets/sprites/fuel numbers/11_fuel numbers.png" id="2_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://clcrjs8q26sr8" path="res://assets/sprites/player/IMG_0506.png" id="2_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://bmgbd1myje3cc" path="res://assets/sprites/player/IMG_0507.png" id="3_fjrip"]
+[ext_resource type="Texture2D" uid="uid://b18838ugpprvw" path="res://assets/sprites/fan.png" id="3_jej6c"]
 [ext_resource type="Texture2D" uid="uid://c4sc8w7pp1o3v" path="res://assets/sprites/player/IMG_0508.png" id="4_smehm"]
 [ext_resource type="Texture2D" uid="uid://c7vcyavgo6810" path="res://assets/sprites/player/IMG_0514.png" id="5_ur7pv"]
 [ext_resource type="Texture2D" uid="uid://3hgrqbc2x63c" path="res://assets/sprites/player/IMG_0516.png" id="6_y4r1p"]
+[ext_resource type="Script" uid="uid://nvprbm8llyfj" path="res://scripts/animated_sprite_2d.gd" id="8_smehm"]
+[ext_resource type="Texture2D" uid="uid://b378bqvrfsq7n" path="res://assets/sprites/fuel meter.png" id="9_jej6c"]
+[ext_resource type="Texture2D" uid="uid://by8alafns8ovt" path="res://assets/sprites/fish1.png" id="10_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://bojfetvfvcgep" path="res://assets/sprites/stickyWall.png" id="11_oprun"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qyj8n"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_3vyb7")
+"texture": ExtResource("2_3v2ag")
 }],
 "loop": 1,
 "name": &"dive",
@@ -20,7 +26,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_3vyb7")
+"texture": ExtResource("3_jej6c")
 }],
 "loop": 1,
 "name": &"fall",
@@ -48,18 +54,18 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_3vyb7")
+"texture": ExtResource("9_jej6c")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"into dive",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_3vyb7")
+"texture": ExtResource("10_f1ej7")
 }],
 "loop": 1,
-"name": &"jump",
+"name": &"run",
 "speed": 5.0
 }, {
 "frames": [{
@@ -67,7 +73,7 @@ animations = [{
 "texture": ExtResource("1_3vyb7")
 }],
 "loop": 1,
-"name": &"run",
+"name": &"up",
 "speed": 5.0
 }, {
 "frames": [{
@@ -80,7 +86,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_3vyb7")
+"texture": ExtResource("11_oprun")
 }],
 "loop": 1,
 "name": &"wall hang",
@@ -98,8 +104,9 @@ script = ExtResource("1_g2els")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1080412441]
 scale = Vector2(0.05, 0.05)
 sprite_frames = SubResource("SpriteFrames_qyj8n")
-animation = &"wall hang"
+animation = &"fall"
 autoplay = "idle"
+script = ExtResource("8_smehm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1683125721]
 shape = SubResource("CapsuleShape2D_qyj8n")

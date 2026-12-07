@@ -30,6 +30,7 @@ var endingDive = false
 var maxDiveSpeed = 1000
 
 var gravity = true # apply gravity or not
+var canIdle = true
 
 var inputlock = false
 func _physics_process(delta: float) -> void:
@@ -45,24 +46,32 @@ func _physics_process(delta: float) -> void:
 	elif not is_on_floor():
 		stable = false
 	
+	if not stable and not diving and not sticky and gravity:
+		animated_sprite.play("fall") # play fall anim
+	
 	var speed = BASE_SPEED + (50 * (intensity.get_meta("value", null) - 1)) # gets speed this frame
 	if sticky: # stop movement while on sticky wall
 		velocity.y = move_toward(velocity.y, 0, speed)
+		animated_sprite.play("wall hang")
 	
 	var dive = Input.is_action_pressed("dive")
 	if dive and not diveDB and not stable and not sticky and not diving: # checks if you can dive and want to
 		diveDB = true
 		inputlock = true
 		gravity = false
-		pass # play into dive animation
-		pass # queue diving loop animation
+		canIdle = false
+		animated_sprite.play("into dive") # play into dive animation
+		animated_sprite.animation_finished.connect(func(): diving = true, CONNECT_ONE_SHOT) # queue diving loop animation, CONNECT_ONE_SHOT removes the connection after being fired once
 		
 		velocity = Vector2.ZERO # stall the player in place
-		await get_tree().create_timer(0.05).timeout
-		diving = true
+		#await get_tree().create_timer(0.05).timeout
+		#diving = true
 	
 	if not stable and gravity: # apply gravity
 		velocity += get_gravity() * delta * GRAVITY_MODIFIER
+		
+	var direction := Input.get_axis("left", "right") # get input axis
+	if direction == 0 and not sticky and canIdle and stable: animated_sprite.play("idle")
 	
 	if diving: # physics loop mid-dive
 		if stable:
@@ -72,11 +81,13 @@ func _physics_process(delta: float) -> void:
 				velocity = Vector2.ZERO
 				await get_tree().create_timer(0.2).timeout # slight pause to show impact better
 				diving = false
+				canIdle = true
 				endingDive = false
 				inputlock = false
 				gravity = true
 				diveCD()
 		else: # dive velocity modifications
+			animated_sprite.play("dive")
 			velocity.x += DIVE_STRENGTH * delta * lastDir
 			velocity.y += DIVE_STRENGTH * delta
 			
@@ -88,28 +99,39 @@ func _physics_process(delta: float) -> void:
 		if sticky: # extra velocity modifications if jumping off a sticky wall
 			runStickyBuffer()
 			lastFrameSticky = false
-			var direction = sign(global_position.x - currentStickyPos.x) # sign() returns -1 or 1 based on the difference
-			velocity.x = direction * (speed * 1.2)
+			var dir = sign(global_position.x - currentStickyPos.x) # sign() returns -1 or 1 based on the difference
+			velocity.x = dir * (speed * 1.2)
 			velocity.y = JUMP_VELOCITY * 1.25
 		else: # normal jump velocity modifications
 			velocity.y = JUMP_VELOCITY
 	
-	if not sticky and not diving and not inputlock: # only run this if you arent on a sticky wall / diving
-		var direction := Input.get_axis("left", "right") # get input axis
-		if direction == 1:
-			animated_sprite.flip_h = false
-		elif direction == -1: animated_sprite.flip_h = true
-		
-		if direction != 0:
-			lastDir = direction
-		var wind = fanDir * FAN_STRENGTH if fanned else Vector2.ZERO # account for fan interference
-		var accel = speed * 2.5 if fanned else speed * 5 # make fan alter acceleration
-		velocity.x = move_toward(velocity.x, direction * speed + wind.x, accel * delta)
-		
-		if fanned and fanDir.y != 0: # causes bobbing at the top of vertical fans, only applies if its vertical
-			velocity.y = move_toward(velocity.y, 0, 2500 * delta) # shrink vertical velocity
-			velocity.y += wind.y * 20 * delta
-			velocity.y = max(velocity.y, -1000) # cap vertical velocity so you dont go flying into space
+	
+	var movementVelocityX = 0
+	var windVelocity = Vector2.ZERO
+	if not diving and not sticky: # wind calculations
+		pass # wind calc
+		pass # movement calc
+		pass # add velocities
+		if not inputlock: # only run this if you arent on a sticky wall / diving
+			if direction == 1:
+				animated_sprite.flip_h = false
+			elif direction == -1: animated_sprite.flip_h = true
+			
+			if direction != 0:
+				lastDir = direction
+				if stable: animated_sprite.play("run" if speed > 600 else "walk") # play walk/run animation based on speed
+			
+			
+			
+			var wind = fanDir * FAN_STRENGTH if fanned else Vector2.ZERO # account for fan interference
+			var accel = speed * 2.5 if fanned else speed * 5 # make fan alter acceleration
+			velocity.x = move_toward(velocity.x, direction * speed + wind.x, accel * delta)
+			
+			if fanned and fanDir.y != 0: # causes bobbing at the top of vertical fans, only applies if its vertical
+				velocity.y = move_toward(velocity.y, 0, 2500 * delta) # shrink vertical velocity
+				velocity.y += wind.y * 20 * delta
+				velocity.y = max(velocity.y, -1000) # cap vertical velocity so you dont go flying into space
+	
 	move_and_slide()
 	
 	sticky = false
