@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b83wosbqnfhik"]
+
+[ext_resource type="Texture2D" uid="uid://b18838ugpprvw" path="res://assets/sprites/fan.png" id="1_p64dw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wfjue"]
+size = Vector2(565, 120)
+
+[node name="fan" type="Sprite2D" unique_id=97791985]
+texture = ExtResource("1_p64dw")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=396056774]
+metadata/fan = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=71691761]
+position = Vector2(282.5, 0)
+shape = SubResource("RectangleShape2D_wfjue")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1406723214]
+amount = 100
+lifetime = 2.0
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(1, 64)
+spread = 0.0
+gravity = Vector2(100, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+linear_accel_max = 100.0

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cp0o6jpqp6po1"]
+
+[ext_resource type="Texture2D" uid="uid://cnyateoyxgk1n" path="res://assets/sprites/test guy.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://dw3m7qlt2q0xk" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qyj8n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3vyb7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qyj8n"]
+radius = 24.0
+height = 116.0
+
+[node name="player" type="CharacterBody2D" unique_id=252006706]
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1080412441]
+sprite_frames = SubResource("SpriteFrames_qyj8n")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1683125721]
+shape = SubResource("CapsuleShape2D_qyj8n")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1502651863]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=213653422]
+shape = SubResource("CapsuleShape2D_qyj8n")
+debug_color = Color(1, 0.002440951, 0.09451675, 0.41960785)
