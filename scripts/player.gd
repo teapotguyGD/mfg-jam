@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 @onready var intensity: Control = $"../CanvasLayer/intensity"
 @onready var hitbox: Area2D = $hitbox
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 const BASE_SPEED = 500.0
 const JUMP_VELOCITY = -700.0
@@ -13,6 +14,7 @@ const DIVE_STRENGTH = 10000
 
 var currentStickyPos
 var stable = false
+var sticky = false
 var lastFrameSticky = false
 var canStick = true # if off, not pressing anything doesnt diminish velocity
 var stickyBuffer = 0.2
@@ -38,17 +40,17 @@ func _physics_process(delta: float) -> void:
 			fanned = true
 			fanDir = fan.global_position.direction_to(fan.get_node("Area2D").get_node("CollisionShape2D").global_position).normalized()
 	
-	if is_on_floor() or lastFrameSticky: # checks and sets stable property
+	if is_on_floor() or sticky: # checks and sets stable property
 		stable = true
 	elif not is_on_floor():
 		stable = false
 	
 	var speed = BASE_SPEED + (50 * (intensity.get_meta("value", null) - 1)) # gets speed this frame
-	if lastFrameSticky: # stop movement while on sticky wall
+	if sticky: # stop movement while on sticky wall
 		velocity.y = move_toward(velocity.y, 0, speed)
 	
 	var dive = Input.is_action_pressed("dive")
-	if dive and not diveDB and not stable and not lastFrameSticky and not diving: # checks if you can dive and want to
+	if dive and not diveDB and not stable and not sticky and not diving: # checks if you can dive and want to
 		diveDB = true
 		inputlock = true
 		gravity = false
@@ -83,16 +85,21 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_pressed("jump") and stable and not inputlock: # process jump action
 		print("jump")
-		if lastFrameSticky: # extra velocity modifications if jumping off a sticky wall
+		if sticky: # extra velocity modifications if jumping off a sticky wall
 			runStickyBuffer()
+			lastFrameSticky = false
 			var direction = sign(global_position.x - currentStickyPos.x) # sign() returns -1 or 1 based on the difference
 			velocity.x = direction * (speed * 1.2)
 			velocity.y = JUMP_VELOCITY * 1.25
 		else: # normal jump velocity modifications
 			velocity.y = JUMP_VELOCITY
 	
-	if not lastFrameSticky and not diving and not inputlock: # only run this if you arent on a sticky wall / diving
+	if not sticky and not diving and not inputlock: # only run this if you arent on a sticky wall / diving
 		var direction := Input.get_axis("left", "right") # get input axis
+		if direction == 1:
+			animated_sprite.flip_h = false
+		elif direction == -1: animated_sprite.flip_h = true
+		
 		if direction != 0:
 			lastDir = direction
 		var wind = fanDir * FAN_STRENGTH if fanned else Vector2.ZERO # account for fan interference
@@ -105,7 +112,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = max(velocity.y, -1000) # cap vertical velocity so you dont go flying into space
 	move_and_slide()
 	
-	lastFrameSticky = false
+	sticky = false
 	for i in get_slide_collision_count(): # checks if you're on a sticky wall
 		var collision = get_slide_collision(i)
 		var collider = collision.get_collider()
@@ -114,8 +121,11 @@ func _physics_process(delta: float) -> void:
 			var tile_coordinates = collider.local_to_map(collider.to_local(hitPos))
 			var tileData = collider.get_cell_tile_data(tile_coordinates)
 			if tileData:
-				var sticky = tileData.get_custom_data("sticky")
-				if sticky and canStick:
+				var isSticky = tileData.get_custom_data("sticky")
+				if isSticky and canStick:
+					sticky = true
+					if not lastFrameSticky:
+						animated_sprite.flip_h = !animated_sprite.flip_h
 					lastFrameSticky = true
 					currentStickyPos = collider.to_global(collider.map_to_local(tile_coordinates))
 					print("sticky")
