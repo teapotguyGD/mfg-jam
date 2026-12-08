@@ -1,16 +1,17 @@
 extends CharacterBody2D
 
-# you need to separate fan interference and l/r movement so that even if you cant move l/r, fans still push you, yes this IS a bug. FIX IT!!!
-
 @onready var intensity: Control = $"../CanvasLayer/intensity"
 @onready var hitbox: Area2D = $hitbox
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 const BASE_SPEED = 500.0
 const JUMP_VELOCITY = -700.0
 const GRAVITY_MODIFIER = 2
 const FAN_STRENGTH = 400
 const DIVE_STRENGTH = 10000
+
+signal takeDamage
 
 var currentStickyPos
 var stable = false
@@ -28,18 +29,36 @@ var diveDB = false
 var diving = false
 var endingDive = false
 var maxDiveSpeed = 1000
+var endDive = false
 
 var gravity = true # apply gravity or not
 var canIdle = true
 
+var invincible = false
+var iFrames = 1 # seconds
+
 var inputlock = false
 func _physics_process(delta: float) -> void:
+	endDive = false
 	fanned = false
-	for area in hitbox.get_overlapping_areas(): # whole block just checks if you're in a fan
+	for area in hitbox.get_overlapping_areas(): # whole block just checks if you're in a fan or dive orb
 		if area.get_meta("fan", false) == true:
 			var fan = area.get_parent()
 			fanned = true
 			fanDir = fan.global_position.direction_to(fan.get_node("Area2D").get_node("CollisionShape2D").global_position).normalized()
+		elif area.get_meta("diveOrb", false) == true and diving:
+			endDive = true
+		
+		if area.get_meta("damage", 58008) != 58008 and not invincible: # hahaha funny number
+			print("HIT BY: ", area.get_path(), " | monitorable=", area.monitorable, " | shape_disabled=", area.get_child(0).disabled)
+			invincible = true
+			animation_player.play("iframes")
+			(func(): # runs independently, allowing you to continue without worrying about the await timer
+				await get_tree().create_timer(iFrames).timeout
+				invincible = false
+				animation_player.stop()
+			).call()
+			takeDamage.emit(area.get_meta("damage", null))
 	
 	if is_on_floor() or sticky: # checks and sets stable property
 		stable = true
@@ -61,11 +80,9 @@ func _physics_process(delta: float) -> void:
 		gravity = false
 		canIdle = false
 		animated_sprite.play("into dive") # play into dive animation
-		animated_sprite.animation_finished.connect(func(): diving = true, CONNECT_ONE_SHOT) # queue diving loop animation, CONNECT_ONE_SHOT removes the connection after being fired once
+		animated_sprite.animation_finished.connect(func(): diving = true; set_meta("diving", true), CONNECT_ONE_SHOT) # queue diving loop animation, CONNECT_ONE_SHOT removes the connection after being fired once
 		
 		velocity = Vector2.ZERO # stall the player in place
-		#await get_tree().create_timer(0.05).timeout
-		#diving = true
 	
 	if not stable and gravity: # apply gravity
 		velocity += get_gravity() * delta * GRAVITY_MODIFIER
@@ -74,19 +91,26 @@ func _physics_process(delta: float) -> void:
 	if direction == 0 and not sticky and canIdle and stable: animated_sprite.play("idle")
 	
 	if diving: # physics loop mid-dive
-		if stable:
+		if stable or endDive:
 			if not endingDive: # nested conditional so it doesnt accidentally fall into the else block
 				print("end dive")
 				endingDive = true
-				velocity = Vector2.ZERO
-				await get_tree().create_timer(0.2).timeout # slight pause to show impact better
+				if endDive:
+					velocity.x = lastDir * (speed * 1.5)
+					velocity.y = JUMP_VELOCITY * 1.3
+				else: velocity = Vector2.ZERO
+				if not endDive: await get_tree().create_timer(0.2).timeout # slight pause to show impact better
 				diving = false
+				(func():
+					await get_tree().create_timer(0.2 if endDive else 0.01).timeout
+					set_meta("diving", false)
+				).call()
 				canIdle = true
 				endingDive = false
 				inputlock = false
 				gravity = true
-				diveCD()
-		else: # dive velocity modifications
+				diveCD(0.25 if endDive else 0.5)
+		elif not endingDive: # dive velocity modifications
 			animated_sprite.play("dive")
 			velocity.x += DIVE_STRENGTH * delta * lastDir
 			velocity.y += DIVE_STRENGTH * delta
@@ -106,13 +130,16 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP_VELOCITY
 	
 	
-	var movementVelocityX = 0
 	var windVelocity = Vector2.ZERO
 	if not diving and not sticky: # wind calculations
-		pass # wind calc
-		pass # movement calc
-		pass # add velocities
-		if not inputlock: # only run this if you arent on a sticky wall / diving
+		if fanned:
+			windVelocity = fanDir * FAN_STRENGTH
+			if fanDir.y != 0:
+				velocity.y = move_toward(velocity.y, 0, 2500 * delta) # shrink vertical velocity
+				velocity.y += windVelocity.y * 20 * delta
+				velocity.y = max(velocity.y, -1000) # cap vertical velocity so you dont go flying into space
+		
+		if not inputlock:
 			if direction == 1:
 				animated_sprite.flip_h = false
 			elif direction == -1: animated_sprite.flip_h = true
@@ -121,16 +148,10 @@ func _physics_process(delta: float) -> void:
 				lastDir = direction
 				if stable: animated_sprite.play("run" if speed > 600 else "walk") # play walk/run animation based on speed
 			
-			
-			
-			var wind = fanDir * FAN_STRENGTH if fanned else Vector2.ZERO # account for fan interference
 			var accel = speed * 2.5 if fanned else speed * 5 # make fan alter acceleration
-			velocity.x = move_toward(velocity.x, direction * speed + wind.x, accel * delta)
-			
-			if fanned and fanDir.y != 0: # causes bobbing at the top of vertical fans, only applies if its vertical
-				velocity.y = move_toward(velocity.y, 0, 2500 * delta) # shrink vertical velocity
-				velocity.y += wind.y * 20 * delta
-				velocity.y = max(velocity.y, -1000) # cap vertical velocity so you dont go flying into space
+			velocity.x = move_toward(velocity.x, direction * speed + windVelocity.x, accel * delta)
+		else:
+			velocity.x = move_toward(velocity.x, windVelocity.x, 2.5 * delta)
 	
 	move_and_slide()
 	
@@ -158,6 +179,6 @@ func runStickyBuffer(): # makes it so after leaving a sticky wall you can't re-s
 	await get_tree().create_timer(stickyBuffer).timeout
 	canStick = true
 
-func diveCD():
-	await get_tree().create_timer(0.5).timeout
+func diveCD(time):
+	await get_tree().create_timer(time).timeout
 	diveDB = false
