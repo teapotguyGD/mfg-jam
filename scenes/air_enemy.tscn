@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://coyam2khqio4s"]
+
+[ext_resource type="Script" uid="uid://c5k822r5vjywy" path="res://scripts/air_enemy.gd" id="1_1wa4j"]
+[ext_resource type="Texture2D" uid="uid://by8alafns8ovt" path="res://assets/sprites/fish1.png" id="1_m22n2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qyj8n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_m22n2")
+}],
+"loop": 1,
+"name": &"float",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wfjue"]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qyj8n"]
+radius = 36.124783
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hsylt"]
+radius = 32.06244
+
+[node name="air_enemy" type="CharacterBody2D" unique_id=1836634869]
+script = ExtResource("1_1wa4j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=70926320]
+modulate = Color(0, 1, 0, 1)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_qyj8n")
+animation = &"float"
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=2115489010]
+shape = SubResource("CircleShape2D_wfjue")
+debug_color = Color(0, 0, 0, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=77742030]
+
+[node name="htibox" type="Area2D" parent="." unique_id=731854388]
+metadata/damage = 40
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="htibox" unique_id=141047132]
+shape = SubResource("CircleShape2D_qyj8n")
+debug_color = Color(0.9416121, 0.23374704, 0.17698544, 0.41960785)
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1577426768]
+metadata/diveOrb = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1126142070]
+shape = SubResource("CircleShape2D_hsylt")

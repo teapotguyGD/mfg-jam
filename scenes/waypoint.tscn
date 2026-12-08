@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bapk7itxtcj1p"]
+
+[ext_resource type="Texture2D" uid="uid://bojfetvfvcgep" path="res://assets/sprites/stickyWall.png" id="1_omn23"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qyj8n"]
+
+[node name="waypoint" type="Sprite2D" unique_id=1187753012]
+modulate = Color(0.28608918, 0.90516436, 1, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_omn23")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1746756825]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1826824580]
+shape = SubResource("CircleShape2D_qyj8n")

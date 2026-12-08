@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://b83wosbqnfhik" path="res://scenes/fan.tscn" id="10_vtaks"]
 [ext_resource type="PackedScene" uid="uid://ctn0nj6keaswa" path="res://scenes/dive_orb.tscn" id="11_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://b02i6tuycjkui" path="res://scenes/ground_enemy.tscn" id="12_dinhu"]
+[ext_resource type="PackedScene" uid="uid://bapk7itxtcj1p" path="res://scenes/waypoint.tscn" id="13_trtic"]
+[ext_resource type="PackedScene" uid="uid://coyam2khqio4s" path="res://scenes/air_enemy.tscn" id="14_ir15t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("1_uwrxv")
@@ -250,6 +252,7 @@ tile_map_data = PackedByteArray("AAD9/wMABgAAAAAAAAD+/wMABgAAAAAAAAD//wMABgAAAAA
 tile_set = SubResource("TileSet_qyj8n")
 
 [node name="player" parent="." unique_id=252006706 instance=ExtResource("2_yqjtg")]
+unique_name_in_owner = true
 position = Vector2(0, 116)
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=2080167908]
@@ -362,8 +365,29 @@ scale = Vector2(1, 1.0040809)
 position = Vector2(-185, -263)
 scale = Vector2(1, 1.0040809)
 
-[node name="groundEnemy" parent="." unique_id=1215999808 instance=ExtResource("12_dinhu")]
-position = Vector2(1601, -96.60577)
+[node name="Waypoints" type="Node" parent="currentStage" unique_id=1010786836]
+
+[node name="waypoint" parent="currentStage/Waypoints" unique_id=1187753012 instance=ExtResource("13_trtic")]
+position = Vector2(229, -524)
+scale = Vector2(0.5, 0.50204045)
+
+[node name="waypoint2" parent="currentStage/Waypoints" unique_id=522300497 instance=ExtResource("13_trtic")]
+position = Vector2(701, -428)
+scale = Vector2(0.5, 0.50204045)
+
+[node name="waypoint3" parent="currentStage/Waypoints" unique_id=88204170 instance=ExtResource("13_trtic")]
+position = Vector2(517, -711)
+scale = Vector2(0.5, 0.50204045)
+
+[node name="Enemies" type="Node" parent="currentStage" unique_id=2038886885]
+
+[node name="groundEnemy" parent="currentStage/Enemies" unique_id=1215999808 instance=ExtResource("12_dinhu")]
+position = Vector2(1601, -97.00001)
+scale = Vector2(1, 1.0040809)
+
+[node name="air_enemy" parent="currentStage/Enemies" unique_id=1836634869 instance=ExtResource("14_ir15t")]
+position = Vector2(227, -732)
+scale = Vector2(1, 1.0040809)
 
 [connection signal="energyDrinkCollected" from="." to="CanvasLayer/energyMeter" method="_on_game_energy_drink_collected"]
 [connection signal="energyDrinkCollected" from="." to="CanvasLayer/intensity" method="_on_game_energy_drink_collected"]
