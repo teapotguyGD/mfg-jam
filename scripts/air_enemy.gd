@@ -1,36 +1,63 @@
 extends CharacterBody2D
 
 @onready var player: CharacterBody2D = %player
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var hitbox: CollisionShape2D = $hitbox/CollisionShape2D
+@onready var hurtbox: Area2D = $hurtbox
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-const SPEED = 100.0
-const AGGRO_DISTANCE = 150
+const SPEED = 250.0
+const ATTACK_SPEED = 500 # speed of the attack dash
+const AGGRO_DISTANCE = 300
+const ATTACK_CD = 5
+const STUN_TIME = 1.5
+const ATTACK_MAX_TIME = 2
 
 var waypoints = []
 var viableWaypoints = []
 var chosenWaypoint = null
-var movingToWaypoint = false
 var attacking = false
+var attackDB = false
+var hitGround = false
+var attackDirection = null
+var repositioning = false
+var natrualEndedAttack = false
+
+var health = 1
+var invincible = false
+var iFrames = 0.5 # in seconds
+var dead = false
 
 func _ready() -> void:
 	for waypoint in get_parent().get_parent().get_node("Waypoints").get_children(): # assumes a specific structure, with waypoints being in their node on the same level as the enemies node where this enemy lies
 		waypoints.append(waypoint)
 	get_next_waypoint() # start patrolling
 
-func _physics_process(delta: float) -> void:
-	#if not movingToWaypoint: get_next_waypoint()
+func _physics_process(_delta: float) -> void:
+	if dead: return
+	
+	aggro_check()
 	
 	velocity = Vector2.ZERO # dont move unless moving towards a waypoint
-	if chosenWaypoint != null: # only move if you have a target to go to
-		print(chosenWaypoint)
+	if chosenWaypoint != null and not attacking and not repositioning: # only move if you have a target to go to
 		if global_position.distance_to(chosenWaypoint.global_position) <= 5: # move to next waypoint if close enough to the current target
 			get_next_waypoint()
+			if chosenWaypoint == null: return
 		
-		var direction = global_position.direction_to(chosenWaypoint).normalized()
+		var direction = global_position.direction_to(chosenWaypoint.global_position).normalized()
 		velocity = direction * SPEED
+		animated_sprite.play("float")
+	if chosenWaypoint == null and not attacking and not repositioning:
+		get_next_waypoint()
+	
+	if attacking and attackDirection != null:
+		velocity = attackDirection * ATTACK_SPEED
 	
 	move_and_slide()
+	if attacking and get_slide_collision_count() > 0:
+		hitGround = true
 
-func get_next_waypoint():
+func get_next_waypoint(): # can select waypoint its already at, not neccessarily too bad yet
 	chosenWaypoint = null
 	viableWaypoints.clear()
 	
@@ -42,13 +69,13 @@ func get_next_waypoint():
 		raycast.exclude = [self]
 		
 		var results = space_state.intersect_ray(raycast)
-		if results.size() > 0:
+		if results.is_empty():
 			print("hit")
-			if results.collider == waypoint:
-				viableWaypoints.append(waypoint)
+			viableWaypoints.append(waypoint)
 	
-	chosenWaypoint = viableWaypoints.pick_random()
-	#patrol_waypoint()
+	if viableWaypoints.size() > 0:
+		chosenWaypoint = viableWaypoints.pick_random()
+	else: reposition()
 
 func patrol_waypoint():
 	var direction = global_position.direction_to(chosenWaypoint).normalized()
@@ -56,16 +83,76 @@ func patrol_waypoint():
 
 func aggro_check():
 	var space_state = get_world_2d().direct_space_state
-	var raycast = PhysicsRayQueryParameters2D.create(global_position, player.global_position.normalized() * AGGRO_DISTANCE)
+	var targetPos = global_position + global_position.direction_to(player.global_position).normalized() * AGGRO_DISTANCE
+	var raycast = PhysicsRayQueryParameters2D.create(global_position, targetPos)
 	raycast.collide_with_bodies = true
-	raycast.collision_mask = 1
+	raycast.collision_mask = (1 << 0) | (1 << 1) # 1, 2
 	raycast.exclude = [self]
 	
 	var results = space_state.intersect_ray(raycast)
 	if results.size() > 0:
-		if results.collider == player:
+		if results.collider == player and not attackDB and not repositioning:
 			attack()
 
 func attack():
+	attackDB = true
 	attacking = true
-	# other attacking stuff
+	
+	animated_sprite.play("windup")
+	await animated_sprite.animation_finished
+	if repositioning: attacking = false; attackDB = false; return
+	if not dead: hitbox.set_deferred("disabled", false)
+	animated_sprite.play("drill")
+	
+	attackDirection = global_position.direction_to(player.global_position).normalized()
+	
+	hitGround = false
+	natrualEndedAttack = false
+	(func():
+		await get_tree().create_timer(ATTACK_MAX_TIME).timeout
+		natrualEndedAttack = true
+	).call()
+	
+	while not hitGround and not natrualEndedAttack: await get_tree().process_frame # wait until hitGround is true
+	# hit ground stuff
+	animated_sprite.play("stunned")
+	attackDirection = null
+	hitbox.set_deferred("disabled", true)
+	if not natrualEndedAttack: await get_tree().create_timer(STUN_TIME).timeout # only stun if it hits the ground
+	print("can move again")
+	attacking = false
+	
+	(func(): # keep at the end of this function, after the attack ends
+		await get_tree().create_timer(ATTACK_CD).timeout
+		attackDB = false
+	).call()
+
+func _on_hurtbox_body_entered(body: Node2D) -> void:
+	print("body entered")
+	if body.name == "player" and body.get_meta("diving", false) == true:
+		health -= 1
+		print("ow")
+		
+		invincible = true
+		(func(): # runs independently, allowing you to continue without worrying about the await timer
+			await get_tree().create_timer(iFrames).timeout
+			invincible = false
+		).call()
+		
+		if health <= 0: die(); return
+		animation_player.play("hurt")
+
+func die():
+	dead = true
+	animation_player.play("death")
+	animated_sprite.play("death")
+
+func reposition():
+	animated_sprite.play("float")
+	repositioning = true
+	animation_player.play("reposition") # animation does hitbox/hurtbox disable changing on itself
+	await animation_player.animation_finished
+	global_position = waypoints.pick_random().global_position
+	animation_player.play("reappear") # animation does hitbox/hurtbox disable changing on itself
+	await animation_player.animation_finished
+	repositioning = false

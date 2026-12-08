@@ -10,6 +10,8 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_omn23")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1746756825]
+collision_layer = 4
+collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1826824580]
 shape = SubResource("CircleShape2D_qyj8n")

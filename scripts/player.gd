@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var hitbox: Area2D = $hitbox
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var hurt_animator: AnimationPlayer = $hurtAnimator
 
 const BASE_SPEED = 500.0
 const JUMP_VELOCITY = -700.0
@@ -35,7 +36,9 @@ var gravity = true # apply gravity or not
 var canIdle = true
 
 var invincible = false
-var iFrames = 1 # seconds
+var iFrames = 1.5 # seconds
+
+var jumping = false
 
 var inputlock = false
 func _physics_process(delta: float) -> void:
@@ -49,29 +52,22 @@ func _physics_process(delta: float) -> void:
 		elif area.get_meta("diveOrb", false) == true and diving:
 			endDive = true
 		
-		if area.get_meta("damage", 58008) != 58008 and not invincible: # hahaha funny number
-			print("HIT BY: ", area.get_path(), " | monitorable=", area.monitorable, " | shape_disabled=", area.get_child(0).disabled)
-			invincible = true
-			animation_player.play("iframes")
-			(func(): # runs independently, allowing you to continue without worrying about the await timer
-				await get_tree().create_timer(iFrames).timeout
-				invincible = false
-				animation_player.stop()
-			).call()
-			takeDamage.emit(area.get_meta("damage", null))
+		if area.get_meta("damage", 58008) != 58008: # hahaha funny number
+			hurt(area.get_meta("damage"), iFrames)
 	
 	if is_on_floor() or sticky: # checks and sets stable property
 		stable = true
 	elif not is_on_floor():
 		stable = false
 	
-	if not stable and not diving and not sticky and gravity:
+	if not stable and not diving and not sticky and gravity and not jumping:
 		animated_sprite.play("fall") # play fall anim
 	
 	var speed = BASE_SPEED + (50 * (intensity.get_meta("value", null) - 1)) # gets speed this frame
 	if sticky: # stop movement while on sticky wall
 		velocity.y = move_toward(velocity.y, 0, speed)
 		animated_sprite.play("wall hang")
+		jumping = false
 	
 	var dive = Input.is_action_pressed("dive")
 	if dive and not diveDB and not stable and not sticky and not diving: # checks if you can dive and want to
@@ -127,6 +123,13 @@ func _physics_process(delta: float) -> void:
 			velocity.x = dir * (speed * 1.2)
 			velocity.y = JUMP_VELOCITY * 1.25
 		else: # normal jump velocity modifications
+			jumping = true
+			animated_sprite.play("jump")
+			(func():
+				#await get_tree().create_timer(0.2).timeout
+				await animated_sprite.animation_finished
+				jumping = false
+			).call()
 			velocity.y = JUMP_VELOCITY
 	
 	
@@ -146,7 +149,7 @@ func _physics_process(delta: float) -> void:
 			
 			if direction != 0:
 				lastDir = direction
-				if stable: animated_sprite.play("run" if speed > 600 else "walk") # play walk/run animation based on speed
+				if stable and not jumping: animated_sprite.play("run" if speed > 600 else "walk") # play walk/run animation based on speed
 			
 			var accel = speed * 2.5 if fanned else speed * 5 # make fan alter acceleration
 			velocity.x = move_toward(velocity.x, direction * speed + windVelocity.x, accel * delta)
@@ -172,7 +175,9 @@ func _physics_process(delta: float) -> void:
 					lastFrameSticky = true
 					currentStickyPos = collider.to_global(collider.map_to_local(tile_coordinates))
 					print("sticky")
-					break
+				var dealsDamage = tileData.get_custom_data("damage")
+				if dealsDamage and dealsDamage > 0:
+					hurt(dealsDamage, iFrames)
 
 func runStickyBuffer(): # makes it so after leaving a sticky wall you can't re-stick for a brief moment
 	canStick = false
@@ -182,3 +187,18 @@ func runStickyBuffer(): # makes it so after leaving a sticky wall you can't re-s
 func diveCD(time):
 	await get_tree().create_timer(time).timeout
 	diveDB = false
+
+func hurt(damage, iTime):
+	if invincible: return
+	invincible = true
+	animation_player.play("iframes")
+	(func(): # runs independently, allowing you to continue without worrying about the await timer
+		await get_tree().create_timer(iTime).timeout
+		invincible = false
+		animation_player.stop()
+	).call()
+	takeDamage.emit(damage)
+	hurt_animator.play("hurt")
+	#Engine.time_scale = 0.01
+	#await get_tree().create_timer(0.1, true, false, true).timeout # 4th argument makes it ignore time scale, 2nd and 3rd are just to get to the 4th
+	#Engine.time_scale = 1

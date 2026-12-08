@@ -22,7 +22,7 @@ var attackDB = false
 
 var health = 2
 var invincible = false
-var iFrames = 1 # in seconds
+var iFrames = 0.5 # in seconds
 var dead = false
 
 func _physics_process(delta: float) -> void:
