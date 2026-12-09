@@ -42,7 +42,8 @@ func updateUI():
 	else: # 0-1
 		pass
 
-func _on_game_next_stage() -> void:
+
+func _on_game_stage_start() -> void:
 	value = 1
 	set_meta("value", 1)
 	updateUI()

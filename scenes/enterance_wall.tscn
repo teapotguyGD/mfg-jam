@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ya7jaqktkibf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3omev"]
+
+[node name="enteranceWall" type="StaticBody2D" unique_id=883248821]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=719515974]
+shape = SubResource("RectangleShape2D_3omev")
+disabled = true

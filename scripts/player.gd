@@ -48,6 +48,8 @@ func _ready() -> void:
 	add_to_group("player")
 
 func _physics_process(delta: float) -> void:
+	var speed = BASE_SPEED + (50 * (intensity.get_meta("value", null) - 1)) # gets speed this frame
+	
 	endDive = false
 	fanned = false
 	for area in hitbox.get_overlapping_areas(): # whole block just checks if you're in a fan or dive orb
@@ -71,7 +73,15 @@ func _physics_process(delta: float) -> void:
 	if not stable and not diving and not sticky and gravity and not jumping:
 		animated_sprite.play("fall") # play fall anim
 	
-	var speed = BASE_SPEED + (50 * (intensity.get_meta("value", null) - 1)) # gets speed this frame
+	if doNathan:
+		velocity.x = move_toward(velocity.x, speed, speed * 5)
+		velocity += get_gravity() * delta * GRAVITY_MODIFIER
+		if stable:
+			animated_sprite.play("run" if speed > 600 else "walk")
+		else: animated_sprite.play("fall")
+		move_and_slide()
+		return
+	
 	if sticky: # stop movement while on sticky wall
 		velocity.y = move_toward(velocity.y, 0, speed)
 		animated_sprite.play("wall hang")
@@ -80,6 +90,7 @@ func _physics_process(delta: float) -> void:
 	var dive = Input.is_action_pressed("dive")
 	if dive and not diveDB and not stable and not sticky and not diving and not doNathan: # checks if you can dive and want to
 		diveDB = true
+		jumping = false
 		inputlock = true
 		gravity = false
 		canIdle = false
@@ -139,7 +150,6 @@ func _physics_process(delta: float) -> void:
 			jumping = true
 			animated_sprite.play("jump")
 			(func():
-				#await get_tree().create_timer(0.2).timeout
 				await animated_sprite.animation_finished
 				jumping = false
 			).call()
@@ -216,12 +226,8 @@ func hurt(damage, iTime):
 func _on_game_next_stage() -> void:
 	doNathan = true
 	jumping = false
-	while doNathan == true: # move doNathan block into physics process and update stuff accordingly inside the player code
-		var speed = BASE_SPEED + (50 * (intensity.get_meta("value", null) - 1))
-		if animated_sprite.animation != "fall": animated_sprite.play("run")
-		velocity.x = move_toward(velocity.x, speed, speed * 5)
-		
-		await get_tree().process_frame
 
 func _on_game_stage_start() -> void:
+	await get_tree().create_timer(1.25).timeout
+	
 	doNathan = false # make another thing for entering the stage

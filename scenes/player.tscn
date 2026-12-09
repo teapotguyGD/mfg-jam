@@ -211,7 +211,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qyj8n"]
 radius = 24.0
-height = 168.0
+height = 128.0
 
 [sub_resource type="Animation" id="Animation_oprun"]
 length = 0.001
@@ -303,6 +303,7 @@ frame_progress = 0.11895745
 script = ExtResource("8_smehm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1683125721]
+position = Vector2(0, 20)
 shape = SubResource("CapsuleShape2D_qyj8n")
 
 [node name="hitbox" type="Area2D" parent="." unique_id=1502651863]
@@ -310,7 +311,7 @@ position = Vector2(0, -4)
 scale = Vector2(0.9, 0.9)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=213653422]
-position = Vector2(0, 4)
+position = Vector2(0, 28)
 shape = SubResource("CapsuleShape2D_qyj8n")
 debug_color = Color(1, 0.002440951, 0.09451675, 0.41960785)
 

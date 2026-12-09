@@ -341,6 +341,6 @@ libraries/ = SubResource("AnimationLibrary_u5sy4")
 [connection signal="energyDrinkCollected" from="." to="CanvasLayer/intensity" method="_on_game_energy_drink_collected"]
 [connection signal="nextStage" from="." to="player" method="_on_game_next_stage"]
 [connection signal="nextStage" from="." to="CanvasLayer/energyMeter" method="_on_game_next_stage"]
-[connection signal="nextStage" from="." to="CanvasLayer/intensity" method="_on_game_next_stage"]
 [connection signal="stageStart" from="." to="player" method="_on_game_stage_start"]
+[connection signal="stageStart" from="." to="CanvasLayer/intensity" method="_on_game_stage_start"]
 [connection signal="takeDamage" from="player" to="CanvasLayer/energyMeter" method="_on_player_take_damage"]

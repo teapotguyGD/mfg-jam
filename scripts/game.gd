@@ -44,6 +44,9 @@ func next_stage():
 	
 	stageStart.emit()
 	
+	await get_tree().create_timer(1.25).timeout
+	if current_stage.get_node_or_null("enteranceWall") != null: # will scream at you, ignore it
+		current_stage.get_node("enteranceWall").get_node("CollisionShape2D").set_deferred("disabled", false)
 
 func transition():
 	nextStage.emit()

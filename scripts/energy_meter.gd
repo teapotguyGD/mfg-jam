@@ -30,5 +30,4 @@ func _on_player_take_damage(damage) -> void:
 
 
 func _on_game_next_stage() -> void:
-	value = max_value
-	
+	change_value(max_value)
