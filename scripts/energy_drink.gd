@@ -4,8 +4,8 @@ extends AnimatedSprite2D
 signal collected
 
 var active = true
-func _on_area_2d_body_entered(_body: Node2D) -> void:
-	if active:
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.name == "player" and active:
 		active = false
 		animation_player.play("collect")
 		collected.emit()

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@onready var player: CharacterBody2D = %player
+@onready var player: CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hitbox: CollisionShape2D = $hitbox/CollisionShape2D
 @onready var hurtbox: Area2D = $hurtbox
@@ -9,7 +9,7 @@ extends CharacterBody2D
 const SPEED = 250.0
 const ATTACK_SPEED = 500 # speed of the attack dash
 const AGGRO_DISTANCE = 300
-const ATTACK_CD = 5
+const ATTACK_CD = 2.5
 const STUN_TIME = 1.5
 const ATTACK_MAX_TIME = 2
 
@@ -25,16 +25,23 @@ var natrualEndedAttack = false
 
 var health = 1
 var invincible = false
-var iFrames = 0.5 # in seconds
+var iFrames = 0.25 # in seconds
 var dead = false
+var spawned = false
 
 func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player")
+	
 	for waypoint in get_parent().get_parent().get_node("Waypoints").get_children(): # assumes a specific structure, with waypoints being in their node on the same level as the enemies node where this enemy lies
 		waypoints.append(waypoint)
+	
+	animation_player.play("spawn")
+	await animation_player.animation_finished
+	spawned = true
 	get_next_waypoint() # start patrolling
 
 func _physics_process(_delta: float) -> void:
-	if dead: return
+	if dead or not spawned: return
 	
 	aggro_check()
 	
@@ -97,6 +104,7 @@ func aggro_check():
 func attack():
 	attackDB = true
 	attacking = true
+	chosenWaypoint = null
 	
 	animated_sprite.play("windup")
 	await animated_sprite.animation_finished

@@ -12,8 +12,8 @@
 [ext_resource type="Script" uid="uid://nvprbm8llyfj" path="res://scripts/animated_sprite_2d.gd" id="8_smehm"]
 [ext_resource type="Texture2D" uid="uid://b378bqvrfsq7n" path="res://assets/sprites/fuel meter.png" id="9_jej6c"]
 [ext_resource type="Texture2D" uid="uid://bwox0lvybtb15" path="res://assets/sprites/player/run.png" id="10_f1ej7"]
-[ext_resource type="Texture2D" uid="uid://bojfetvfvcgep" path="res://assets/sprites/stickyWall.png" id="11_oprun"]
 [ext_resource type="Texture2D" uid="uid://cjxa54yushjc8" path="res://assets/sprites/player/slow run.png" id="12_oprun"]
+[ext_resource type="Texture2D" uid="uid://wrbtccr31q6x" path="res://assets/sprites/wall hang 2.png" id="13_f1ej7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
 atlas = ExtResource("3_f1ej7")
@@ -202,7 +202,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("11_oprun")
+"texture": ExtResource("13_f1ej7")
 }],
 "loop": 1,
 "name": &"wall hang",
@@ -297,16 +297,17 @@ metadata/diving = false
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1080412441]
 scale = Vector2(0.05, 0.05)
 sprite_frames = SubResource("SpriteFrames_qyj8n")
-animation = &"jump"
+animation = &"run"
 autoplay = "idle"
-frame = 1
-frame_progress = 1.0
+frame_progress = 0.11895745
 script = ExtResource("8_smehm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1683125721]
 shape = SubResource("CapsuleShape2D_qyj8n")
 
 [node name="hitbox" type="Area2D" parent="." unique_id=1502651863]
+position = Vector2(0, -4)
+scale = Vector2(0.9, 0.9)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=213653422]
 position = Vector2(0, 4)

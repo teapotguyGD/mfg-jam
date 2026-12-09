@@ -7,7 +7,7 @@ extends CharacterBody2D
 @onready var hurt_animator: AnimationPlayer = $hurtAnimator
 
 const BASE_SPEED = 500.0
-const JUMP_VELOCITY = -700.0
+const JUMP_VELOCITY = -800.0
 const GRAVITY_MODIFIER = 2
 const FAN_STRENGTH = 400
 const DIVE_STRENGTH = 10000
@@ -29,10 +29,11 @@ var fanDir
 var diveDB = false
 var diving = false
 var endingDive = false
-var maxDiveSpeed = 1000
+var maxDiveSpeed = 1500
 var endDive = false
+var nearDive = false
 
-var gravity = true # apply gravity or not
+var gravity = true
 var canIdle = true
 
 var invincible = false
@@ -41,6 +42,11 @@ var iFrames = 1.5 # seconds
 var jumping = false
 
 var inputlock = false
+var doNathan = false
+
+func _ready() -> void:
+	add_to_group("player")
+
 func _physics_process(delta: float) -> void:
 	endDive = false
 	fanned = false
@@ -53,7 +59,9 @@ func _physics_process(delta: float) -> void:
 			endDive = true
 		
 		if area.get_meta("damage", 58008) != 58008: # hahaha funny number
-			hurt(area.get_meta("damage"), iFrames)
+			if area.get_meta("diveSaves", false) == true and nearDive:
+				print("saved from dmg")
+			else: hurt(area.get_meta("damage"), iFrames)
 	
 	if is_on_floor() or sticky: # checks and sets stable property
 		stable = true
@@ -70,13 +78,13 @@ func _physics_process(delta: float) -> void:
 		jumping = false
 	
 	var dive = Input.is_action_pressed("dive")
-	if dive and not diveDB and not stable and not sticky and not diving: # checks if you can dive and want to
+	if dive and not diveDB and not stable and not sticky and not diving and not doNathan: # checks if you can dive and want to
 		diveDB = true
 		inputlock = true
 		gravity = false
 		canIdle = false
 		animated_sprite.play("into dive") # play into dive animation
-		animated_sprite.animation_finished.connect(func(): diving = true; set_meta("diving", true), CONNECT_ONE_SHOT) # queue diving loop animation, CONNECT_ONE_SHOT removes the connection after being fired once
+		animated_sprite.animation_finished.connect(func(): diving = true; nearDive = true; set_meta("diving", true), CONNECT_ONE_SHOT) # queue diving loop animation, CONNECT_ONE_SHOT removes the connection after being fired once
 		
 		velocity = Vector2.ZERO # stall the player in place
 	
@@ -84,10 +92,10 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta * GRAVITY_MODIFIER
 		
 	var direction := Input.get_axis("left", "right") # get input axis
-	if direction == 0 and not sticky and canIdle and stable: animated_sprite.play("idle")
+	if direction == 0 and not sticky and canIdle and stable and not doNathan: animated_sprite.play("idle")
 	
 	if diving: # physics loop mid-dive
-		if stable or endDive:
+		if stable or endDive or doNathan:
 			if not endingDive: # nested conditional so it doesnt accidentally fall into the else block
 				print("end dive")
 				endingDive = true
@@ -101,6 +109,11 @@ func _physics_process(delta: float) -> void:
 					await get_tree().create_timer(0.2 if endDive else 0.01).timeout
 					set_meta("diving", false)
 				).call()
+				(func():
+					await get_tree().create_timer(0.2).timeout
+					nearDive = false
+				).call()
+				
 				canIdle = true
 				endingDive = false
 				inputlock = false
@@ -111,10 +124,10 @@ func _physics_process(delta: float) -> void:
 			velocity.x += DIVE_STRENGTH * delta * lastDir
 			velocity.y += DIVE_STRENGTH * delta
 			
-			velocity.x = max(velocity.x, maxDiveSpeed) if lastDir > 0 else min(velocity.x, -maxDiveSpeed)  # cap velocity so you dont go TOO fast
-			velocity.y = max(velocity.y, maxDiveSpeed)
+			velocity.x = min(velocity.x, maxDiveSpeed) if lastDir > 0 else max(velocity.x, -maxDiveSpeed)  # cap velocity so you dont go TOO fast
+			velocity.y = min(velocity.y, maxDiveSpeed)
 	
-	if Input.is_action_pressed("jump") and stable and not inputlock: # process jump action
+	if Input.is_action_pressed("jump") and stable and not inputlock and not doNathan: # process jump action
 		print("jump")
 		if sticky: # extra velocity modifications if jumping off a sticky wall
 			runStickyBuffer()
@@ -182,7 +195,7 @@ func _physics_process(delta: float) -> void:
 func runStickyBuffer(): # makes it so after leaving a sticky wall you can't re-stick for a brief moment
 	canStick = false
 	await get_tree().create_timer(stickyBuffer).timeout
-	canStick = true
+	if not diving: canStick = true
 
 func diveCD(time):
 	await get_tree().create_timer(time).timeout
@@ -199,6 +212,16 @@ func hurt(damage, iTime):
 	).call()
 	takeDamage.emit(damage)
 	hurt_animator.play("hurt")
-	#Engine.time_scale = 0.01
-	#await get_tree().create_timer(0.1, true, false, true).timeout # 4th argument makes it ignore time scale, 2nd and 3rd are just to get to the 4th
-	#Engine.time_scale = 1
+
+func _on_game_next_stage() -> void:
+	doNathan = true
+	jumping = false
+	while doNathan == true: # move doNathan block into physics process and update stuff accordingly inside the player code
+		var speed = BASE_SPEED + (50 * (intensity.get_meta("value", null) - 1))
+		if animated_sprite.animation != "fall": animated_sprite.play("run")
+		velocity.x = move_toward(velocity.x, speed, speed * 5)
+		
+		await get_tree().process_frame
+
+func _on_game_stage_start() -> void:
+	doNathan = false # make another thing for entering the stage

@@ -1,57 +1,11 @@
-[gd_scene format=4 uid="uid://ctsaoho1hgd2d"]
+[gd_scene format=3 uid="uid://ctsaoho1hgd2d"]
 
 [ext_resource type="Script" uid="uid://bqfcdw7amncag" path="res://scripts/game.gd" id="1_lbhrr"]
-[ext_resource type="Texture2D" uid="uid://uqask82o4num" path="res://assets/sprites/spritesheet.png" id="1_uwrxv"]
-[ext_resource type="Texture2D" uid="uid://3exj78ekep7m" path="res://assets/sprites/spikesTile.png" id="2_ir15t"]
 [ext_resource type="PackedScene" uid="uid://cp0o6jpqp6po1" path="res://scenes/player.tscn" id="2_yqjtg"]
 [ext_resource type="Script" uid="uid://wlpvnjcnqoe4" path="res://scripts/energy_meter.gd" id="3_lnu2h"]
-[ext_resource type="Texture2D" uid="uid://bojfetvfvcgep" path="res://assets/sprites/stickyWall.png" id="3_u5sy4"]
-[ext_resource type="PackedScene" uid="uid://bowdhikca77go" path="res://scenes/energyDrink.tscn" id="5_iywne"]
 [ext_resource type="Script" uid="uid://bi4470qxpf5go" path="res://scripts/intensity.gd" id="5_p57ef"]
 [ext_resource type="Texture2D" uid="uid://b378bqvrfsq7n" path="res://assets/sprites/fuel meter.png" id="7_gee14"]
 [ext_resource type="Texture2D" uid="uid://bq4g0s6rsoa3p" path="res://assets/sprites/fuel numbers/01_fuel numbers.png" id="8_0tnpc"]
-[ext_resource type="PackedScene" uid="uid://b83wosbqnfhik" path="res://scenes/fan.tscn" id="10_vtaks"]
-[ext_resource type="PackedScene" uid="uid://ctn0nj6keaswa" path="res://scenes/dive_orb.tscn" id="11_kvpfn"]
-[ext_resource type="PackedScene" uid="uid://b02i6tuycjkui" path="res://scenes/ground_enemy.tscn" id="12_dinhu"]
-[ext_resource type="PackedScene" uid="uid://bapk7itxtcj1p" path="res://scenes/waypoint.tscn" id="13_trtic"]
-[ext_resource type="PackedScene" uid="uid://coyam2khqio4s" path="res://scenes/air_enemy.tscn" id="14_ir15t"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ca42v"]
-texture = ExtResource("2_ir15t")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
-0:0/0/custom_data_1 = 20
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
-texture = ExtResource("1_uwrxv")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
-1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, 32, -32, 32)
-2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, 0, 32, 32, -32, 32)
-3:0/0 = 0
-3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0.5644722, 32, 32, -32, 32)
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gee14"]
-texture = ExtResource("3_u5sy4")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
-0:0/0/custom_data_0 = true
-
-[sub_resource type="TileSet" id="TileSet_qyj8n"]
-tile_size = Vector2i(64, 64)
-physics_layer_0/collision_layer = 1
-custom_data_layer_0/name = "sticky"
-custom_data_layer_0/type = 1
-custom_data_layer_1/name = "damage"
-custom_data_layer_1/type = 2
-sources/6 = SubResource("TileSetAtlasSource_yqjtg")
-sources/8 = SubResource("TileSetAtlasSource_gee14")
-sources/0 = SubResource("TileSetAtlasSource_ca42v")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vtaks"]
 atlas = ExtResource("7_gee14")
@@ -254,17 +208,70 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qyj8n"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_u5sy4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gee14"]
+resource_name = "out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_p57ef"]
+resource_name = "transition"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u5sy4"]
+_data = {
+&"RESET": SubResource("Animation_u5sy4"),
+&"out": SubResource("Animation_gee14"),
+&"transition": SubResource("Animation_p57ef")
+}
+
 [node name="Game" type="Node2D" unique_id=263533681]
 scale = Vector2(1, 1.0040809)
 script = ExtResource("1_lbhrr")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=909101479]
-tile_map_data = PackedByteArray("AAD9/wMABgAAAAAAAAD+/wMABgAAAAAAAAD//wMABgAAAAAAAAAAAAMABgAAAAAAAAABAAMABgAAAAAAAAACAAMABgAAAAAAAAADAAMABgAAAAAAAAAEAAMABgAAAAAAAAAFAAMABgAAAAAAAAD8/wMABgAAAAAAAAD7/wMABgAAAAAAAAAHAAIABgAAAAAAAAAIAAIABgAAAAAAAAAJAAIABgAAAAAAAAAKAAIABgAAAAAAAAAGAAMABgAAAAAAAAAGAAIABgACAAAAABAFAAIABgADAAAAABALAAIABgAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAIABgAAAAAAAAAPAAIABgAAAAAAAAAAAP7/BgABAAAAADABAP7/BgAAAAAAAAACAP7/BgAAAAAAAAADAP3/BgAAAAAAAAADAP7/BgAAAAAAAAAEAP3/BgAAAAAAAAAEAP7/BgAAAAAAAAAFAP3/BgAAAAAAAAAFAP7/BgAAAAAAAAAGAP3/BgAAAAAAAAAGAP7/BgAAAAAAAAAHAP3/BgAAAAAAAAAHAP7/BgABAAAAAFAAAP3/BgABAAAAAGABAP3/BgAAAAAAAAACAP3/BgAAAAAAAAADAPz/BgADAAAAABAEAPz/BgACAAAAABAFAPz/BgAAAAAAAAAGAPz/BgAAAAAAAAAHAPz/BgABAAAAAAD6/wMABgAAAAAAAAD6/wIABgAAAAAAAAD6//7/BgAAAAAAAAD6//3/BgAAAAAAAAD6//z/BgAAAAAAAAD6//v/BgAAAAAAAAD6//r/BgAAAAAAAAD6//n/BgABAAAAAAD5//n/BgAAAAAAAAD4//n/BgAAAAAAAAD3//n/BgAAAAAAAAD3//r/BgAAAAAAAAD3//v/BgAAAAAAAAD3//z/BgAAAAAAAAD3//3/BgAAAAAAAAD3//7/BgAAAAAAAAD3////BgAAAAAAAAD3/wAABgAAAAAAAAD3/wEABgAAAAAAAAD3/wIABgAAAAAAAAD3/wMABgAAAAAAAAD4//r/BgAAAAAAAAD4//v/BgAAAAAAAAD4//z/BgAAAAAAAAD4//3/BgAAAAAAAAD4//7/BgAAAAAAAAD4////BgAAAAAAAAD4/wAABgAAAAAAAAD4/wEABgAAAAAAAAD4/wIABgAAAAAAAAD4/wMABgAAAAAAAAD5//r/BgAAAAAAAAD5//v/BgAAAAAAAAD5//z/BgAAAAAAAAD5//3/BgAAAAAAAAD5//7/BgAAAAAAAAD5////BgAAAAAAAAD5/wAABgAAAAAAAAD5/wEABgAAAAAAAAD5/wIABgAAAAAAAAD5/wMABgAAAAAAAAAHAAMABgAAAAAAAAAHAAQABgAAAAAAAAAIAAMABgAAAAAAAAAIAAQABgAAAAAAAAAJAAMABgAAAAAAAAAJAAQABgAAAAAAAAAKAAMABgAAAAAAAAAKAAQABgAAAAAAAAALAAMABgAAAAAAAAALAAQABgAAAAAAAAAMAAMABgAAAAAAAAAMAAQABgAAAAAAAAANAAMABgAAAAAAAAANAAQABgAAAAAAAAAOAAMABgAAAAAAAAAOAAQABgAAAAAAAAAPAAMABgAAAAAAAAAPAAQABgAAAAAAAAD3/wQABgAAAAAAAAD4/wQABgAAAAAAAAD5/wQABgAAAAAAAAD6/wQABgAAAAAAAAD7/wQABgAAAAAAAAD8/wQABgAAAAAAAAD9/wQABgAAAAAAAAD+/wQABgAAAAAAAAD//wQABgAAAAAAAAAAAAQABgAAAAAAAAABAAQABgAAAAAAAAACAAQABgAAAAAAAAADAAQABgAAAAAAAAAEAAQABgAAAAAAAAAFAAQABgAAAAAAAAAGAAQABgAAAAAAAAD3/wUABgAAAAAAAAD3/wYABgAAAAAAAAD3/wcABgAAAAAAAAD4/wUABgAAAAAAAAD4/wYABgAAAAAAAAD4/wcABgAAAAAAAAD5/wUABgAAAAAAAAD5/wYABgAAAAAAAAD5/wcABgAAAAAAAAD6/wUABgAAAAAAAAD6/wYABgAAAAAAAAD6/wcABgAAAAAAAAD7/wUABgAAAAAAAAD7/wYABgAAAAAAAAD7/wcABgAAAAAAAAD8/wUABgAAAAAAAAD8/wYABgAAAAAAAAD8/wcABgAAAAAAAAD9/wUABgAAAAAAAAD9/wYABgAAAAAAAAD9/wcABgAAAAAAAAD+/wUABgAAAAAAAAD+/wYABgAAAAAAAAD+/wcABgAAAAAAAAD//wUABgAAAAAAAAD//wYABgAAAAAAAAD//wcABgAAAAAAAAAAAAUABgAAAAAAAAAAAAYABgAAAAAAAAAAAAcABgAAAAAAAAABAAUABgAAAAAAAAABAAYABgAAAAAAAAABAAcABgAAAAAAAAACAAUABgAAAAAAAAACAAYABgAAAAAAAAACAAcABgAAAAAAAAADAAUABgAAAAAAAAADAAYABgAAAAAAAAADAAcABgAAAAAAAAAEAAUABgAAAAAAAAAEAAYABgAAAAAAAAAEAAcABgAAAAAAAAAFAAUABgAAAAAAAAAFAAYABgAAAAAAAAAFAAcABgAAAAAAAAAGAAUABgAAAAAAAAAGAAYABgAAAAAAAAAGAAcABgAAAAAAAAAHAAUABgAAAAAAAAAHAAYABgAAAAAAAAAHAAcABgAAAAAAAAAIAAUABgAAAAAAAAAIAAYABgAAAAAAAAAIAAcABgAAAAAAAAAJAAUABgAAAAAAAAAJAAYABgAAAAAAAAAJAAcABgAAAAAAAAAKAAUABgAAAAAAAAAKAAYABgAAAAAAAAAKAAcABgAAAAAAAAALAAUABgAAAAAAAAALAAYABgAAAAAAAAALAAcABgAAAAAAAAAMAAUABgAAAAAAAAAMAAYABgAAAAAAAAAMAAcABgAAAAAAAAANAAUABgAAAAAAAAANAAYABgAAAAAAAAANAAcABgAAAAAAAAAOAAUABgAAAAAAAAAOAAYABgAAAAAAAAAOAAcABgAAAAAAAAAPAAUABgAAAAAAAAAPAAYABgAAAAAAAAAPAAcABgAAAAAAAAARAP//BgAAAAAAAAAQAAAABgACAAAAAGAQAP//BgADAAAAAGAPAAEABgADAAAAAGAQAAEABgAAAAAAAAAQAAIABgAAAAAAAAARAAAABgAAAAAAAAARAAEABgAAAAAAAAARAAIABgAAAAAAAAAQAAMABgAAAAAAAAAQAAQABgAAAAAAAAAQAAUABgAAAAAAAAAQAAYABgAAAAAAAAAQAAcABgAAAAAAAAARAAcABgAAAAAAAAARAAYABgAAAAAAAAARAAUABgAAAAAAAAARAAQABgAAAAAAAAARAAMABgAAAAAAAAANAPz/BgABAAAAAAANAP3/BgACAAAAAFANAP7/BgADAAAAAFAMAP7/BgABAAAAADAMAPz/BgACAAAAABALAPz/BgADAAAAABALAP3/BgABAAAAADAMAP3/BgAAAAAAAAD6/wEACAAAAAAAAAD6/wAACAAAAAAAAAD6////CAAAAAAAAAASAP//BgAAAAAAAAATAP//BgAAAAAAAAAUAP//BgAAAAAAAAAVAP//BgAAAAAAAAAWAP//BgAAAAAAAAAXAP//BgAAAAAAAAAYAP//BgAAAAAAAAAZAP//BgAAAAAAAAAdAP7/BgABAAAAABAeAP7/BgACAAAAAAAfAP7/BgADAAAAAAAaAP//BgAAAAAAAAAbAP//BgAAAAAAAAAcAP//BgAAAAAAAAAdAP//BgAAAAAAAAAeAP//BgAAAAAAAAAfAP//BgAAAAAAAAAgAP//BgAAAAAAAAAhAP//BgAAAAAAAAAiAP//BgAAAAAAAAAiAAAABgAAAAAAAAAiAAEABgAAAAAAAAAiAAIABgAAAAAAAAAiAAMABgAAAAAAAAAiAAQABgAAAAAAAAAiAAUABgAAAAAAAAAiAAYABgAAAAAAAAAiAAcABgAAAAAAAAAhAAcABgAAAAAAAAAgAAcABgAAAAAAAAAfAAcABgAAAAAAAAAeAAcABgAAAAAAAAAdAAcABgAAAAAAAAAcAAcABgAAAAAAAAAbAAcABgAAAAAAAAAaAAcABgAAAAAAAAAZAAcABgAAAAAAAAAYAAcABgAAAAAAAAAXAAcABgAAAAAAAAAWAAcABgAAAAAAAAAVAAcABgAAAAAAAAAUAAcABgAAAAAAAAATAAcABgAAAAAAAAASAAcABgAAAAAAAAASAAYABgAAAAAAAAATAAYABgAAAAAAAAAUAAYABgAAAAAAAAAVAAYABgAAAAAAAAAWAAYABgAAAAAAAAAXAAYABgAAAAAAAAAYAAYABgAAAAAAAAAZAAYABgAAAAAAAAAaAAYABgAAAAAAAAAbAAYABgAAAAAAAAAcAAYABgAAAAAAAAAdAAYABgAAAAAAAAAeAAYABgAAAAAAAAAfAAYABgAAAAAAAAAgAAYABgAAAAAAAAAhAAYABgAAAAAAAAAhAAUABgAAAAAAAAAgAAUABgAAAAAAAAAfAAUABgAAAAAAAAAeAAUABgAAAAAAAAAdAAUABgAAAAAAAAAcAAUABgAAAAAAAAAbAAUABgAAAAAAAAAaAAUABgAAAAAAAAAZAAUABgAAAAAAAAAYAAUABgAAAAAAAAAXAAUABgAAAAAAAAAWAAUABgAAAAAAAAAVAAUABgAAAAAAAAAUAAUABgAAAAAAAAATAAUABgAAAAAAAAASAAUABgAAAAAAAAASAAQABgAAAAAAAAASAAMABgAAAAAAAAATAAMABgAAAAAAAAAUAAMABgAAAAAAAAAVAAMABgAAAAAAAAAWAAMABgAAAAAAAAAXAAMABgAAAAAAAAAYAAMABgAAAAAAAAAZAAMABgAAAAAAAAAaAAMABgAAAAAAAAAbAAMABgAAAAAAAAAcAAMABgAAAAAAAAAdAAMABgAAAAAAAAAeAAMABgAAAAAAAAAfAAMABgAAAAAAAAAgAAMABgAAAAAAAAAhAAMABgAAAAAAAAAfAAIABgAAAAAAAAAeAAIABgAAAAAAAAAdAAIABgAAAAAAAAAcAAEABgAAAAAAAAAbAAEABgAAAAAAAAAaAAEABgAAAAAAAAAZAAEABgAAAAAAAAAYAAEABgAAAAAAAAAXAAEABgAAAAAAAAAWAAEABgAAAAAAAAAVAAEABgAAAAAAAAAUAAEABgAAAAAAAAATAAEABgAAAAAAAAASAAEABgAAAAAAAAASAAAABgAAAAAAAAATAAAABgAAAAAAAAAUAAAABgAAAAAAAAAVAAAABgAAAAAAAAAWAAAABgAAAAAAAAAXAAAABgAAAAAAAAAYAAAABgAAAAAAAAAZAAAABgAAAAAAAAAaAAAABgAAAAAAAAAbAAAABgAAAAAAAAAcAAAABgAAAAAAAAAdAAAABgAAAAAAAAAeAAAABgAAAAAAAAAfAAAABgAAAAAAAAAgAAAABgAAAAAAAAAhAAAABgAAAAAAAAAhAAEABgAAAAAAAAAgAAEABgAAAAAAAAAfAAEABgAAAAAAAAAeAAEABgAAAAAAAAAdAAEABgAAAAAAAAAXAAIABgAAAAAAAAAWAAIABgAAAAAAAAAVAAIABgAAAAAAAAAUAAIABgAAAAAAAAATAAIABgAAAAAAAAASAAIABgAAAAAAAAAYAAIABgAAAAAAAAAZAAIABgAAAAAAAAAaAAIABgAAAAAAAAAbAAIABgAAAAAAAAAcAAIABgAAAAAAAAAgAAIABgAAAAAAAAAhAAIABgAAAAAAAAAhAAQABgAAAAAAAAAgAAQABgAAAAAAAAAfAAQABgAAAAAAAAAeAAQABgAAAAAAAAAdAAQABgAAAAAAAAAcAAQABgAAAAAAAAAbAAQABgAAAAAAAAAaAAQABgAAAAAAAAAZAAQABgAAAAAAAAAYAAQABgAAAAAAAAAXAAQABgAAAAAAAAAWAAQABgAAAAAAAAAVAAQABgAAAAAAAAAUAAQABgAAAAAAAAATAAQABgAAAAAAAAAXAP7/BgABAAAAAAAVAP7/BgADAAAAABAWAP7/BgACAAAAABA=")
-tile_set = SubResource("TileSet_qyj8n")
-
 [node name="player" parent="." unique_id=252006706 instance=ExtResource("2_yqjtg")]
 unique_name_in_owner = true
 position = Vector2(0, 116)
+rotation = -0.0008111069
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=2080167908]
 position_smoothing_enabled = true
@@ -315,93 +322,25 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("8_0tnpc")
 expand_mode = 1
 
+[node name="transitionPanel" type="Panel" parent="CanvasLayer" unique_id=1216144462]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyj8n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/transitionPanel" unique_id=16798360]
+libraries/ = SubResource("AnimationLibrary_u5sy4")
+
 [node name="currentStage" type="Node" parent="." unique_id=2025099382]
-
-[node name="Fans" type="Node" parent="currentStage" unique_id=494609169]
-
-[node name="fan" parent="currentStage/Fans" unique_id=97791985 instance=ExtResource("10_vtaks")]
-position = Vector2(-335, -267)
-
-[node name="fan2" parent="currentStage/Fans" unique_id=646309868 instance=ExtResource("10_vtaks")]
-position = Vector2(626, 152)
-rotation = -1.5707964
-
-[node name="CollisionShape2D" parent="currentStage/Fans/fan2/Area2D" parent_id_path=PackedInt32Array(646309868, 396056774) index="0" unique_id=71691761]
-position = Vector2(150, 0)
-scale = Vector2(0.7, 1)
-
-[node name="CPUParticles2D" parent="currentStage/Fans/fan2" index="1" unique_id=1406723214]
-lifetime = 1.5
-
-[node name="Drinks" type="Node" parent="currentStage" unique_id=99656084]
-
-[node name="energyDrink" parent="currentStage/Drinks" unique_id=1978996167 instance=ExtResource("5_iywne")]
-position = Vector2(895, 98)
-
-[node name="energyDrink2" parent="currentStage/Drinks" unique_id=1742385798 instance=ExtResource("5_iywne")]
-position = Vector2(-248, 145)
-
-[node name="energyDrink3" parent="currentStage/Drinks" unique_id=1081575937 instance=ExtResource("5_iywne")]
-position = Vector2(140, -243)
-
-[node name="energyDrink5" parent="currentStage/Drinks" unique_id=691154338 instance=ExtResource("5_iywne")]
-position = Vector2(1119, -108)
-
-[node name="energyDrink4" parent="currentStage/Drinks" unique_id=982645730 instance=ExtResource("5_iywne")]
-position = Vector2(541, 10)
-
-[node name="diveOrbs" type="Node" parent="currentStage" unique_id=308888977]
-
-[node name="diveOrb" parent="currentStage/diveOrbs" unique_id=399329000 instance=ExtResource("11_kvpfn")]
-position = Vector2(1060, -277)
-scale = Vector2(1, 1.0040809)
-
-[node name="diveOrb2" parent="currentStage/diveOrbs" unique_id=1937829589 instance=ExtResource("11_kvpfn")]
-position = Vector2(1290, -380.99997)
-scale = Vector2(1, 1.0040809)
-
-[node name="diveOrb3" parent="currentStage/diveOrbs" unique_id=220024618 instance=ExtResource("11_kvpfn")]
-position = Vector2(1113, -581)
-scale = Vector2(1, 1.0040809)
-
-[node name="diveOrb4" parent="currentStage/diveOrbs" unique_id=1169151887 instance=ExtResource("11_kvpfn")]
-position = Vector2(867, -707.99994)
-scale = Vector2(1, 1.0040809)
-
-[node name="diveOrb5" parent="currentStage/diveOrbs" unique_id=1463055604 instance=ExtResource("11_kvpfn")]
-position = Vector2(600, -844.00006)
-scale = Vector2(1, 1.0040809)
-
-[node name="diveOrb7" parent="currentStage/diveOrbs" unique_id=608657151 instance=ExtResource("11_kvpfn")]
-position = Vector2(-185, -263)
-scale = Vector2(1, 1.0040809)
-
-[node name="Waypoints" type="Node" parent="currentStage" unique_id=1010786836]
-
-[node name="waypoint" parent="currentStage/Waypoints" unique_id=1187753012 instance=ExtResource("13_trtic")]
-position = Vector2(229, -524)
-scale = Vector2(0.5, 0.50204045)
-
-[node name="waypoint2" parent="currentStage/Waypoints" unique_id=522300497 instance=ExtResource("13_trtic")]
-position = Vector2(701, -428)
-scale = Vector2(0.5, 0.50204045)
-
-[node name="waypoint3" parent="currentStage/Waypoints" unique_id=88204170 instance=ExtResource("13_trtic")]
-position = Vector2(517, -711)
-scale = Vector2(0.5, 0.50204045)
-
-[node name="Enemies" type="Node" parent="currentStage" unique_id=2038886885]
-
-[node name="groundEnemy" parent="currentStage/Enemies" unique_id=1215999808 instance=ExtResource("12_dinhu")]
-position = Vector2(1601, -97.00001)
-scale = Vector2(1, 1.0040809)
-
-[node name="air_enemy" parent="currentStage/Enemies" unique_id=1836634869 instance=ExtResource("14_ir15t")]
-position = Vector2(227, -732)
-scale = Vector2(1, 1.0040809)
 
 [connection signal="energyDrinkCollected" from="." to="CanvasLayer/energyMeter" method="_on_game_energy_drink_collected"]
 [connection signal="energyDrinkCollected" from="." to="CanvasLayer/intensity" method="_on_game_energy_drink_collected"]
+[connection signal="nextStage" from="." to="player" method="_on_game_next_stage"]
+[connection signal="nextStage" from="." to="CanvasLayer/energyMeter" method="_on_game_next_stage"]
+[connection signal="nextStage" from="." to="CanvasLayer/intensity" method="_on_game_next_stage"]
+[connection signal="stageStart" from="." to="player" method="_on_game_stage_start"]
 [connection signal="takeDamage" from="player" to="CanvasLayer/energyMeter" method="_on_player_take_damage"]
-
-[editable path="currentStage/Fans/fan2"]

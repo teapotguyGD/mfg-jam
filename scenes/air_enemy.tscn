@@ -64,7 +64,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0, 1, 0, 1)]
+"values": [Color(1, 1, 1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -275,13 +275,29 @@ tracks/3/keys = {
 "values": [true]
 }
 
+[sub_resource type="Animation" id="Animation_rditt"]
+resource_name = "spawn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [Color(0, 4.415934, 0, 0), Color(4.415934, 4.415934, 4.415934, 1), Color(1, 1, 1, 1)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bp1fr"]
 _data = {
 &"RESET": SubResource("Animation_ye2ly"),
 &"death": SubResource("Animation_bp1fr"),
 &"hurt": SubResource("Animation_s3vmp"),
 &"reappear": SubResource("Animation_iymf6"),
-&"reposition": SubResource("Animation_8pqm2")
+&"reposition": SubResource("Animation_8pqm2"),
+&"spawn": SubResource("Animation_rditt")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qyj8n"]
@@ -295,7 +311,6 @@ collision_layer = 2
 script = ExtResource("1_1wa4j")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=70926320]
-modulate = Color(0, 1, 0, 1)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_qyj8n")
 animation = &"death"
@@ -309,7 +324,7 @@ libraries/ = SubResource("AnimationLibrary_bp1fr")
 
 [node name="hitbox" type="Area2D" parent="." unique_id=731854388]
 collision_mask = 2
-metadata/damage = 40
+metadata/damage = 15
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=141047132]
 shape = SubResource("CircleShape2D_qyj8n")

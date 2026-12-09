@@ -2,8 +2,8 @@ extends ProgressBar
 
 @onready var intensity: Control = $"../intensity"
 
-var baseDrainRate = 1
-var drainRateIncrement = 1
+var baseDrainRate = 0.25
+var drainRateIncrement = 0.25
 var activeTween: Tween
 
 func _process(delta: float) -> void:
@@ -27,3 +27,8 @@ func change_value(endValue):
 
 func _on_player_take_damage(damage) -> void:
 	change_value(value - damage)
+
+
+func _on_game_next_stage() -> void:
+	value = max_value
+	

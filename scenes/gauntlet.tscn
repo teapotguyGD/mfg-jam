@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://c5g2t6fn2emq"]
+
+[ext_resource type="Texture2D" uid="uid://cbcjn0oktqqtu" path="res://assets/sprites/gauntlet door.png" id="1_765tr"]
+[ext_resource type="Script" uid="uid://40jxggirxqqk" path="res://scripts/gauntlet.gd" id="1_vvft6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qyj8n"]
+size = Vector2(32, 128)
+
+[sub_resource type="Animation" id="Animation_vvft6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("leftSPRITE:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rku2f"]
+resource_name = "close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("leftSPRITE:offset")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(0, -200), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_roevw"]
+resource_name = "open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("leftSPRITE:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(0, 200), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6abnr"]
+_data = {
+&"RESET": SubResource("Animation_vvft6"),
+&"close": SubResource("Animation_rku2f"),
+&"open": SubResource("Animation_roevw")
+}
+
+[sub_resource type="Animation" id="Animation_erkfl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Node2D2/rightDoor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Node2D2/rightDoor/rightSPRITE:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_sraqs"]
+resource_name = "close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Node2D2/rightDoor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Node2D2/rightDoor/rightSPRITE:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(0, -200), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_p4t0m"]
+resource_name = "open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Node2D2/rightDoor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(0, 200), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Node2D2/rightDoor/rightSPRITE:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_asms3"]
+_data = {
+&"RESET": SubResource("Animation_erkfl"),
+&"close": SubResource("Animation_sraqs"),
+&"open": SubResource("Animation_p4t0m")
+}
+
+[node name="gauntlet" type="Node" unique_id=1227449877]
+script = ExtResource("1_vvft6")
+
+[node name="Doors" type="Node" parent="." unique_id=268140581]
+
+[node name="Node2D" type="Node2D" parent="Doors" unique_id=1798921413]
+
+[node name="leftDoor" type="StaticBody2D" parent="Doors/Node2D" unique_id=779760181]
+z_index = -1
+scale = Vector2(1, 2)
+
+[node name="leftSPRITE" type="Sprite2D" parent="Doors/Node2D/leftDoor" unique_id=21558042]
+rotation = 0.005294756
+texture = ExtResource("1_765tr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doors/Node2D/leftDoor" unique_id=2139852300]
+shape = SubResource("RectangleShape2D_qyj8n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Doors/Node2D/leftDoor" unique_id=899863425]
+libraries/ = SubResource("AnimationLibrary_6abnr")
+
+[node name="Node2D2" type="Node2D" parent="Doors" unique_id=1410067693]
+
+[node name="rightDoor" type="StaticBody2D" parent="Doors/Node2D2" unique_id=2027246200]
+z_index = -1
+scale = Vector2(1, 2)
+
+[node name="rightSPRITE" type="Sprite2D" parent="Doors/Node2D2/rightDoor" unique_id=309808771]
+texture = ExtResource("1_765tr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doors/Node2D2/rightDoor" unique_id=1248111010]
+shape = SubResource("RectangleShape2D_qyj8n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Doors/Node2D2/rightDoor" unique_id=1752162353]
+root_node = NodePath("../../../Node2D/leftDoor")
+libraries/ = SubResource("AnimationLibrary_asms3")
+
+[node name="Enemies" type="Node" parent="." unique_id=1455719542]
+
+[node name="Waypoints" type="Node" parent="." unique_id=1207246689]
+
+[node name="Spawners" type="Node" parent="." unique_id=1067398219]

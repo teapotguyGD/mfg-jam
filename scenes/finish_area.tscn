@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b1c4btgqj35i3"]
+
+[ext_resource type="Script" uid="uid://xelpnpw4n0hx" path="res://scripts/finish_area.gd" id="1_ihn6a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvag1"]
+
+[node name="finishArea" type="Area2D" unique_id=397916764]
+collision_mask = 2
+script = ExtResource("1_ihn6a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=421583274]
+shape = SubResource("RectangleShape2D_qvag1")
+debug_color = Color(0.0977898, 0.6302258, 0.44496846, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

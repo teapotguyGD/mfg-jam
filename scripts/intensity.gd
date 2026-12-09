@@ -25,7 +25,7 @@ func _on_game_energy_drink_collected() -> void:
 	updateUI()
 
 func updateUI():
-	self.set_meta("value", value)
+	set_meta("value", value)
 	if value <= 11: # maybe 12
 		numberUI.texture = load(numbers[value])
 	
@@ -41,3 +41,8 @@ func updateUI():
 		fuelUI.play("2")
 	else: # 0-1
 		pass
+
+func _on_game_next_stage() -> void:
+	value = 1
+	set_meta("value", 1)
+	updateUI()

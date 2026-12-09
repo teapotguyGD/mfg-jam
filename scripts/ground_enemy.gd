@@ -12,7 +12,6 @@ extends CharacterBody2D
 const SPEED = 100
 
 var direction = 1
-var startingY
 var active = false
 var canSwitch = true
 var turnDB = false
@@ -22,11 +21,17 @@ var attackDB = false
 
 var health = 2
 var invincible = false
-var iFrames = 0.5 # in seconds
+var iFrames = 0.25 # in seconds
 var dead = false
 
+var spawned = false
+func _ready() -> void:
+	animation_player.play("spawn")
+	await animation_player.animation_finished
+	spawned = true
+
 func _physics_process(delta: float) -> void:
-	if attacking or dead: return
+	if attacking or dead or not spawned: return
 	
 	if not attackDB:
 		for body in attackbox.get_overlapping_bodies():
@@ -54,21 +59,6 @@ func _physics_process(delta: float) -> void:
 func switchDirection():
 	pivot.scale.x = -pivot.scale.x # invert scale for x, basically using flip_H but it has a functional difference
 	direction = -direction # change movement direction
-
-#func _on_attackbox_body_entered(body: Node2D) -> void:
-	#if body.name == "player" and not dead:
-		#var spaceState = get_world_2d().direct_space_state
-		#var raycast = PhysicsRayQueryParameters2D.create(global_position, body.global_position)
-		#raycast.collide_with_bodies = true
-		#raycast.exclude = [self]
-		#raycast.collision_mask = (1 << 0) | (1 << 1) # 1, 2
-		#
-		#var success = false
-		#var results = spaceState.intersect_ray(raycast)
-		#if results.size() > 0 and results.collider == body:
-			#success = true
-		#
-		#if success and not attackDB: attack()
 
 func attack():
 	attacking = true
