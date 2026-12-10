@@ -5,7 +5,13 @@
 [ext_resource type="Script" uid="uid://wlpvnjcnqoe4" path="res://scripts/energy_meter.gd" id="3_lnu2h"]
 [ext_resource type="Script" uid="uid://bi4470qxpf5go" path="res://scripts/intensity.gd" id="5_p57ef"]
 [ext_resource type="Texture2D" uid="uid://b378bqvrfsq7n" path="res://assets/sprites/fuel meter.png" id="7_gee14"]
+[ext_resource type="Script" uid="uid://liukl01axbgs" path="res://scripts/animation_player.gd" id="7_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://bq4g0s6rsoa3p" path="res://assets/sprites/fuel numbers/01_fuel numbers.png" id="8_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://dq5pmrnlphndt" path="res://assets/sprites/player/dive.png" id="8_gee14"]
+[ext_resource type="Texture2D" uid="uid://1sdcj2mwoya3" path="res://assets/sprites/player/intoDive-1.png" id="9_dinhu"]
+[ext_resource type="Texture2D" uid="uid://b18838ugpprvw" path="res://assets/sprites/fan.png" id="10_kvuet"]
+[ext_resource type="Texture2D" uid="uid://c0qfb13griaya" path="res://assets/sprites/fuel numbers/04_fuel numbers.png" id="11_trtic"]
+[ext_resource type="Texture2D" uid="uid://cnyateoyxgk1n" path="res://assets/sprites/test guy.png" id="12_ir15t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vtaks"]
 atlas = ExtResource("7_gee14")
@@ -264,6 +270,261 @@ _data = {
 &"transition": SubResource("Animation_p57ef")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfjue"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_vtaks"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("top:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1152, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("bottom:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1152, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("retryNotice:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0tnpc"]
+resource_name = "death"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("top:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.25, 1.8666667, 2.5, 4),
+"transitions": PackedFloat32Array(2, 0.5, 2, 1, 2, 1),
+"update": 0,
+"values": [Vector2(1152, 0), Vector2(1152, 150), Vector2(1152, 225), Vector2(1152, 270), Vector2(1152, 300), Vector2(1152, 500)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("bottom:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.25, 1.8666668, 2.5, 4),
+"transitions": PackedFloat32Array(2, 0.5, 2, 1, 2, 1),
+"update": 0,
+"values": [Vector2(1152, 0), Vector2(1152, 150), Vector2(1152, 225), Vector2(1152, 270), Vector2(1152, 300), Vector2(1152, 500)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../transitionPanel:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("bottom:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("top:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dinhu"]
+resource_name = "retry"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("retryNotice:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("bottom:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("top:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../transitionPanel:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kvpfn"]
+resource_name = "retryNotification"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("retryNotice:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vtaks"]
+_data = {
+&"RESET": SubResource("Animation_vtaks"),
+&"death": SubResource("Animation_0tnpc"),
+&"retry": SubResource("Animation_dinhu"),
+&"retryNotification": SubResource("Animation_kvpfn")
+}
+
+[sub_resource type="Animation" id="Animation_kvuet"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_trtic"]
+resource_name = "rotate"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_rotation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.5235987755982988, -0.2617993877991494]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ir15t"]
+_data = {
+&"RESET": SubResource("Animation_kvuet"),
+&"rotate": SubResource("Animation_trtic")
+}
+
+[sub_resource type="Animation" id="Animation_ir15t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ca42v"]
+resource_name = "show"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rysoc"]
+_data = {
+&"RESET": SubResource("Animation_ir15t"),
+&"show": SubResource("Animation_ca42v")
+}
+
 [node name="Game" type="Node2D" unique_id=263533681]
 scale = Vector2(1, 1.0040809)
 script = ExtResource("1_lbhrr")
@@ -324,6 +585,7 @@ expand_mode = 1
 
 [node name="transitionPanel" type="Panel" parent="CanvasLayer" unique_id=1216144462]
 modulate = Color(1, 1, 1, 0)
+z_index = 5
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -335,6 +597,159 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_qyj8n")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/transitionPanel" unique_id=16798360]
 libraries/ = SubResource("AnimationLibrary_u5sy4")
 
+[node name="deathUI" type="Control" parent="CanvasLayer" unique_id=584225313]
+z_index = 5
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="top" type="Panel" parent="CanvasLayer/deathUI" unique_id=6030972]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+scale = Vector2(3, 1)
+pivot_offset_ratio = Vector2(0.5, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_wfjue")
+
+[node name="bottom" type="Panel" parent="CanvasLayer/deathUI" unique_id=11264383]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = 3.1415927
+scale = Vector2(3, 1)
+pivot_offset_ratio = Vector2(0.5, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_wfjue")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/deathUI" unique_id=348305004]
+libraries/ = SubResource("AnimationLibrary_vtaks")
+script = ExtResource("7_u5sy4")
+
+[node name="retryNotice" type="Label" parent="CanvasLayer/deathUI" unique_id=2026619833]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -313.0
+offset_top = -44.0
+offset_right = 313.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Press Space to Retry"
+
+[node name="dialog" type="Control" parent="CanvasLayer" unique_id=202265904]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/dialog" unique_id=1040607799]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 80.0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(150, 200)
+texture = ExtResource("8_gee14")
+expand_mode = 1
+
+[node name="rotateImage" type="AnimationPlayer" parent="CanvasLayer/dialog/TextureRect" unique_id=553635675]
+libraries/ = SubResource("AnimationLibrary_ir15t")
+autoplay = &"rotate"
+speed_scale = 0.75
+
+[node name="Label" type="Label" parent="CanvasLayer/dialog" unique_id=281152757]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_top = 304.0
+offset_right = 603.0
+offset_bottom = 397.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(270, 200)
+theme_override_font_sizes/font_size = 32
+text = "insert text here
+only 2 lines i think, keep these shortttt!"
+vertical_alignment = 1
+
+[node name="animateDialog" type="AnimationPlayer" parent="CanvasLayer/dialog" unique_id=880164203]
+libraries/ = SubResource("AnimationLibrary_rysoc")
+
+[node name="dialogTimer" type="Timer" parent="CanvasLayer/dialog" unique_id=2108612141]
+wait_time = 3.0
+one_shot = true
+
+[node name="beginningSlideshow" type="Control" parent="CanvasLayer" unique_id=1427836222]
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="0" type="TextureRect" parent="CanvasLayer/beginningSlideshow" unique_id=2102033643]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_dinhu")
+expand_mode = 1
+
+[node name="1" type="TextureRect" parent="CanvasLayer/beginningSlideshow" unique_id=416077447]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_kvuet")
+expand_mode = 1
+
+[node name="2" type="TextureRect" parent="CanvasLayer/beginningSlideshow" unique_id=1573543750]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_trtic")
+expand_mode = 1
+
+[node name="3" type="TextureRect" parent="CanvasLayer/beginningSlideshow" unique_id=1921279964]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_ir15t")
+expand_mode = 1
+
 [node name="currentStage" type="Node" parent="." unique_id=2025099382]
 
 [connection signal="energyDrinkCollected" from="." to="CanvasLayer/energyMeter" method="_on_game_energy_drink_collected"]
@@ -343,4 +758,10 @@ libraries/ = SubResource("AnimationLibrary_u5sy4")
 [connection signal="nextStage" from="." to="CanvasLayer/energyMeter" method="_on_game_next_stage"]
 [connection signal="stageStart" from="." to="player" method="_on_game_stage_start"]
 [connection signal="stageStart" from="." to="CanvasLayer/intensity" method="_on_game_stage_start"]
+[connection signal="startGame" from="." to="player" method="_on_game_start_game"]
+[connection signal="startGame" from="." to="CanvasLayer/energyMeter" method="_on_game_start_game"]
+[connection signal="scientistDialog" from="player" to="." method="_on_player_scientist_dialog"]
 [connection signal="takeDamage" from="player" to="CanvasLayer/energyMeter" method="_on_player_take_damage"]
+[connection signal="playerDied" from="CanvasLayer/energyMeter" to="player" method="_on_energy_meter_player_died"]
+[connection signal="retry" from="CanvasLayer/energyMeter" to="." method="_on_energy_meter_retry"]
+[connection signal="retry" from="CanvasLayer/energyMeter" to="player" method="_on_energy_meter_retry"]

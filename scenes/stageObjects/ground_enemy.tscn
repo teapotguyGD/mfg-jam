@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://b02i6tuycjkui"]
 
-[ext_resource type="Script" uid="uid://ct4h4y5sgby04" path="res://scripts/ground_enemy.gd" id="1_a3meg"]
-[ext_resource type="Texture2D" uid="uid://by8alafns8ovt" path="res://assets/sprites/fish1.png" id="1_kpkpt"]
-[ext_resource type="Texture2D" uid="uid://b18838ugpprvw" path="res://assets/sprites/fan.png" id="2_5g0ai"]
-[ext_resource type="Texture2D" uid="uid://bojfetvfvcgep" path="res://assets/sprites/stickyWall.png" id="3_uircg"]
+[ext_resource type="Script" uid="uid://ct4h4y5sgby04" path="res://scripts/ground_enemy.gd" id="1_5n8as"]
+[ext_resource type="Texture2D" uid="uid://cdw2rxolattfn" path="res://assets/sprites/other animations/groundAttack.png" id="2_5n8as"]
+[ext_resource type="Texture2D" uid="uid://bl4l0t6yom60w" path="res://assets/sprites/other animations/groundDeath.png" id="3_iydti"]
+[ext_resource type="Texture2D" uid="uid://c62oy3byreier" path="res://assets/sprites/other animations/groundWalk.png" id="4_umooh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wfjue"]
-size = Vector2(64, 64)
+size = Vector2(81, 90)
 
 [sub_resource type="Animation" id="Animation_5g0ai"]
 length = 0.001
@@ -20,7 +20,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1.8984075, 0, 0, 1)]
+"values": [Color(1, 1, 1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -48,7 +48,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(18.892157, 18.892157, 18.892157, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -90,7 +90,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(0.40612632, 1),
 "update": 0,
-"values": [Color(4.416, 4.416, 4.416, 1), Color(1, 0, 0, 1)]
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_0a2c8"]
@@ -105,7 +105,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5, 1),
 "transitions": PackedFloat32Array(0.5, 1, 1),
 "update": 0,
-"values": [Color(18.892157, 18.892157, 18.892157, 0), Color(4.415934, 4.415934, 4.415934, 1), Color(1, 0, 0, 1)]
+"values": [Color(18.892157, 18.892157, 18.892157, 0), Color(4.415934, 4.415934, 4.415934, 1), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jdci5"]
@@ -117,46 +117,157 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kpkpt"]
-size = Vector2(218, 128)
+size = Vector2(140, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxq04"]
+atlas = ExtResource("2_5n8as")
+region = Rect2(0, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umooh"]
+atlas = ExtResource("2_5n8as")
+region = Rect2(3508, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fotm"]
+atlas = ExtResource("2_5n8as")
+region = Rect2(7016, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_up733"]
+atlas = ExtResource("2_5n8as")
+region = Rect2(10524, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi7l7"]
+atlas = ExtResource("2_5n8as")
+region = Rect2(0, 2480, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qoiev"]
+atlas = ExtResource("2_5n8as")
+region = Rect2(10524, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky677"]
+atlas = ExtResource("2_5n8as")
+region = Rect2(3508, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iln8l"]
+atlas = ExtResource("2_5n8as")
+region = Rect2(0, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qctn2"]
+atlas = ExtResource("3_iydti")
+region = Rect2(0, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l71mb"]
+atlas = ExtResource("3_iydti")
+region = Rect2(3508, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hh1ow"]
+atlas = ExtResource("3_iydti")
+region = Rect2(7016, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8j0q"]
+atlas = ExtResource("3_iydti")
+region = Rect2(10524, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sip5v"]
+atlas = ExtResource("3_iydti")
+region = Rect2(0, 2480, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8potl"]
+atlas = ExtResource("4_umooh")
+region = Rect2(0, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5yg4"]
+atlas = ExtResource("4_umooh")
+region = Rect2(3508, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkgy0"]
+atlas = ExtResource("4_umooh")
+region = Rect2(7016, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r74sv"]
+atlas = ExtResource("4_umooh")
+region = Rect2(10524, 0, 3508, 2480)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qyj8n"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_5g0ai")
+"texture": SubResource("AtlasTexture_bxq04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_umooh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8fotm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_up733")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oi7l7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qoiev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ky677")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iln8l")
 }],
 "loop": 0,
 "name": &"attack",
-"speed": 2.0
+"speed": 16.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_uircg")
+"texture": SubResource("AtlasTexture_qctn2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l71mb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hh1ow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8j0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sip5v")
 }],
 "loop": 0,
 "name": &"death",
-"speed": 5.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_kpkpt")
+"texture": SubResource("AtlasTexture_8potl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5yg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkgy0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r74sv")
 }],
 "loop": 1,
 "name": &"move",
-"speed": 5.0
+"speed": 7.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a3meg"]
-size = Vector2(200, 64)
+size = Vector2(172, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t2poe"]
-size = Vector2(64, 64)
+size = Vector2(81, 90)
 
 [node name="groundEnemy" type="CharacterBody2D" unique_id=1215999808]
 collision_layer = 2
-script = ExtResource("1_a3meg")
+script = ExtResource("1_5n8as")
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=1686326174]
+position = Vector2(-4.5, -10)
 shape = SubResource("RectangleShape2D_wfjue")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=13681272]
@@ -168,7 +279,7 @@ libraries/ = SubResource("AnimationLibrary_jdci5")
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pivot/attackbox" unique_id=274129028]
-position = Vector2(109, 0)
+position = Vector2(57, 3)
 shape = SubResource("RectangleShape2D_kpkpt")
 debug_color = Color(0.093383275, 0.9008793, 0, 0.41960785)
 
@@ -181,18 +292,21 @@ position = Vector2(32, 0)
 target_position = Vector2(0, 40)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="pivot" unique_id=1291362742]
-modulate = Color(1.8984075, 0, 0, 1)
-scale = Vector2(3, 3)
+position = Vector2(30, -25)
+scale = Vector2(0.05, 0.05)
 sprite_frames = SubResource("SpriteFrames_qyj8n")
-animation = &"move"
+animation = &"attack"
 autoplay = "move"
+frame = 7
+frame_progress = 1.0
+flip_h = true
 
 [node name="hitbox" type="Area2D" parent="pivot" unique_id=1227950224]
 collision_mask = 2
-metadata/damage = 10
+metadata/damage = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pivot/hitbox" unique_id=1667529008]
-position = Vector2(68, 0)
+position = Vector2(41, 3)
 shape = SubResource("RectangleShape2D_a3meg")
 disabled = true
 debug_color = Color(1, 0.25151777, 0.2661692, 0.41960785)
@@ -202,6 +316,7 @@ collision_mask = 2
 metadata/diveOrb = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1174588821]
+position = Vector2(-4.5, -10)
 shape = SubResource("RectangleShape2D_t2poe")
 
 [connection signal="body_entered" from="pivot/attackbox" to="." method="_on_attackbox_body_entered"]

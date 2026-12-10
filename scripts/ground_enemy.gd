@@ -16,7 +16,7 @@ var active = false
 var canSwitch = true
 var turnDB = false
 var attacking = false
-var attackCD = 1 # in seconds
+var attackCD = 0.01 # in seconds
 var attackDB = false
 
 var health = 2

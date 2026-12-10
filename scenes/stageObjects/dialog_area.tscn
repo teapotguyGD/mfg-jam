@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://g4qd5o52wx45"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qyj8n"]
+
+[node name="dialogArea" type="Area2D" unique_id=1884197859]
+metadata/dialog = "hello i like mangos"
+metadata/activated = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=132121486]
+shape = SubResource("RectangleShape2D_qyj8n")

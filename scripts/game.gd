@@ -5,20 +5,37 @@ extends Node2D
 @onready var player: CharacterBody2D = %player
 @onready var transition_animation_player: AnimationPlayer = $CanvasLayer/transitionPanel/AnimationPlayer
 @onready var camera: Camera2D = $player/Camera2D
+@onready var dialog_animator: AnimationPlayer = $CanvasLayer/dialog/animateDialog
+@onready var dialog_label: Label = $CanvasLayer/dialog/Label
+@onready var dialog_timer: Timer = $CanvasLayer/dialog/dialogTimer
+@onready var beginning_slideshow: Control = $CanvasLayer/beginningSlideshow
 
 
 signal energyDrinkCollected
 signal nextStage
 signal stageStart
+signal startGame
 
 const STAGES = [preload("uid://b3ol26ch20r38"), # stages IN ORDER
 preload("uid://cvn3up2edwdc1"),
 ]
 
+var slideshowTextures = []
+var currentSlide = 0
+var canContinueSlideshow = true
+var currentSlideshowType = "nil"
+
 var stageNumber = 0
+var talking = false
+var talkingTime = 5
+var gameStarted = false
 
 func _ready() -> void:
-	next_stage()
+	_slideshow("beginning")
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("continueSlideshow") and not gameStarted:
+		next_slide()
 
 func _on_collected():
 	energyDrinkCollected.emit()
@@ -39,14 +56,15 @@ func next_stage():
 	stage.get_node("finishArea").stageFinished.connect(transition)
 	
 	drinks = stage.get_node("Drinks")
-	for drink in drinks.get_children():
-		drink.collected.connect(_on_collected)
+	drinks.child_entered_tree.connect(connectDrink)
 	
 	stageStart.emit()
 	
+	if stage.get_node_or_null("enteranceWall") != null:
+		stage.get_node("enteranceWall").get_node("CollisionShape2D").set_deferred("disabled", true) # make sure its off for respawns
 	await get_tree().create_timer(1.25).timeout
-	if current_stage.get_node_or_null("enteranceWall") != null: # will scream at you, ignore it
-		current_stage.get_node("enteranceWall").get_node("CollisionShape2D").set_deferred("disabled", false)
+	if stage.get_node_or_null("enteranceWall") != null:
+		stage.get_node("enteranceWall").get_node("CollisionShape2D").set_deferred("disabled", false)
 
 func transition():
 	nextStage.emit()
@@ -56,3 +74,61 @@ func transition():
 	transition_animation_player.play("out")
 	
 	next_stage()
+
+func connectDrink(drink):
+	drink.collected.connect(_on_collected)
+
+func _on_energy_meter_retry() -> void:
+	stageNumber -= 1
+	nextStage.emit()
+	next_stage()
+
+func _on_player_scientist_dialog(dialog) -> void:
+	dialog_timer.stop()
+	
+	if talking:
+		dialog_animator.play_backwards("show")
+		await dialog_animator.animation_finished
+	
+	talking = true
+	dialog_animator.play("show")
+	dialog_label.text = dialog
+	dialog_timer.start()
+	await dialog_timer.timeout
+	if talking:
+		dialog_animator.play_backwards("show")
+		await dialog_animator.animation_finished
+		talking = false
+
+func _slideshow(type):
+	currentSlideshowType = type
+	
+	if type == "beginning":
+		slideshowTextures.clear()
+		for texture in beginning_slideshow.get_children():
+			slideshowTextures.append(texture) # assumes that in the editor the slides are how they should in order from top to bottom
+		
+		slideshowTextures[0].modulate = Color(1.0, 1.0, 1.0, 1.0)
+		currentSlide = 0
+
+func next_slide():
+	if not canContinueSlideshow: return
+	canContinueSlideshow = true
+	
+	currentSlide += 1
+	if currentSlide > slideshowTextures.size() - 1:
+		startGame.emit()
+		transition()
+		gameStarted = true
+		canContinueSlideshow = true
+		return
+	
+	
+	var slideTweenINTO = create_tween()
+	slideTweenINTO.tween_property(slideshowTextures[currentSlide], "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.5)
+	
+	var slideTweenOUT = create_tween()
+	slideTweenOUT.tween_property(slideshowTextures[currentSlide - 1], "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.5)
+	
+	await slideTweenOUT.finished
+	canContinueSlideshow = true

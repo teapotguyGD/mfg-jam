@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b621623v6jnn7"
-path="res://.godot/imported/wall hang.png-8aef7bc6631e967197a2e30ce40d0a11.ctex"
+uid="uid://dt1ef38bydb07"
+path="res://.godot/imported/slow run (2).png-53f9516ae652b6ce7ca29a7066b32299.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/wall hang.png"
-dest_files=["res://.godot/imported/wall hang.png-8aef7bc6631e967197a2e30ce40d0a11.ctex"]
+source_file="res://assets/sprites/player/slow run (2).png"
+dest_files=["res://.godot/imported/slow run (2).png-53f9516ae652b6ce7ca29a7066b32299.ctex"]
 
 [params]
 

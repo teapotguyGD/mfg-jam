@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://coyam2khqio4s"]
 
-[ext_resource type="Script" uid="uid://c5k822r5vjywy" path="res://scripts/air_enemy.gd" id="1_1wa4j"]
-[ext_resource type="Texture2D" uid="uid://by8alafns8ovt" path="res://assets/sprites/fish1.png" id="1_m22n2"]
-[ext_resource type="Texture2D" uid="uid://cnyateoyxgk1n" path="res://assets/sprites/test guy.png" id="2_s3vmp"]
-[ext_resource type="Texture2D" uid="uid://bojfetvfvcgep" path="res://assets/sprites/stickyWall.png" id="2_ye2ly"]
-[ext_resource type="Texture2D" uid="uid://b18838ugpprvw" path="res://assets/sprites/fan.png" id="4_s3vmp"]
+[ext_resource type="Script" uid="uid://c5k822r5vjywy" path="res://scripts/air_enemy.gd" id="1_mviqa"]
+[ext_resource type="Texture2D" uid="uid://by8alafns8ovt" path="res://assets/sprites/fish1.png" id="2_0jywl"]
+[ext_resource type="Texture2D" uid="uid://bojfetvfvcgep" path="res://assets/sprites/stickyWall.png" id="3_7vyub"]
+[ext_resource type="Texture2D" uid="uid://cnyateoyxgk1n" path="res://assets/sprites/test guy.png" id="4_sasip"]
+[ext_resource type="Texture2D" uid="uid://b18838ugpprvw" path="res://assets/sprites/fan.png" id="5_6whfe"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qyj8n"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_m22n2")
+"texture": ExtResource("2_0jywl")
 }],
 "loop": 0,
 "name": &"death",
@@ -18,7 +18,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_ye2ly")
+"texture": ExtResource("3_7vyub")
 }],
 "loop": 1,
 "name": &"drill",
@@ -26,7 +26,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_m22n2")
+"texture": ExtResource("2_0jywl")
 }],
 "loop": 1,
 "name": &"float",
@@ -34,7 +34,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_s3vmp")
+"texture": ExtResource("4_sasip")
 }],
 "loop": 1,
 "name": &"stunned",
@@ -42,7 +42,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_s3vmp")
+"texture": ExtResource("5_6whfe")
 }],
 "loop": 0,
 "name": &"windup",
@@ -308,7 +308,7 @@ radius = 36.013885
 
 [node name="air_enemy" type="CharacterBody2D" unique_id=1836634869]
 collision_layer = 2
-script = ExtResource("1_1wa4j")
+script = ExtResource("1_mviqa")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=70926320]
 scale = Vector2(3, 3)
@@ -325,6 +325,7 @@ libraries/ = SubResource("AnimationLibrary_bp1fr")
 [node name="hitbox" type="Area2D" parent="." unique_id=731854388]
 collision_mask = 2
 metadata/damage = 15
+metadata/diveSaves = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=141047132]
 shape = SubResource("CircleShape2D_qyj8n")

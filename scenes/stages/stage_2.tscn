@@ -1,20 +1,20 @@
 [gd_scene format=4 uid="uid://cvn3up2edwdc1"]
 
-[ext_resource type="PackedScene" uid="uid://b83wosbqnfhik" path="res://scenes/fan.tscn" id="1_u60j5"]
-[ext_resource type="PackedScene" uid="uid://bowdhikca77go" path="res://scenes/energyDrink.tscn" id="2_fbmvv"]
-[ext_resource type="PackedScene" uid="uid://ctn0nj6keaswa" path="res://scenes/dive_orb.tscn" id="2_udm74"]
-[ext_resource type="PackedScene" uid="uid://bapk7itxtcj1p" path="res://scenes/waypoint.tscn" id="3_sv3jd"]
-[ext_resource type="PackedScene" uid="uid://l3wxq6wreeye" path="res://scenes/basic_enemy.tscn" id="3_x5gfk"]
-[ext_resource type="PackedScene" uid="uid://b02i6tuycjkui" path="res://scenes/ground_enemy.tscn" id="4_sv3jd"]
-[ext_resource type="Texture2D" uid="uid://3exj78ekep7m" path="res://assets/sprites/spikesTile.png" id="5_fbmvv"]
-[ext_resource type="Texture2D" uid="uid://uqask82o4num" path="res://assets/sprites/spritesheet.png" id="6_5gc2f"]
-[ext_resource type="PackedScene" uid="uid://coyam2khqio4s" path="res://scenes/air_enemy.tscn" id="6_fbmvv"]
-[ext_resource type="Texture2D" uid="uid://bojfetvfvcgep" path="res://assets/sprites/stickyWall.png" id="7_gmy77"]
-[ext_resource type="PackedScene" uid="uid://c5g2t6fn2emq" path="res://scenes/gauntlet.tscn" id="8_bgl7i"]
-[ext_resource type="Texture2D" uid="uid://cbcjn0oktqqtu" path="res://assets/sprites/gauntlet door.png" id="9_vhu3l"]
-[ext_resource type="PackedScene" uid="uid://b1c4btgqj35i3" path="res://scenes/finish_area.tscn" id="10_rg1e5"]
-[ext_resource type="PackedScene" uid="uid://q66v1xbhe8wt" path="res://scenes/enemy_spawner.tscn" id="12_5gc2f"]
-[ext_resource type="PackedScene" uid="uid://ya7jaqktkibf" path="res://scenes/enterance_wall.tscn" id="15_5gc2f"]
+[ext_resource type="PackedScene" uid="uid://b83wosbqnfhik" path="res://scenes/stageObjects/fan.tscn" id="1_c6g5y"]
+[ext_resource type="PackedScene" uid="uid://bowdhikca77go" path="res://scenes/stageObjects/energyDrink.tscn" id="2_7uojs"]
+[ext_resource type="PackedScene" uid="uid://ctn0nj6keaswa" path="res://scenes/stageObjects/dive_orb.tscn" id="3_uxcf5"]
+[ext_resource type="PackedScene" uid="uid://bapk7itxtcj1p" path="res://scenes/stageObjects/waypoint.tscn" id="4_hfdjn"]
+[ext_resource type="PackedScene" uid="uid://l3wxq6wreeye" path="res://scenes/stageObjects/basic_enemy.tscn" id="5_5omt5"]
+[ext_resource type="PackedScene" uid="uid://b02i6tuycjkui" path="res://scenes/stageObjects/ground_enemy.tscn" id="6_fy037"]
+[ext_resource type="PackedScene" uid="uid://coyam2khqio4s" path="res://scenes/stageObjects/air_enemy.tscn" id="7_3u5rb"]
+[ext_resource type="Texture2D" uid="uid://3exj78ekep7m" path="res://assets/sprites/spikesTile.png" id="8_u0c8k"]
+[ext_resource type="Texture2D" uid="uid://uqask82o4num" path="res://assets/sprites/spritesheet.png" id="9_omtnq"]
+[ext_resource type="Texture2D" uid="uid://bojfetvfvcgep" path="res://assets/sprites/stickyWall.png" id="10_blmdx"]
+[ext_resource type="PackedScene" uid="uid://c5g2t6fn2emq" path="res://scenes/stageObjects/gauntlet.tscn" id="11_2jk0g"]
+[ext_resource type="Texture2D" uid="uid://cbcjn0oktqqtu" path="res://assets/sprites/gauntlet door.png" id="12_sctd7"]
+[ext_resource type="PackedScene" uid="uid://q66v1xbhe8wt" path="res://scenes/stageObjects/enemy_spawner.tscn" id="13_mbrk8"]
+[ext_resource type="PackedScene" uid="uid://b1c4btgqj35i3" path="res://scenes/stageObjects/finish_area.tscn" id="14_d5e8v"]
+[ext_resource type="PackedScene" uid="uid://ya7jaqktkibf" path="res://scenes/stageObjects/enterance_wall.tscn" id="15_n7txi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5dmcs"]
 size = Vector2(400, 120)
@@ -23,14 +23,15 @@ size = Vector2(400, 120)
 size = Vector2(400, 120)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ogfy0"]
-texture = ExtResource("5_fbmvv")
+texture = ExtResource("8_u0c8k")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 0:0/0/custom_data_1 = 20
+0:0/0/custom_data_2 = true
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_axq8d"]
-texture = ExtResource("6_5gc2f")
+texture = ExtResource("9_omtnq")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
@@ -42,7 +43,7 @@ texture_region_size = Vector2i(64, 64)
 3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0.5644722, 32, 32, -32, 32)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o0pmy"]
-texture = ExtResource("7_gmy77")
+texture = ExtResource("10_blmdx")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
@@ -55,6 +56,8 @@ custom_data_layer_0/name = "sticky"
 custom_data_layer_0/type = 1
 custom_data_layer_1/name = "damage"
 custom_data_layer_1/type = 2
+custom_data_layer_2/name = "diveOrb"
+custom_data_layer_2/type = 1
 sources/6 = SubResource("TileSetAtlasSource_axq8d")
 sources/8 = SubResource("TileSetAtlasSource_o0pmy")
 sources/0 = SubResource("TileSetAtlasSource_ogfy0")
@@ -162,7 +165,7 @@ size = Vector2(20, 276)
 
 [node name="Fans" type="Node" parent="." unique_id=1289753981]
 
-[node name="fan5" parent="Fans" unique_id=97791985 instance=ExtResource("1_u60j5")]
+[node name="fan5" parent="Fans" unique_id=97791985 instance=ExtResource("1_c6g5y")]
 position = Vector2(98, -2457)
 rotation = 1.5707964
 
@@ -173,7 +176,7 @@ shape = SubResource("RectangleShape2D_5dmcs")
 [node name="CPUParticles2D" parent="Fans/fan5" index="1" unique_id=1406723214]
 lifetime = 1.5
 
-[node name="fan6" parent="Fans" unique_id=1936751426 instance=ExtResource("1_u60j5")]
+[node name="fan6" parent="Fans" unique_id=1936751426 instance=ExtResource("1_c6g5y")]
 position = Vector2(547, -2457)
 rotation = 1.5707964
 
@@ -184,7 +187,7 @@ shape = SubResource("RectangleShape2D_5dmcs")
 [node name="CPUParticles2D" parent="Fans/fan6" index="1" unique_id=1406723214]
 lifetime = 1.5
 
-[node name="fan3" parent="Fans" unique_id=1796442577 instance=ExtResource("1_u60j5")]
+[node name="fan3" parent="Fans" unique_id=1796442577 instance=ExtResource("1_c6g5y")]
 position = Vector2(-539, -1863)
 
 [node name="CollisionShape2D" parent="Fans/fan3/Area2D" parent_id_path=PackedInt32Array(1796442577, 396056774) index="0" unique_id=71691761]
@@ -194,7 +197,7 @@ shape = SubResource("RectangleShape2D_8mhh4")
 [node name="CPUParticles2D" parent="Fans/fan3" index="1" unique_id=1406723214]
 lifetime = 1.6
 
-[node name="fan4" parent="Fans" unique_id=507709469 instance=ExtResource("1_u60j5")]
+[node name="fan4" parent="Fans" unique_id=507709469 instance=ExtResource("1_c6g5y")]
 position = Vector2(-539, -2000)
 
 [node name="CollisionShape2D" parent="Fans/fan4/Area2D" parent_id_path=PackedInt32Array(507709469, 396056774) index="0" unique_id=71691761]
@@ -204,86 +207,86 @@ shape = SubResource("RectangleShape2D_8mhh4")
 [node name="CPUParticles2D" parent="Fans/fan4" index="1" unique_id=1406723214]
 lifetime = 1.6
 
-[node name="fan2" parent="Fans" unique_id=2046191174 instance=ExtResource("1_u60j5")]
+[node name="fan2" parent="Fans" unique_id=2046191174 instance=ExtResource("1_c6g5y")]
 position = Vector2(1062, -617)
 rotation = -1.5707964
 
-[node name="fan" parent="Fans" unique_id=1995638869 instance=ExtResource("1_u60j5")]
+[node name="fan" parent="Fans" unique_id=1995638869 instance=ExtResource("1_c6g5y")]
 position = Vector2(1060, 152)
 rotation = -1.5707964
 
 [node name="Drinks" type="Node" parent="." unique_id=1316434990]
 
-[node name="energyDrink" parent="Drinks" unique_id=1978996167 instance=ExtResource("2_fbmvv")]
+[node name="energyDrink" parent="Drinks" unique_id=1978996167 instance=ExtResource("2_7uojs")]
 position = Vector2(-152, -704)
 
-[node name="energyDrink2" parent="Drinks" unique_id=29614858 instance=ExtResource("2_fbmvv")]
+[node name="energyDrink2" parent="Drinks" unique_id=29614858 instance=ExtResource("2_7uojs")]
 position = Vector2(642, -322)
 
-[node name="energyDrink3" parent="Drinks" unique_id=371724310 instance=ExtResource("2_fbmvv")]
+[node name="energyDrink3" parent="Drinks" unique_id=371724310 instance=ExtResource("2_7uojs")]
 position = Vector2(441, -657)
 
-[node name="energyDrink4" parent="Drinks" unique_id=1170798763 instance=ExtResource("2_fbmvv")]
+[node name="energyDrink4" parent="Drinks" unique_id=1170798763 instance=ExtResource("2_7uojs")]
 position = Vector2(-199, -1726)
 
-[node name="energyDrink5" parent="Drinks" unique_id=2044260286 instance=ExtResource("2_fbmvv")]
+[node name="energyDrink5" parent="Drinks" unique_id=2044260286 instance=ExtResource("2_7uojs")]
 position = Vector2(816, -1731)
 
-[node name="energyDrink6" parent="Drinks" unique_id=82109918 instance=ExtResource("2_fbmvv")]
+[node name="energyDrink6" parent="Drinks" unique_id=82109918 instance=ExtResource("2_7uojs")]
 position = Vector2(322, -1747)
 
-[node name="energyDrink7" parent="Drinks" unique_id=1301358783 instance=ExtResource("2_fbmvv")]
+[node name="energyDrink7" parent="Drinks" unique_id=1301358783 instance=ExtResource("2_7uojs")]
 position = Vector2(-348, -1414)
 
 [node name="diveOrbs" type="Node" parent="." unique_id=721988177]
 
-[node name="diveOrb" parent="diveOrbs" unique_id=399329000 instance=ExtResource("2_udm74")]
+[node name="diveOrb" parent="diveOrbs" unique_id=399329000 instance=ExtResource("3_uxcf5")]
 position = Vector2(734, -544)
 
-[node name="diveOrb2" parent="diveOrbs" unique_id=1525056183 instance=ExtResource("2_udm74")]
+[node name="diveOrb2" parent="diveOrbs" unique_id=1525056183 instance=ExtResource("3_uxcf5")]
 position = Vector2(4, -772)
 
-[node name="diveOrb3" parent="diveOrbs" unique_id=358224033 instance=ExtResource("2_udm74")]
+[node name="diveOrb3" parent="diveOrbs" unique_id=358224033 instance=ExtResource("3_uxcf5")]
 position = Vector2(-256, -1032)
 
-[node name="diveOrb4" parent="diveOrbs" unique_id=53381763 instance=ExtResource("2_udm74")]
+[node name="diveOrb4" parent="diveOrbs" unique_id=53381763 instance=ExtResource("3_uxcf5")]
 position = Vector2(886, -1037)
 
-[node name="diveOrb7" parent="diveOrbs" unique_id=88210923 instance=ExtResource("2_udm74")]
+[node name="diveOrb7" parent="diveOrbs" unique_id=88210923 instance=ExtResource("3_uxcf5")]
 position = Vector2(67, -1638)
 
-[node name="diveOrb8" parent="diveOrbs" unique_id=1788342313 instance=ExtResource("2_udm74")]
+[node name="diveOrb8" parent="diveOrbs" unique_id=1788342313 instance=ExtResource("3_uxcf5")]
 position = Vector2(583, -1635)
 
-[node name="diveOrb9" parent="diveOrbs" unique_id=212479761 instance=ExtResource("2_udm74")]
+[node name="diveOrb9" parent="diveOrbs" unique_id=212479761 instance=ExtResource("3_uxcf5")]
 position = Vector2(-336, -1783)
 
-[node name="diveOrb10" parent="diveOrbs" unique_id=149496300 instance=ExtResource("2_udm74")]
+[node name="diveOrb10" parent="diveOrbs" unique_id=149496300 instance=ExtResource("3_uxcf5")]
 position = Vector2(-336, -1933)
 
 [node name="Waypoints" type="Node" parent="." unique_id=1118076661]
 
-[node name="waypoint" parent="Waypoints" unique_id=1187753012 instance=ExtResource("3_sv3jd")]
+[node name="waypoint" parent="Waypoints" unique_id=1187753012 instance=ExtResource("4_hfdjn")]
 position = Vector2(431, -611)
 
-[node name="waypoint2" parent="Waypoints" unique_id=169458332 instance=ExtResource("3_sv3jd")]
+[node name="waypoint2" parent="Waypoints" unique_id=169458332 instance=ExtResource("4_hfdjn")]
 position = Vector2(106, -197)
 
-[node name="waypoint3" parent="Waypoints" unique_id=689319172 instance=ExtResource("3_sv3jd")]
+[node name="waypoint3" parent="Waypoints" unique_id=689319172 instance=ExtResource("4_hfdjn")]
 position = Vector2(101, -887)
 
-[node name="waypoint4" parent="Waypoints" unique_id=249088265 instance=ExtResource("3_sv3jd")]
+[node name="waypoint4" parent="Waypoints" unique_id=249088265 instance=ExtResource("4_hfdjn")]
 position = Vector2(254, -965)
 
 [node name="Enemies" type="Node" parent="." unique_id=557865004]
 
-[node name="basicEnemy" parent="Enemies" unique_id=1210122847 instance=ExtResource("3_x5gfk")]
+[node name="basicEnemy" parent="Enemies" unique_id=1210122847 instance=ExtResource("5_5omt5")]
 position = Vector2(479, -286)
 
-[node name="groundEnemy" parent="Enemies" unique_id=1215999808 instance=ExtResource("4_sv3jd")]
+[node name="groundEnemy" parent="Enemies" unique_id=1215999808 instance=ExtResource("6_fy037")]
 position = Vector2(1075, -1823)
 
-[node name="air_enemy" parent="Enemies" unique_id=1836634869 instance=ExtResource("6_fbmvv")]
+[node name="air_enemy" parent="Enemies" unique_id=1836634869 instance=ExtResource("7_3u5rb")]
 position = Vector2(429, -876)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1055832528]
@@ -293,7 +296,7 @@ tile_set = SubResource("TileSet_j6h50")
 [node name="spawnPoint" type="Node2D" parent="." unique_id=603412725]
 position = Vector2(-608, 422)
 
-[node name="gauntlet" parent="." unique_id=1227449877 instance=ExtResource("8_bgl7i")]
+[node name="gauntlet" parent="." unique_id=1227449877 instance=ExtResource("11_2jk0g")]
 
 [node name="Node2D" parent="gauntlet/Doors" parent_id_path=PackedInt32Array(1227449877, 268140581) index="0" unique_id=1798921413]
 position = Vector2(-97, -1430)
@@ -307,7 +310,7 @@ scale = Vector2(1, 2)
 
 [node name="leftSPRITE" type="Sprite2D" parent="gauntlet/Doors/Node2D3/door" unique_id=47669655]
 rotation = 0.005294756
-texture = ExtResource("9_vhu3l")
+texture = ExtResource("12_sctd7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="gauntlet/Doors/Node2D3/door" unique_id=194899771]
 shape = SubResource("RectangleShape2D_qyj8n")
@@ -324,7 +327,7 @@ scale = Vector2(1, 2)
 
 [node name="leftSPRITE" type="Sprite2D" parent="gauntlet/Doors/Node2D4/door" unique_id=458860941]
 rotation = 0.005294756
-texture = ExtResource("9_vhu3l")
+texture = ExtResource("12_sctd7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="gauntlet/Doors/Node2D4/door" unique_id=461002307]
 shape = SubResource("RectangleShape2D_qyj8n")
@@ -335,89 +338,92 @@ libraries/ = SubResource("AnimationLibrary_6abnr")
 [node name="Node2D2" parent="gauntlet/Doors" parent_id_path=PackedInt32Array(1227449877, 268140581) index="3" unique_id=1410067693]
 position = Vector2(737, -1434)
 
-[node name="waypoint5" parent="gauntlet/Waypoints" parent_id_path=PackedInt32Array(1227449877, 1207246689) index="0" unique_id=1999208251 instance=ExtResource("3_sv3jd")]
+[node name="waypoint5" parent="gauntlet/Waypoints" parent_id_path=PackedInt32Array(1227449877, 1207246689) index="0" unique_id=1999208251 instance=ExtResource("4_hfdjn")]
 position = Vector2(13, -1238)
 
-[node name="waypoint6" parent="gauntlet/Waypoints" parent_id_path=PackedInt32Array(1227449877, 1207246689) index="1" unique_id=2092555549 instance=ExtResource("3_sv3jd")]
+[node name="waypoint6" parent="gauntlet/Waypoints" parent_id_path=PackedInt32Array(1227449877, 1207246689) index="1" unique_id=2092555549 instance=ExtResource("4_hfdjn")]
 position = Vector2(588, -1249)
 
-[node name="waypoint7" parent="gauntlet/Waypoints" parent_id_path=PackedInt32Array(1227449877, 1207246689) index="2" unique_id=172953827 instance=ExtResource("3_sv3jd")]
+[node name="waypoint7" parent="gauntlet/Waypoints" parent_id_path=PackedInt32Array(1227449877, 1207246689) index="2" unique_id=172953827 instance=ExtResource("4_hfdjn")]
 position = Vector2(318, -1619)
 
-[node name="waypoint8" parent="gauntlet/Waypoints" parent_id_path=PackedInt32Array(1227449877, 1207246689) index="3" unique_id=2142979865 instance=ExtResource("3_sv3jd")]
+[node name="waypoint8" parent="gauntlet/Waypoints" parent_id_path=PackedInt32Array(1227449877, 1207246689) index="3" unique_id=2142979865 instance=ExtResource("4_hfdjn")]
 position = Vector2(161, -1727)
 
-[node name="waypoint9" parent="gauntlet/Waypoints" parent_id_path=PackedInt32Array(1227449877, 1207246689) index="4" unique_id=1210588319 instance=ExtResource("3_sv3jd")]
+[node name="waypoint9" parent="gauntlet/Waypoints" parent_id_path=PackedInt32Array(1227449877, 1207246689) index="4" unique_id=1210588319 instance=ExtResource("4_hfdjn")]
 position = Vector2(483, -1727)
 
-[node name="enemySpawner" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="0" unique_id=1616192707 instance=ExtResource("12_5gc2f")]
+[node name="enemySpawner" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="0" unique_id=1616192707 instance=ExtResource("13_mbrk8")]
 position = Vector2(595, -1189)
 metadata/wave = 1
 metadata/enemy = "basic"
 
-[node name="enemySpawner3" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="1" unique_id=1306216747 instance=ExtResource("12_5gc2f")]
+[node name="enemySpawner3" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="1" unique_id=1306216747 instance=ExtResource("13_mbrk8")]
 position = Vector2(318, -1501)
 metadata/wave = 1
 metadata/enemy = "ground"
 
-[node name="enemySpawner4" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="2" unique_id=379585320 instance=ExtResource("12_5gc2f")]
+[node name="enemySpawner4" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="2" unique_id=379585320 instance=ExtResource("13_mbrk8")]
 position = Vector2(312, -1192)
 metadata/wave = 2
 metadata/enemy = "ground"
 
-[node name="enemySpawner5" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="3" unique_id=790216706 instance=ExtResource("12_5gc2f")]
+[node name="enemySpawner5" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="3" unique_id=790216706 instance=ExtResource("13_mbrk8")]
 position = Vector2(258.00003, -1789)
 metadata/wave = 2
 metadata/enemy = "air"
 
-[node name="enemySpawner6" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="4" unique_id=9333751 instance=ExtResource("12_5gc2f")]
+[node name="enemySpawner6" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="4" unique_id=9333751 instance=ExtResource("13_mbrk8")]
 position = Vector2(363, -1791)
 metadata/wave = 2
 metadata/enemy = "air"
 
-[node name="enemySpawner7" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="5" unique_id=528043311 instance=ExtResource("12_5gc2f")]
+[node name="enemySpawner7" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="5" unique_id=528043311 instance=ExtResource("13_mbrk8")]
 position = Vector2(450, -1194)
 metadata/wave = 3
 metadata/enemy = "ground"
 
-[node name="enemySpawner8" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="6" unique_id=915736436 instance=ExtResource("12_5gc2f")]
+[node name="enemySpawner8" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="6" unique_id=915736436 instance=ExtResource("13_mbrk8")]
 position = Vector2(166, -1196)
 metadata/wave = 3
 metadata/enemy = "ground"
 
-[node name="enemySpawner9" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="7" unique_id=1918406029 instance=ExtResource("12_5gc2f")]
+[node name="enemySpawner9" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="7" unique_id=1918406029 instance=ExtResource("13_mbrk8")]
 position = Vector2(623, -1482.9999)
 metadata/wave = 3
 metadata/enemy = "air"
 
-[node name="enemySpawner10" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="8" unique_id=1866397392 instance=ExtResource("12_5gc2f")]
+[node name="enemySpawner10" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="8" unique_id=1866397392 instance=ExtResource("13_mbrk8")]
 position = Vector2(14.000061, -1471)
 metadata/wave = 3
 metadata/enemy = "air"
 
-[node name="enemySpawner11" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="9" unique_id=1142888933 instance=ExtResource("12_5gc2f")]
+[node name="enemySpawner11" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="9" unique_id=1142888933 instance=ExtResource("13_mbrk8")]
 position = Vector2(307, -1841)
 metadata/wave = 3
 metadata/enemy = "air"
 
-[node name="enemySpawner2" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="10" unique_id=1578361501 instance=ExtResource("12_5gc2f")]
+[node name="enemySpawner2" parent="gauntlet/Spawners" parent_id_path=PackedInt32Array(1227449877, 1067398219) index="10" unique_id=1578361501 instance=ExtResource("13_mbrk8")]
 position = Vector2(20, -1184)
 metadata/wave = 1
 metadata/enemy = "basic"
 
-[node name="finishArea" parent="." unique_id=397916764 instance=ExtResource("10_rg1e5")]
+[node name="finishArea" parent="." unique_id=397916764 instance=ExtResource("14_d5e8v")]
 position = Vector2(317, -2231)
 
 [node name="CollisionShape2D" parent="finishArea" index="0" unique_id=421583274]
 position = Vector2(3.5, -40.5)
 shape = SubResource("RectangleShape2D_sq033")
 
-[node name="enteranceWall" parent="." unique_id=883248821 instance=ExtResource("15_5gc2f")]
+[node name="enteranceWall" parent="." unique_id=883248821 instance=ExtResource("15_n7txi")]
 position = Vector2(-368, 390)
+collision_mask = 3
 
 [node name="CollisionShape2D" parent="enteranceWall" index="0" unique_id=719515974]
 position = Vector2(0, -9)
 shape = SubResource("RectangleShape2D_gmy77")
+
+[node name="dialogAreas" type="Node" parent="." unique_id=929208205]
 
 [editable path="Fans/fan5"]
 [editable path="Fans/fan6"]

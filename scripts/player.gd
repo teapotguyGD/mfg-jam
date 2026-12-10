@@ -13,6 +13,7 @@ const FAN_STRENGTH = 400
 const DIVE_STRENGTH = 10000
 
 signal takeDamage
+signal scientistDialog
 
 var currentStickyPos
 var stable = false
@@ -43,16 +44,27 @@ var jumping = false
 
 var inputlock = false
 var doNathan = false
+var dead = false
+var doLiterallyNOTHING = false
 
 func _ready() -> void:
 	add_to_group("player")
+	doLiterallyNOTHING = true
 
 func _physics_process(delta: float) -> void:
+	if doLiterallyNOTHING: return
+	
+	if dead:
+		velocity.x = move_toward(velocity.x, 0, 35)
+		velocity += get_gravity() * delta * GRAVITY_MODIFIER
+		move_and_slide()
+		return
+	
 	var speed = BASE_SPEED + (50 * (intensity.get_meta("value", null) - 1)) # gets speed this frame
 	
-	endDive = false
+	#endDive = false
 	fanned = false
-	for area in hitbox.get_overlapping_areas(): # whole block just checks if you're in a fan or dive orb
+	for area in hitbox.get_overlapping_areas(): # check areas for metadata
 		if area.get_meta("fan", false) == true:
 			var fan = area.get_parent()
 			fanned = true
@@ -64,6 +76,10 @@ func _physics_process(delta: float) -> void:
 			if area.get_meta("diveSaves", false) == true and nearDive:
 				print("saved from dmg")
 			else: hurt(area.get_meta("damage"), iFrames)
+		
+		if area.get_meta("dialog", "nil") != "nil" and area.get_meta("activated", true) == false:
+			area.set_meta("activated", true)
+			scientistDialog.emit(area.get_meta("dialog", null))
 	
 	if is_on_floor() or sticky: # checks and sets stable property
 		stable = true
@@ -130,6 +146,7 @@ func _physics_process(delta: float) -> void:
 				inputlock = false
 				gravity = true
 				diveCD(0.25 if endDive else 0.5)
+				endDive = false
 		elif not endingDive: # dive velocity modifications
 			animated_sprite.play("dive")
 			velocity.x += DIVE_STRENGTH * delta * lastDir
@@ -182,7 +199,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	sticky = false
-	for i in get_slide_collision_count(): # checks if you're on a sticky wall
+	for i in get_slide_collision_count(): # check tiles for custom data
 		var collision = get_slide_collision(i)
 		var collider = collision.get_collider()
 		if collider is TileMapLayer:
@@ -201,6 +218,12 @@ func _physics_process(delta: float) -> void:
 				var dealsDamage = tileData.get_custom_data("damage")
 				if dealsDamage and dealsDamage > 0:
 					hurt(dealsDamage, iFrames)
+				var hasDiveOrb = tileData.has_custom_data("diveOrb")
+				if hasDiveOrb:
+					var isDiveOrb = tileData.get_custom_data("diveOrb")
+					if isDiveOrb == true:
+						print("DIVE ORB")
+						endDive = true
 
 func runStickyBuffer(): # makes it so after leaving a sticky wall you can't re-stick for a brief moment
 	canStick = false
@@ -225,9 +248,50 @@ func hurt(damage, iTime):
 
 func _on_game_next_stage() -> void:
 	doNathan = true
+	animated_sprite.flip_h = false
 	jumping = false
 
 func _on_game_stage_start() -> void:
 	await get_tree().create_timer(1.25).timeout
 	
 	doNathan = false # make another thing for entering the stage
+
+
+func _on_energy_meter_player_died() -> void:
+	dead = true
+	jumping = false
+	diving = false
+	animated_sprite.play("death")
+
+
+func _on_energy_meter_retry() -> void:
+	dead = false
+	animated_sprite.play("idle")
+	
+	# reset basically ALL variables to their original values
+	stable = false
+	sticky = false
+	lastFrameSticky = false
+	canStick = true
+	
+	lastDir = 1
+	
+	fanned = false
+	
+	diveDB = false
+	diving = false
+	endingDive = false
+	endDive = false
+	nearDive = false
+	
+	gravity = true
+	canIdle = true
+	
+	inputlock = false
+	
+	invincible = true
+	await get_tree().create_timer(0.5).timeout
+	invincible = false
+
+func _on_game_start_game() -> void:
+	doLiterallyNOTHING = false

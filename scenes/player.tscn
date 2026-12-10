@@ -1,93 +1,156 @@
 [gd_scene format=3 uid="uid://cp0o6jpqp6po1"]
 
-[ext_resource type="Texture2D" uid="uid://cnyateoyxgk1n" path="res://assets/sprites/test guy.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://dw3m7qlt2q0xk" path="res://scripts/player.gd" id="1_g2els"]
-[ext_resource type="Texture2D" uid="uid://bmnw47v45qhlr" path="res://assets/sprites/fuel numbers/11_fuel numbers.png" id="2_3v2ag"]
-[ext_resource type="Texture2D" uid="uid://clcrjs8q26sr8" path="res://assets/sprites/player/IMG_0506.png" id="2_tuyoq"]
-[ext_resource type="Texture2D" uid="uid://dxixe8rpfl3pt" path="res://assets/sprites/player/jump.png" id="3_f1ej7"]
-[ext_resource type="Texture2D" uid="uid://bmgbd1myje3cc" path="res://assets/sprites/player/IMG_0507.png" id="3_fjrip"]
-[ext_resource type="Texture2D" uid="uid://c4sc8w7pp1o3v" path="res://assets/sprites/player/IMG_0508.png" id="4_smehm"]
-[ext_resource type="Texture2D" uid="uid://c7vcyavgo6810" path="res://assets/sprites/player/IMG_0514.png" id="5_ur7pv"]
-[ext_resource type="Texture2D" uid="uid://3hgrqbc2x63c" path="res://assets/sprites/player/IMG_0516.png" id="6_y4r1p"]
-[ext_resource type="Script" uid="uid://nvprbm8llyfj" path="res://scripts/animated_sprite_2d.gd" id="8_smehm"]
-[ext_resource type="Texture2D" uid="uid://b378bqvrfsq7n" path="res://assets/sprites/fuel meter.png" id="9_jej6c"]
-[ext_resource type="Texture2D" uid="uid://bwox0lvybtb15" path="res://assets/sprites/player/run.png" id="10_f1ej7"]
-[ext_resource type="Texture2D" uid="uid://cjxa54yushjc8" path="res://assets/sprites/player/slow run.png" id="12_oprun"]
-[ext_resource type="Texture2D" uid="uid://wrbtccr31q6x" path="res://assets/sprites/wall hang 2.png" id="13_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://dq5pmrnlphndt" path="res://assets/sprites/player/dive.png" id="2_oprun"]
+[ext_resource type="Texture2D" uid="uid://gh46esjeug4s" path="res://assets/sprites/other animations/basicEnemyDeath.png" id="2_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://1sdcj2mwoya3" path="res://assets/sprites/player/intoDive-1.png" id="9_a8ls1"]
+[ext_resource type="Texture2D" uid="uid://cs4gndh5031hf" path="res://assets/sprites/player/intoDive-2.png" id="10_qfm1y"]
+[ext_resource type="Texture2D" uid="uid://bm6vs36tvgakc" path="res://assets/sprites/player/wall hang 3.png" id="14_fulsm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("2_tuyoq")
+region = Rect2(0, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("2_tuyoq")
+region = Rect2(3508, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("2_tuyoq")
+region = Rect2(7016, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("2_tuyoq")
+region = Rect2(10524, 0, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("2_tuyoq")
+region = Rect2(0, 2480, 3508, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("2_tuyoq")
+region = Rect2(3508, 2480, 3508, 2480)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tuyoq"]
+load_path = "res://.godot/imported/jump.png-c3f95b961857855bc13fa37dd6abd938.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
-atlas = ExtResource("3_f1ej7")
+atlas = SubResource("CompressedTexture2D_tuyoq")
 region = Rect2(7440, 0, 2480, 3508)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fjrip"]
+load_path = "res://.godot/imported/IMG_0506.png-1a39d4cfe7d65410dbb7effc112911fe.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_smehm"]
+load_path = "res://.godot/imported/IMG_0507.png-e084da1108385b2d2d9ce6380648bc8d.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ur7pv"]
+load_path = "res://.godot/imported/IMG_0508.png-f4f63d606ce728d963351a54577bece2.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_y4r1p"]
+load_path = "res://.godot/imported/IMG_0514.png-36d3ee2c8d6978f956fdc6a5eb0b4ff6.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_d2wvv"]
+load_path = "res://.godot/imported/IMG_0516.png-e5f4219b02f18100be07c1d3eb82b9cb.ctex"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_wqfne"]
-atlas = ExtResource("3_f1ej7")
+atlas = SubResource("CompressedTexture2D_tuyoq")
 region = Rect2(2480, 0, 2480, 3508)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
-atlas = ExtResource("3_f1ej7")
+atlas = SubResource("CompressedTexture2D_tuyoq")
 region = Rect2(4960, 0, 2480, 3508)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3v2ag"]
+load_path = "res://.godot/imported/run (2).png-f3b95c9486fb68b6e8717bfcdc14bfb1.ctex"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
-atlas = ExtResource("10_f1ej7")
-region = Rect2(0, 0, 1902, 2480)
+atlas = SubResource("CompressedTexture2D_3v2ag")
+region = Rect2(0, 0, 2852, 3718)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
-atlas = ExtResource("10_f1ej7")
-region = Rect2(1902, 0, 1902, 2480)
+atlas = SubResource("CompressedTexture2D_3v2ag")
+region = Rect2(2852, 0, 2852, 3718)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
-atlas = ExtResource("10_f1ej7")
-region = Rect2(3804, 0, 1902, 2480)
+atlas = SubResource("CompressedTexture2D_3v2ag")
+region = Rect2(5704, 0, 2852, 3718)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
-atlas = ExtResource("10_f1ej7")
-region = Rect2(5706, 0, 1902, 2480)
+atlas = SubResource("CompressedTexture2D_3v2ag")
+region = Rect2(8556, 0, 2852, 3718)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
-atlas = ExtResource("10_f1ej7")
-region = Rect2(0, 2480, 1902, 2480)
+atlas = SubResource("CompressedTexture2D_3v2ag")
+region = Rect2(0, 3718, 2852, 3718)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i4ail"]
-atlas = ExtResource("10_f1ej7")
-region = Rect2(1902, 2480, 1902, 2480)
+atlas = SubResource("CompressedTexture2D_3v2ag")
+region = Rect2(2852, 3718, 2852, 3718)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a38lo"]
-atlas = ExtResource("10_f1ej7")
-region = Rect2(3804, 2480, 1902, 2480)
+atlas = SubResource("CompressedTexture2D_3v2ag")
+region = Rect2(5704, 3718, 2852, 3718)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jej6c"]
+load_path = "res://.godot/imported/slow run (2).png-53f9516ae652b6ce7ca29a7066b32299.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ni07"]
-atlas = ExtResource("12_oprun")
-region = Rect2(0, 0, 1531, 2480)
+atlas = SubResource("CompressedTexture2D_jej6c")
+region = Rect2(0, 0, 2356, 3816)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l71n6"]
-atlas = ExtResource("12_oprun")
-region = Rect2(1531, 0, 1531, 2480)
+atlas = SubResource("CompressedTexture2D_jej6c")
+region = Rect2(2356, 0, 2356, 3816)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ke2ow"]
-atlas = ExtResource("12_oprun")
-region = Rect2(3062, 0, 1531, 2480)
+atlas = SubResource("CompressedTexture2D_jej6c")
+region = Rect2(4712, 0, 2356, 3816)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ujl30"]
-atlas = ExtResource("12_oprun")
-region = Rect2(4593, 0, 1531, 2480)
+atlas = SubResource("CompressedTexture2D_jej6c")
+region = Rect2(7068, 0, 2356, 3816)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_31cv2"]
-atlas = ExtResource("12_oprun")
-region = Rect2(0, 2480, 1531, 2480)
+atlas = SubResource("CompressedTexture2D_jej6c")
+region = Rect2(0, 3816, 2356, 3816)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pf23h"]
-atlas = ExtResource("12_oprun")
-region = Rect2(1531, 2480, 1531, 2480)
+atlas = SubResource("CompressedTexture2D_jej6c")
+region = Rect2(2356, 3816, 2356, 3816)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dt7fs"]
-atlas = ExtResource("12_oprun")
-region = Rect2(3062, 2480, 1531, 2480)
+atlas = SubResource("CompressedTexture2D_jej6c")
+region = Rect2(4712, 3816, 2356, 3816)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qyj8n"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_3v2ag")
+"texture": SubResource("AtlasTexture_fjrip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_oprun")
 }],
 "loop": 1,
 "name": &"dive",
@@ -103,19 +166,19 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_tuyoq")
+"texture": SubResource("CompressedTexture2D_fjrip")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_fjrip")
+"texture": SubResource("CompressedTexture2D_smehm")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_smehm")
+"texture": SubResource("CompressedTexture2D_ur7pv")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_ur7pv")
+"texture": SubResource("CompressedTexture2D_y4r1p")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_y4r1p")
+"texture": SubResource("CompressedTexture2D_d2wvv")
 }],
 "loop": 1,
 "name": &"idle",
@@ -123,11 +186,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("9_jej6c")
+"texture": ExtResource("9_a8ls1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qfm1y")
 }],
 "loop": 0,
 "name": &"into dive",
-"speed": 5.0
+"speed": 40.0
 }, {
 "frames": [{
 "duration": 0.5,
@@ -168,14 +234,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_3vyb7")
-}],
-"loop": 1,
-"name": &"up",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_4ni07")
 }, {
 "duration": 1.0,
@@ -202,7 +260,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("13_f1ej7")
+"texture": ExtResource("14_fulsm")
 }],
 "loop": 1,
 "name": &"wall hang",
@@ -297,10 +355,8 @@ metadata/diving = false
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1080412441]
 scale = Vector2(0.05, 0.05)
 sprite_frames = SubResource("SpriteFrames_qyj8n")
-animation = &"run"
+animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.11895745
-script = ExtResource("8_smehm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1683125721]
 position = Vector2(0, 20)
