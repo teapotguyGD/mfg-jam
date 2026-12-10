@@ -121,6 +121,10 @@ func next_slide():
 		transition()
 		gameStarted = true
 		canContinueSlideshow = true
+		(func():
+			await get_tree().create_timer(1).timeout
+			slideshowTextures[currentSlide - 1].modulate = Color(1.0, 1.0, 1.0, 0.0)
+		).call()
 		return
 	
 	
