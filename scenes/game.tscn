@@ -12,6 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://b18838ugpprvw" path="res://assets/sprites/fan.png" id="10_kvuet"]
 [ext_resource type="Texture2D" uid="uid://c0qfb13griaya" path="res://assets/sprites/fuel numbers/04_fuel numbers.png" id="11_trtic"]
 [ext_resource type="Texture2D" uid="uid://cnyateoyxgk1n" path="res://assets/sprites/test guy.png" id="12_ir15t"]
+[ext_resource type="Texture2D" uid="uid://bojfetvfvcgep" path="res://assets/sprites/stickyWall.png" id="13_ca42v"]
+[ext_resource type="Texture2D" uid="uid://3exj78ekep7m" path="res://assets/sprites/spikesTile.png" id="14_rysoc"]
+[ext_resource type="Texture2D" uid="uid://by8alafns8ovt" path="res://assets/sprites/fish1.png" id="15_ssvqc"]
+[ext_resource type="Texture2D" uid="uid://gh46esjeug4s" path="res://assets/sprites/other animations/basicEnemyDeath.png" id="16_264po"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vtaks"]
 atlas = ExtResource("7_gee14")
@@ -525,6 +529,14 @@ _data = {
 &"show": SubResource("Animation_ca42v")
 }
 
+[sub_resource type="Animation" id="Animation_rysoc"]
+resource_name = "show"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ssvqc"]
+_data = {
+&"show": SubResource("Animation_rysoc")
+}
+
 [node name="Game" type="Node2D" unique_id=263533681]
 scale = Vector2(1, 1.0040809)
 script = ExtResource("1_lbhrr")
@@ -750,8 +762,71 @@ grow_vertical = 2
 texture = ExtResource("12_ir15t")
 expand_mode = 1
 
+[node name="endingSlideshow" type="Control" parent="CanvasLayer" unique_id=1361003038]
+visible = false
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="0" type="TextureRect" parent="CanvasLayer/endingSlideshow" unique_id=1241114927]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_ca42v")
+expand_mode = 1
+
+[node name="1" type="TextureRect" parent="CanvasLayer/endingSlideshow" unique_id=1714907215]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_rysoc")
+expand_mode = 1
+
+[node name="2" type="TextureRect" parent="CanvasLayer/endingSlideshow" unique_id=579542668]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_ssvqc")
+expand_mode = 1
+
+[node name="3" type="TextureRect" parent="CanvasLayer/endingSlideshow" unique_id=1039035646]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_264po")
+expand_mode = 1
+
+[node name="thanksForPlaying" type="Label" parent="CanvasLayer" unique_id=163157049]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/thanksForPlaying" unique_id=1565344644]
+libraries/ = SubResource("AnimationLibrary_ssvqc")
+
 [node name="currentStage" type="Node" parent="." unique_id=2025099382]
 
+[connection signal="endGame" from="." to="." method="_on_end_game"]
 [connection signal="energyDrinkCollected" from="." to="CanvasLayer/energyMeter" method="_on_game_energy_drink_collected"]
 [connection signal="energyDrinkCollected" from="." to="CanvasLayer/intensity" method="_on_game_energy_drink_collected"]
 [connection signal="nextStage" from="." to="player" method="_on_game_next_stage"]

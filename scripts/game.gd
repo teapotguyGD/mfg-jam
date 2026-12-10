@@ -9,12 +9,14 @@ extends Node2D
 @onready var dialog_label: Label = $CanvasLayer/dialog/Label
 @onready var dialog_timer: Timer = $CanvasLayer/dialog/dialogTimer
 @onready var beginning_slideshow: Control = $CanvasLayer/beginningSlideshow
-
+@onready var ending_slideshow: Control = $CanvasLayer/endingSlideshow
+@onready var thanksForPlaying_animator: AnimationPlayer = $CanvasLayer/thanksForPlaying/AnimationPlayer
 
 signal energyDrinkCollected
 signal nextStage
 signal stageStart
 signal startGame
+signal endGame
 
 const STAGES = [preload("uid://b3ol26ch20r38"), # stages IN ORDER
 preload("uid://cvn3up2edwdc1"),
@@ -45,6 +47,7 @@ func next_stage():
 	stageNumber += 1
 	if STAGES.size() < stageNumber:
 		print("you win, end game")
+		_slideshow("ending")
 		return
 	
 	for child in current_stage.get_children(): child.queue_free()
@@ -110,22 +113,45 @@ func _slideshow(type):
 		
 		slideshowTextures[0].modulate = Color(1.0, 1.0, 1.0, 1.0)
 		currentSlide = 0
+	elif type == "ending":
+		slideshowTextures.clear()
+		for texture in ending_slideshow.get_children():
+			slideshowTextures.append(texture) # assumes that in the editor the slides are how they should in order from top to bottom
+		
+		currentSlide = -1
+		gameStarted = false
+		next_slide()
+		endGame.emit()
+		ending_slideshow.visible = true
 
 func next_slide():
 	if not canContinueSlideshow: return
-	canContinueSlideshow = true
+	canContinueSlideshow = false
 	
 	currentSlide += 1
-	if currentSlide > slideshowTextures.size() - 1:
-		startGame.emit()
-		transition()
-		gameStarted = true
+	if currentSlide == 0:
+		var slideTweenIN = create_tween()
+		slideTweenIN.tween_property(slideshowTextures[currentSlide], "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.5)
+		
+		await slideTweenIN.finished
 		canContinueSlideshow = true
-		(func():
-			await get_tree().create_timer(1).timeout
-			slideshowTextures[currentSlide - 1].modulate = Color(1.0, 1.0, 1.0, 0.0)
-		).call()
 		return
+	
+	if currentSlide > slideshowTextures.size() - 1:
+		if currentSlideshowType == "beginning":
+			startGame.emit()
+			transition()
+			gameStarted = true
+			canContinueSlideshow = true
+			if currentSlideshowType == "beginning": (func():
+				await get_tree().create_timer(1).timeout
+				slideshowTextures[currentSlide - 1].modulate = Color(1.0, 1.0, 1.0, 0.0)
+			).call()
+			return
+		elif currentSlideshowType == "ending":
+			await get_tree().create_timer(1).timeout
+			thanksForPlaying_animator.play("show")
+			return
 	
 	
 	var slideTweenINTO = create_tween()
@@ -136,3 +162,6 @@ func next_slide():
 	
 	await slideTweenOUT.finished
 	canContinueSlideshow = true
+
+func _on_end_game() -> void:
+	for stage in current_stage.get_children(): stage.queue_free()
