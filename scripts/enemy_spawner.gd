@@ -8,6 +8,8 @@ const GROUND_ENEMY = preload("uid://b02i6tuycjkui")
 const BASIC_ENEMY = preload("uid://l3wxq6wreeye")
 const AIR_ENEMY = preload("uid://coyam2khqio4s")
 const ENERGY_DRINK = preload("uid://bowdhikca77go")
+const BOSS = preload("uid://dt5ak3fr6ujgq")
+const FINISH_AREA = preload("uid://b1c4btgqj35i3")
 
 func _ready() -> void:
 	gauntlet.spawnEnemies.connect(spawn_enemy)
@@ -28,10 +30,16 @@ func spawn_enemy(activatedSpawners):
 			elif metaEnemy == "drink":
 				enemyPreload = ENERGY_DRINK
 				drink = true
+			elif metaEnemy == "boss":
+				enemyPreload = BOSS
+			elif metaEnemy == "finish":
+				enemyPreload = FINISH_AREA
 			
 			var newEnemy = enemyPreload.instantiate()
 			newEnemy.global_position = global_position
 			
 			if drink:
 				drinks.add_child(newEnemy)
+			elif metaEnemy == "finish":
+				newEnemy.get_node("CollisionShape2D").scale = 500
 			else: enemies.add_child(newEnemy)

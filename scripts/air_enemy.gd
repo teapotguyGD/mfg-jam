@@ -53,6 +53,9 @@ func _physics_process(_delta: float) -> void:
 		
 		var direction = global_position.direction_to(chosenWaypoint.global_position).normalized()
 		velocity = direction * SPEED
+		if direction.x > 0:
+			animated_sprite.flip_h = true
+		elif direction.x < 0: animated_sprite.flip_h = false
 		animated_sprite.play("float")
 	if chosenWaypoint == null and not attacking and not repositioning:
 		get_next_waypoint()
@@ -107,12 +110,35 @@ func attack():
 	chosenWaypoint = null
 	
 	animated_sprite.play("windup")
+	
+	attackDirection = global_position.direction_to(player.global_position).normalized() # visual rotation
+	
+	if attackDirection.x >= 0:
+		animated_sprite.flip_h = true
+		animated_sprite.rotation = attackDirection.angle() - deg_to_rad(30)
+	else:
+		animated_sprite.flip_h = false
+		animated_sprite.rotation = attackDirection.angle() + deg_to_rad(-180 + 30)
+	
+	#if attackDirection.x >= 0:
+		#animated_sprite.flip_h = true
+		#animated_sprite.look_at(global_position + attackDirection)
+	#else:
+		#animated_sprite.flip_h = false
+		#animated_sprite.look_at(global_position - attackDirection)
+	#
+	#if animated_sprite.rotation_degrees >= 0:
+		#animated_sprite.rotation_degrees -= 30
+	#else: animated_sprite.rotation_degrees += 30
+	#
+	#if abs(animated_sprite.rotation_degrees) > 90:
+		#animated_sprite.flip_v = true
+	#else: animated_sprite.flip_v = false # visual rotation end
+	
 	await animated_sprite.animation_finished
 	if repositioning: attacking = false; attackDB = false; return
 	if not dead: hitbox.set_deferred("disabled", false)
 	animated_sprite.play("drill")
-	
-	attackDirection = global_position.direction_to(player.global_position).normalized()
 	
 	hitGround = false
 	natrualEndedAttack = false
@@ -124,10 +150,17 @@ func attack():
 	while not hitGround and not natrualEndedAttack: await get_tree().process_frame # wait until hitGround is true
 	# hit ground stuff
 	animated_sprite.play("stunned")
+	
+	if animated_sprite.rotation_degrees >= 0:
+		animated_sprite.rotation_degrees -= 30
+	else: animated_sprite.rotation_degrees += 30
+	
 	attackDirection = null
 	hitbox.set_deferred("disabled", true)
 	if not natrualEndedAttack: await get_tree().create_timer(STUN_TIME).timeout # only stun if it hits the ground
 	print("can move again")
+	animated_sprite.rotation_degrees = 0
+	#animated_sprite.flip_v = false
 	attacking = false
 	
 	(func(): # keep at the end of this function, after the attack ends
@@ -147,7 +180,7 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 			invincible = false
 		).call()
 		
-		if health <= 0: die(); return
+		if health <= 0 and not dead: die(); return
 		animation_player.play("hurt")
 
 func die():

@@ -47,6 +47,8 @@ var doNathan = false
 var dead = false
 var doLiterallyNOTHING = false
 
+var currentStage = 0
+
 func _ready() -> void:
 	add_to_group("player")
 	doLiterallyNOTHING = true
@@ -247,9 +249,14 @@ func hurt(damage, iTime):
 	hurt_animator.play("hurt")
 
 func _on_game_next_stage() -> void:
-	doNathan = true
-	animated_sprite.flip_h = false
-	jumping = false
+	currentStage += 1
+	if currentStage > 4: # number here is the last stage number, TEST THIS PLEASE AT THE END TEST ITTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT LOOK AT MEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+		inputlock = true
+		jumping = false
+	else:
+		doNathan = true
+		animated_sprite.flip_h = false
+		jumping = false
 
 func _on_game_stage_start() -> void:
 	await get_tree().create_timer(1.25).timeout

@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bowdhikca77go"]
 
-[ext_resource type="Texture2D" uid="uid://by8alafns8ovt" path="res://assets/sprites/fish1.png" id="1_o6ep7"]
+[ext_resource type="Texture2D" uid="uid://uewx80mpkcsd" path="res://assets/sprites/IMG_0625.png" id="1_bao5j"]
 [ext_resource type="Script" uid="uid://6npkdyu0hbgg" path="res://scripts/energy_drink.gd" id="2_6pckv"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qyj8n"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_o6ep7")
+"texture": ExtResource("1_bao5j")
 }],
 "loop": 1,
 "name": &"default",
@@ -68,11 +68,12 @@ _data = {
 }
 
 [node name="energyDrink" type="AnimatedSprite2D" unique_id=1978996167]
-scale = Vector2(2, 2)
+scale = Vector2(0.04, 0.04)
 sprite_frames = SubResource("SpriteFrames_qyj8n")
 script = ExtResource("2_6pckv")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=946958872]
+scale = Vector2(50, 50)
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1635514926]

@@ -51,7 +51,7 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 			await get_tree().create_timer(iFrames).timeout
 			invincible = false).call()
 		
-		if health <= 0: die(); return
+		if health <= 0 and not dead: die(); return
 		animation_player.play("hurt")
 
 func die():

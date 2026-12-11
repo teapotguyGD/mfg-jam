@@ -18,7 +18,9 @@ signal stageStart
 signal startGame
 signal endGame
 
-const STAGES = [preload("uid://b3ol26ch20r38"), # stages IN ORDER
+const STAGES = [ # stages IN ORDER
+preload("uid://ci5r0rg8xclb4"),
+preload("uid://b3ol26ch20r38"),
 preload("uid://cvn3up2edwdc1"),
 ]
 
