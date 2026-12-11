@@ -1,12 +1,9 @@
 [gd_scene format=3 uid="uid://dt5ak3fr6ujgq"]
 
-[ext_resource type="Texture2D" uid="uid://cab7nc0t1ocxr" path="res://assets/sprites/player/IMG_0506.png" id="1_r3bxh"]
 [ext_resource type="Script" uid="uid://dcisr7qm0cggc" path="res://scripts/boss.gd" id="1_wqpjq"]
 [ext_resource type="Texture2D" uid="uid://ch8dmafextt5" path="res://assets/sprites/player/playerDeath.png" id="2_0onds"]
-[ext_resource type="Texture2D" uid="uid://5juqejwcrhab" path="res://assets/sprites/player/IMG_0507.png" id="2_wqpjq"]
-[ext_resource type="Texture2D" uid="uid://bf08450xfdx5l" path="res://assets/sprites/player/IMG_0508.png" id="3_2cdgk"]
-[ext_resource type="Texture2D" uid="uid://crs445wbxbwcr" path="res://assets/sprites/player/IMG_0514.png" id="4_qsl3t"]
-[ext_resource type="Texture2D" uid="uid://bfataewll7uu3" path="res://assets/sprites/player/IMG_0516.png" id="5_2avx2"]
+[ext_resource type="Texture2D" uid="uid://bmqijplseq8yl" path="res://assets/sprites/player/jump.png" id="3_2cdgk"]
+[ext_resource type="Texture2D" uid="uid://bm6vs36tvgakc" path="res://assets/sprites/player/wall hang 3.png" id="4_qsl3t"]
 [ext_resource type="Texture2D" uid="uid://1sdcj2mwoya3" path="res://assets/sprites/player/intoDive-1.png" id="7_5f346"]
 [ext_resource type="Texture2D" uid="uid://cs4gndh5031hf" path="res://assets/sprites/player/intoDive-2.png" id="8_0onds"]
 [ext_resource type="Texture2D" uid="uid://dq5pmrnlphndt" path="res://assets/sprites/player/dive.png" id="9_lfs1x"]
@@ -117,6 +114,22 @@ region = Rect2(5208, 7366, 2604, 3683)
 atlas = ExtResource("2_0onds")
 region = Rect2(7812, 7366, 2604, 3683)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0onds"]
+atlas = ExtResource("3_2cdgk")
+region = Rect2(7440, 0, 2480, 3508)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsl3t"]
+atlas = ExtResource("3_2cdgk")
+region = Rect2(0, 0, 2480, 3508)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2avx2"]
+atlas = ExtResource("3_2cdgk")
+region = Rect2(2480, 0, 2480, 3508)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5f346"]
+atlas = ExtResource("3_2cdgk")
+region = Rect2(4960, 0, 2480, 3508)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_vn2fc"]
 atlas = ExtResource("10_8eiau")
 region = Rect2(0, 0, 2356, 3816)
@@ -190,23 +203,33 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_r3bxh")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_wqpjq")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_2cdgk")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_qsl3t")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_2avx2")
+"texture": SubResource("AtlasTexture_0onds")
 }],
 "loop": 1,
-"name": &"idle",
+"name": &"fall",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsl3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2avx2")
+}, {
+"duration": 15.0,
+"texture": SubResource("AtlasTexture_5f346")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_qsl3t")
+}],
+"loop": 0,
+"name": &"land",
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -249,6 +272,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3omev"]
+size = Vector2(162, 427)
+
 [node name="boss" type="CharacterBody2D" unique_id=903852490]
 collision_layer = 2
 script = ExtResource("1_wqpjq")
@@ -274,12 +300,20 @@ libraries/ = SubResource("AnimationLibrary_2avx2")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="flipNode" unique_id=1195277846]
 scale = Vector2(0.15, 0.15)
 sprite_frames = SubResource("SpriteFrames_1c2ek")
-animation = &"death"
-autoplay = "idle"
-frame = 11
-frame_progress = 1.0
+animation = &"land"
+autoplay = "walk"
 
 [node name="missileSpawn" type="Node2D" parent="flipNode" unique_id=746683724]
 position = Vector2(127, -12)
+
+[node name="jumpHitbox" type="Area2D" parent="." unique_id=1199135990]
+collision_mask = 2
+metadata/damage = 35
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="jumpHitbox" unique_id=1173647213]
+position = Vector2(4, 27.5)
+shape = SubResource("RectangleShape2D_3omev")
+disabled = true
+debug_color = Color(0.9993934, 0, 0.12844995, 0.41960785)
 
 [connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
