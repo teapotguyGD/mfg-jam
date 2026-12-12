@@ -1124,15 +1124,16 @@ speed_scale = 0.75
 [node name="Label" type="Label" parent="CanvasLayer/dialog" unique_id=281152757]
 layout_mode = 0
 offset_top = 304.0
-offset_right = 603.0
-offset_bottom = 397.0
+offset_right = 765.0
+offset_bottom = 437.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(280, 200)
 theme_override_fonts/font = ExtResource("42_05nbr")
 theme_override_font_sizes/font_size = 48
 text = "insert text here
 only 2 lines i think, keep these shortttt!"
-vertical_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="animateDialog" type="AnimationPlayer" parent="CanvasLayer/dialog" unique_id=880164203]
 libraries/ = SubResource("AnimationLibrary_rysoc")

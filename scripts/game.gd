@@ -22,6 +22,8 @@ signal bossHealthChanged
 signal bossSpawned
 
 const STAGES = [ # stages IN ORDER
+#preload("uid://vuvu36wygvcn"),
+preload("uid://dw72ydhsn7tl5"),
 #preload("uid://b3ol26ch20r38"),
 #preload("uid://cvn3up2edwdc1"),
 preload("uid://ci5r0rg8xclb4"),
