@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5g2t6fn2emq"]
 
-[ext_resource type="Texture2D" uid="uid://cbcjn0oktqqtu" path="res://assets/sprites/gauntlet door.png" id="1_765tr"]
 [ext_resource type="Script" uid="uid://40jxggirxqqk" path="res://scripts/gauntlet.gd" id="1_vvft6"]
+[ext_resource type="Texture2D" uid="uid://bfydauisbtjo7" path="res://assets/sprites/gauntletDoor.png" id="2_jrnk1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qyj8n"]
 size = Vector2(32, 128)
@@ -30,7 +30,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(-25, 50)]
 }
 
 [sub_resource type="Animation" id="Animation_rku2f"]
@@ -58,7 +58,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(2, 1),
 "update": 0,
-"values": [Vector2(0, -200), Vector2(0, 0)]
+"values": [Vector2(-25, -2500), Vector2(-25, 50)]
 }
 
 [sub_resource type="Animation" id="Animation_roevw"]
@@ -74,7 +74,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(-25, 50)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -120,7 +120,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(-25, 50)]
 }
 
 [sub_resource type="Animation" id="Animation_sraqs"]
@@ -148,7 +148,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(2, 1),
 "update": 0,
-"values": [Vector2(0, -200), Vector2(0, 0)]
+"values": [Vector2(-25, -2500), Vector2(-25, 50)]
 }
 
 [sub_resource type="Animation" id="Animation_p4t0m"]
@@ -176,7 +176,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(-25, 50)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_asms3"]
@@ -199,7 +199,9 @@ scale = Vector2(1, 2)
 
 [node name="leftSPRITE" type="Sprite2D" parent="Doors/Node2D/leftDoor" unique_id=21558042]
 rotation = 0.005294756
-texture = ExtResource("1_765tr")
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_jrnk1")
+offset = Vector2(-25, 50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Doors/Node2D/leftDoor" unique_id=2139852300]
 shape = SubResource("RectangleShape2D_qyj8n")
@@ -214,7 +216,9 @@ z_index = -1
 scale = Vector2(1, 2)
 
 [node name="rightSPRITE" type="Sprite2D" parent="Doors/Node2D2/rightDoor" unique_id=309808771]
-texture = ExtResource("1_765tr")
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_jrnk1")
+offset = Vector2(-25, 50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Doors/Node2D2/rightDoor" unique_id=1248111010]
 shape = SubResource("RectangleShape2D_qyj8n")

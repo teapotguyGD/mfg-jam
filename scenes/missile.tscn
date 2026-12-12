@@ -222,7 +222,6 @@ script = ExtResource("2_6cx5e")
 rotation = 1.5707964
 collision_mask = 2
 metadata/damage = 20
-metadata/diveSaves = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1312590346]
 position = Vector2(0, -32)
@@ -250,7 +249,6 @@ debug_color = Color(0, 0, 0, 0.41960785)
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=1046135407]
 rotation = 1.5707964
-metadata/diveOrb = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=869338882]
 shape = SubResource("RectangleShape2D_qyj8n")

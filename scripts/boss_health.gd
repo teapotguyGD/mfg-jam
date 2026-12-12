@@ -1,4 +1,4 @@
-extends ProgressBar
+extends TextureProgressBar
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 

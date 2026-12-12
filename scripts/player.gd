@@ -193,7 +193,7 @@ func _physics_process(delta: float) -> void:
 				lastDir = direction
 				if stable and not jumping: animated_sprite.play("run" if speed > 600 else "walk") # play walk/run animation based on speed
 			
-			var accel = speed * 2.5 if fanned else speed * 5 # make fan alter acceleration
+			var accel = speed * 2.5 if fanned else speed * 6 # make fan alter acceleration
 			velocity.x = move_toward(velocity.x, direction * speed + windVelocity.x, accel * delta)
 		else:
 			velocity.x = move_toward(velocity.x, windVelocity.x, 2.5 * delta)

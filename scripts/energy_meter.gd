@@ -1,4 +1,4 @@
-extends ProgressBar
+extends TextureProgressBar
 
 @onready var intensity: Control = $"../intensity"
 @onready var deathAnimator: AnimationPlayer = $"../deathUI/AnimationPlayer"

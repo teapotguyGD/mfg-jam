@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bqfcdw7amncag" path="res://scripts/game.gd" id="1_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://cp0o6jpqp6po1" path="res://scenes/player.tscn" id="2_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://bj75tqv18g7y4" path="res://assets/sprites/barbg.png" id="3_37s47"]
 [ext_resource type="Script" uid="uid://wlpvnjcnqoe4" path="res://scripts/energy_meter.gd" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://b87g3ii5swu6b" path="res://assets/sprites/actualBarOutline.png" id="4_bt5mj"]
+[ext_resource type="Texture2D" uid="uid://mdmmt3h2ejp8" path="res://assets/sprites/scaledbarfill.png" id="5_5newe"]
 [ext_resource type="Script" uid="uid://bi4470qxpf5go" path="res://scripts/intensity.gd" id="5_p57ef"]
 [ext_resource type="Texture2D" uid="uid://b378bqvrfsq7n" path="res://assets/sprites/fuel meter.png" id="7_gee14"]
 [ext_resource type="Script" uid="uid://liukl01axbgs" path="res://scripts/animation_player.gd" id="7_u5sy4"]
@@ -16,9 +19,34 @@
 [ext_resource type="Texture2D" uid="uid://cnyateoyxgk1n" path="res://assets/sprites/test guy.png" id="12_ir15t"]
 [ext_resource type="Texture2D" uid="uid://bojfetvfvcgep" path="res://assets/sprites/stickyWall.png" id="13_ca42v"]
 [ext_resource type="Texture2D" uid="uid://3exj78ekep7m" path="res://assets/sprites/spikesTile.png" id="14_rysoc"]
-[ext_resource type="Texture2D" uid="uid://by8alafns8ovt" path="res://assets/sprites/fish1.png" id="15_ssvqc"]
-[ext_resource type="Texture2D" uid="uid://gh46esjeug4s" path="res://assets/sprites/other animations/basicEnemyDeath.png" id="16_264po"]
+[ext_resource type="Texture2D" uid="uid://dnhyvjh2mw03s" path="res://assets/sprites/slideshowSprites/beginning/000_IMG_0766.png" id="18_bt5mj"]
 [ext_resource type="Script" uid="uid://d26qkqcieeian" path="res://scripts/boss_health.gd" id="19_264po"]
+[ext_resource type="Texture2D" uid="uid://cf6tgi6fioypr" path="res://assets/sprites/slideshowSprites/beginning/001_IMG_0767.png" id="19_e1j6l"]
+[ext_resource type="Texture2D" uid="uid://rn1prigcsclo" path="res://assets/sprites/slideshowSprites/beginning/002_IMG_0768.png" id="20_02fa5"]
+[ext_resource type="Texture2D" uid="uid://b0xtas5pd0pj7" path="res://assets/sprites/slideshowSprites/beginning/002_IMG_0762.png" id="20_v2yb1"]
+[ext_resource type="Texture2D" uid="uid://dwxbuja0hiw0f" path="res://assets/sprites/slideshowSprites/beginning/003_IMG_0763.png" id="21_js0lu"]
+[ext_resource type="Texture2D" uid="uid://deuek1yqlmnxk" path="res://assets/sprites/slideshowSprites/beginning/003_IMG_0769.png" id="21_nepv3"]
+[ext_resource type="Texture2D" uid="uid://cqr3gfl33l6al" path="res://assets/sprites/slideshowSprites/beginning/004_IMG_0770.png" id="22_7025r"]
+[ext_resource type="Texture2D" uid="uid://gepxof86pgp7" path="res://assets/sprites/slideshowSprites/beginning/004_IMG_0764.png" id="22_gxtfn"]
+[ext_resource type="Texture2D" uid="uid://baitskqd2cyjs" path="res://assets/sprites/slideshowSprites/beginning/005_IMG_0771.png" id="23_m4url"]
+[ext_resource type="Texture2D" uid="uid://ca7o1cj7e4h5y" path="res://assets/sprites/slideshowSprites/beginning/005_IMG_0765.png" id="23_twgab"]
+[ext_resource type="Texture2D" uid="uid://dq2u6anel2umm" path="res://assets/sprites/slideshowSprites/beginning/006_IMG_0772.png" id="24_02fa5"]
+[ext_resource type="Texture2D" uid="uid://dojuuus57jfmn" path="res://assets/sprites/slideshowSprites/ending/lastSlide1.png" id="24_pr1ej"]
+[ext_resource type="Texture2D" uid="uid://bpyafmgwx2x5p" path="res://assets/sprites/slideshowSprites/ending/lastSlide2.png" id="25_05nbr"]
+[ext_resource type="Texture2D" uid="uid://rx6awybg4wdq" path="res://assets/sprites/slideshowSprites/beginning/007_IMG_0773.png" id="25_nepv3"]
+[ext_resource type="Texture2D" uid="uid://chnxaas0dnxyp" path="res://assets/sprites/slideshowSprites/beginning/008_IMG_0758.png" id="26_7025r"]
+[ext_resource type="Texture2D" uid="uid://c1l1o5v5qc3e6" path="res://assets/sprites/slideshowSprites/beginning/009_IMG_0759.png" id="27_m4url"]
+[ext_resource type="Texture2D" uid="uid://cl8k7ob0miykr" path="res://assets/sprites/slideshowSprites/beginning/000_IMG_0760.png" id="28_8ool0"]
+[ext_resource type="Texture2D" uid="uid://dvmlwsmmqmv25" path="res://assets/sprites/slideshowSprites/beginning/001_IMG_0761.png" id="29_pr1ej"]
+[ext_resource type="Texture2D" uid="uid://dnntg4cd7yp1d" path="res://assets/sprites/slideshowSprites/ending/000_IMG_0778.png" id="36_8ool0"]
+[ext_resource type="Texture2D" uid="uid://dthych3fga5wm" path="res://assets/sprites/slideshowSprites/ending/001_IMG_0779.png" id="37_pr1ej"]
+[ext_resource type="Texture2D" uid="uid://cf4e7af0vvmwj" path="res://assets/sprites/slideshowSprites/ending/002_IMG_0776.png" id="38_05nbr"]
+[ext_resource type="Texture2D" uid="uid://bhdb5trest323" path="res://assets/sprites/slideshowSprites/ending/003_IMG_0777.png" id="39_0sl42"]
+[ext_resource type="FontFile" uid="uid://dmgq506u1o3jv" path="res://assets/fonts/CoveredByYourGrace-Regular.ttf" id="42_05nbr"]
+[ext_resource type="Texture2D" uid="uid://c6i163fswytsf" path="res://assets/sprites/002_IMG_0789.png" id="43_h3rex"]
+[ext_resource type="Shader" uid="uid://cfkm7vqbq7yja" path="res://scripts/game.gdshader" id="44_0sl42"]
+[ext_resource type="Texture2D" uid="uid://c5060hxsjflfl" path="res://assets/sprites/001_IMG_0788.png" id="44_fedci"]
+[ext_resource type="Texture2D" uid="uid://lapmtxgh6cdb" path="res://assets/sprites/bossfillFINAL.png" id="45_h3rex"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vtaks"]
 atlas = ExtResource("7_gee14")
@@ -556,11 +584,321 @@ _data = {
 &"show": SubResource("Animation_ca42v")
 }
 
+[sub_resource type="Animation" id="Animation_pl11u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("0:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("9_dinhu")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("1:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("10_kvuet")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("2:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("11_trtic")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("3:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_ir15t")]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("4:texture")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_ir15t")]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("5:texture")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_ir15t")]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("6:texture")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_ir15t")]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("7:texture")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_ir15t")]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../endingSlideshow/0:texture")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("13_ca42v")]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../endingSlideshow/1:texture")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("14_rysoc")]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../endingSlideshow/2:texture")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("14_rysoc")]
+}
+
+[sub_resource type="Animation" id="Animation_bhx41"]
+resource_name = "fliporama"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("0:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("18_bt5mj"), ExtResource("19_e1j6l")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("1:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("20_02fa5"), ExtResource("21_nepv3")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("2:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("22_7025r"), ExtResource("23_m4url")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("3:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("24_02fa5"), ExtResource("25_nepv3")]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("4:texture")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("26_7025r"), ExtResource("27_m4url")]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("5:texture")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("28_8ool0"), ExtResource("29_pr1ej")]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("6:texture")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("20_v2yb1"), ExtResource("21_js0lu")]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("7:texture")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("22_gxtfn"), ExtResource("23_twgab")]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../endingSlideshow/0:texture")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("36_8ool0"), ExtResource("37_pr1ej")]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../endingSlideshow/1:texture")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("38_05nbr"), ExtResource("39_0sl42")]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../endingSlideshow/2:texture")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("24_pr1ej"), ExtResource("25_05nbr")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qnb83"]
+_data = {
+&"RESET": SubResource("Animation_pl11u"),
+&"fliporama": SubResource("Animation_bhx41")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hsylt"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_8ool0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_rysoc"]
 resource_name = "show"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ssvqc"]
 _data = {
+&"RESET": SubResource("Animation_8ool0"),
 &"show": SubResource("Animation_rysoc")
 }
 
@@ -617,6 +955,10 @@ _data = {
 &"death": SubResource("Animation_1kice")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qyj8n"]
+shader = ExtResource("44_0sl42")
+shader_parameter/hue_shift = 0.0
+
 [node name="Game" type="Node2D" unique_id=263533681]
 scale = Vector2(1, 1.0040809)
 script = ExtResource("1_lbhrr")
@@ -632,21 +974,27 @@ position_smoothing_enabled = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=239082088]
 
-[node name="energyMeter" type="ProgressBar" parent="CanvasLayer" unique_id=439794073]
+[node name="energyMeter" type="TextureProgressBar" parent="CanvasLayer" unique_id=2136143813]
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -200.0
-offset_right = 40.0
-offset_bottom = 200.0
+offset_left = -100.0
+offset_top = -1674.0
+offset_right = 2380.0
+offset_bottom = 1834.0
 grow_vertical = 2
+scale = Vector2(0.14, 0.14)
 pivot_offset_ratio = Vector2(0, 0.5)
 offset_transform_enabled = true
 offset_transform_position = Vector2(25, 100)
+step = 0.001
 value = 100.0
 fill_mode = 3
-show_percentage = false
+texture_under = ExtResource("3_37s47")
+texture_over = ExtResource("4_bt5mj")
+texture_progress = ExtResource("5_5newe")
 script = ExtResource("3_lnu2h")
+metadata/value = 0.0
 
 [node name="intensity" type="Control" parent="CanvasLayer" unique_id=570992762]
 layout_mode = 3
@@ -748,6 +1096,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 50.0
+offset_right = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -772,17 +1122,17 @@ autoplay = &"rotate"
 speed_scale = 0.75
 
 [node name="Label" type="Label" parent="CanvasLayer/dialog" unique_id=281152757]
-modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_top = 304.0
 offset_right = 603.0
 offset_bottom = 397.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(280, 200)
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("42_05nbr")
+theme_override_font_sizes/font_size = 48
 text = "insert text here
 only 2 lines i think, keep these shortttt!"
-vertical_alignment = 1
+vertical_alignment = 2
 
 [node name="animateDialog" type="AnimationPlayer" parent="CanvasLayer/dialog" unique_id=880164203]
 libraries/ = SubResource("AnimationLibrary_rysoc")
@@ -844,6 +1194,64 @@ grow_vertical = 2
 texture = ExtResource("12_ir15t")
 expand_mode = 1
 
+[node name="4" type="TextureRect" parent="CanvasLayer/beginningSlideshow" unique_id=1729005552]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_ir15t")
+expand_mode = 1
+
+[node name="5" type="TextureRect" parent="CanvasLayer/beginningSlideshow" unique_id=10606760]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_ir15t")
+expand_mode = 1
+
+[node name="6" type="TextureRect" parent="CanvasLayer/beginningSlideshow" unique_id=2030251358]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_ir15t")
+expand_mode = 1
+
+[node name="7" type="TextureRect" parent="CanvasLayer/beginningSlideshow" unique_id=1277004755]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_ir15t")
+expand_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/beginningSlideshow" unique_id=352205955]
+libraries/ = SubResource("AnimationLibrary_qnb83")
+autoplay = &"fliporama"
+
+[node name="bg" type="Panel" parent="CanvasLayer/beginningSlideshow" unique_id=2138975888]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hsylt")
+
 [node name="endingSlideshow" type="Control" parent="CanvasLayer" unique_id=1361003038]
 visible = false
 z_index = 1
@@ -877,7 +1285,7 @@ grow_vertical = 2
 texture = ExtResource("14_rysoc")
 expand_mode = 1
 
-[node name="2" type="TextureRect" parent="CanvasLayer/endingSlideshow" unique_id=579542668]
+[node name="2" type="TextureRect" parent="CanvasLayer/endingSlideshow" unique_id=683544217]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -885,49 +1293,69 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("15_ssvqc")
-expand_mode = 1
-
-[node name="3" type="TextureRect" parent="CanvasLayer/endingSlideshow" unique_id=1039035646]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("16_264po")
+texture = ExtResource("14_rysoc")
 expand_mode = 1
 
 [node name="thanksForPlaying" type="Label" parent="CanvasLayer" unique_id=163157049]
-offset_right = 40.0
-offset_bottom = 23.0
+modulate = Color(1, 1, 1, 0)
+z_index = 99
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -298.0
+offset_top = -44.0
+offset_right = 298.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("42_05nbr")
+theme_override_font_sizes/font_size = 128
+text = "Thanks For Playing!"
+horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/thanksForPlaying" unique_id=1565344644]
 libraries/ = SubResource("AnimationLibrary_ssvqc")
 
-[node name="bossHealth" type="ProgressBar" parent="CanvasLayer" unique_id=1258533365]
+[node name="bossHealth" type="TextureProgressBar" parent="CanvasLayer" unique_id=1943401388]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -200.0
-offset_bottom = 200.0
+offset_left = -2392.0
+offset_top = -1674.0
+offset_right = 88.0
+offset_bottom = 1834.0
 grow_horizontal = 0
 grow_vertical = 2
-pivot_offset_ratio = Vector2(0, 0.5)
+scale = Vector2(0.14, 0.14)
+pivot_offset_ratio = Vector2(1, 0.5)
 offset_transform_enabled = true
 offset_transform_position = Vector2(-25, 100)
+step = 0.001
 value = 100.0
 fill_mode = 3
-show_percentage = false
+texture_under = ExtResource("43_h3rex")
+texture_over = ExtResource("44_fedci")
+texture_progress = ExtResource("45_h3rex")
 script = ExtResource("19_264po")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/bossHealth" unique_id=253034842]
 libraries/ = SubResource("AnimationLibrary_1kice")
+
+[node name="overdriveShader" type="ColorRect" parent="CanvasLayer" unique_id=269894968]
+top_level = true
+z_index = 11
+material = SubResource("ShaderMaterial_qyj8n")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="currentStage" type="Node" parent="." unique_id=2025099382]
 

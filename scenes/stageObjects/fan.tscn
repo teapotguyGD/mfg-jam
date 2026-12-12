@@ -1,54 +1,35 @@
 [gd_scene format=3 uid="uid://b83wosbqnfhik"]
 
-[ext_resource type="Texture2D" uid="uid://txflg5jvmkb2" path="res://assets/sprites/other animations/fanAnim.png" id="1_8qd6m"]
+[ext_resource type="Texture2D" uid="uid://cpvdgdatbfd2h" path="res://assets/sprites/other animations/fan animation/fan000_2.png" id="1_tnkf4"]
+[ext_resource type="Texture2D" uid="uid://b5hav28kknxh2" path="res://assets/sprites/other animations/fan animation/fan001_2.png" id="2_ffwk8"]
+[ext_resource type="Texture2D" uid="uid://f870adygwav3" path="res://assets/sprites/other animations/fan animation/fan002_2.png" id="3_ueyvh"]
+[ext_resource type="Texture2D" uid="uid://11dtb01ynr2u" path="res://assets/sprites/other animations/fan animation/fan003_2.png" id="4_ix8m1"]
+[ext_resource type="Texture2D" uid="uid://5hxne0s75k0c" path="res://assets/sprites/other animations/fan animation/fan004_2.png" id="5_n5qi6"]
+[ext_resource type="Texture2D" uid="uid://dmtp7a2avwq6e" path="res://assets/sprites/other animations/fan animation/fan005_2.png" id="6_w8u4t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wfjue"]
 size = Vector2(565, 120)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u8eoh"]
-atlas = ExtResource("1_8qd6m")
-region = Rect2(0, 1240, 3508, 1240)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j7am4"]
-atlas = ExtResource("1_8qd6m")
-region = Rect2(3508, 1240, 3508, 1240)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4kde2"]
-atlas = ExtResource("1_8qd6m")
-region = Rect2(7016, 1240, 3508, 1240)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ovchj"]
-atlas = ExtResource("1_8qd6m")
-region = Rect2(10524, 1240, 3508, 1240)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tnkf4"]
-atlas = ExtResource("1_8qd6m")
-region = Rect2(0, 3720, 3508, 1240)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ffwk8"]
-atlas = ExtResource("1_8qd6m")
-region = Rect2(3508, 3720, 3508, 1240)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wfjue"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_u8eoh")
+"texture": ExtResource("1_tnkf4")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_j7am4")
+"texture": ExtResource("2_ffwk8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4kde2")
+"texture": ExtResource("3_ueyvh")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ovchj")
+"texture": ExtResource("4_ix8m1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tnkf4")
+"texture": ExtResource("5_n5qi6")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ffwk8")
+"texture": ExtResource("6_w8u4t")
 }],
 "loop": 1,
 "name": &"default",
@@ -77,9 +58,10 @@ initial_velocity_max = 100.0
 linear_accel_max = 100.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=314315552]
-position = Vector2(0, -11)
+position = Vector2(20, -11)
 rotation = 1.5707964
 scale = Vector2(0.05, 0.05)
 sprite_frames = SubResource("SpriteFrames_wfjue")
 autoplay = "default"
-frame_progress = 0.13410881
+frame = 5
+frame_progress = 0.97676086

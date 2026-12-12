@@ -11,6 +11,7 @@ extends Node2D
 @onready var beginning_slideshow: Control = $CanvasLayer/beginningSlideshow
 @onready var ending_slideshow: Control = $CanvasLayer/endingSlideshow
 @onready var thanksForPlaying_animator: AnimationPlayer = $CanvasLayer/thanksForPlaying/AnimationPlayer
+@onready var slideshow_bg: Panel = $CanvasLayer/beginningSlideshow/bg
 
 signal energyDrinkCollected
 signal nextStage
@@ -21,9 +22,9 @@ signal bossHealthChanged
 signal bossSpawned
 
 const STAGES = [ # stages IN ORDER
+#preload("uid://b3ol26ch20r38"),
+#preload("uid://cvn3up2edwdc1"),
 preload("uid://ci5r0rg8xclb4"),
-preload("uid://b3ol26ch20r38"),
-preload("uid://cvn3up2edwdc1"),
 ]
 
 var slideshowTextures = []
@@ -83,6 +84,7 @@ func transition():
 	
 	transition_animation_player.play("transition")
 	await transition_animation_player.animation_finished
+	slideshow_bg.visible = false
 	transition_animation_player.play("out")
 	
 	next_stage()
@@ -115,10 +117,12 @@ func _on_player_scientist_dialog(dialog) -> void:
 func _slideshow(type):
 	currentSlideshowType = type
 	
+	slideshow_bg.visible = true
 	if type == "beginning":
 		slideshowTextures.clear()
 		for texture in beginning_slideshow.get_children():
-			slideshowTextures.append(texture) # assumes that in the editor the slides are how they should in order from top to bottom
+			if texture is TextureRect:
+				slideshowTextures.append(texture) # assumes that in the editor the slides are how they should in order from top to bottom
 		
 		slideshowTextures[0].modulate = Color(1.0, 1.0, 1.0, 1.0)
 		currentSlide = 0
@@ -146,7 +150,7 @@ func next_slide():
 		canContinueSlideshow = true
 		return
 	
-	if currentSlide > slideshowTextures.size() - 1:
+	if currentSlide > slideshowTextures.size() - 1: # transitioning out of last frame
 		if currentSlideshowType == "beginning":
 			startGame.emit()
 			transition()
@@ -158,7 +162,9 @@ func next_slide():
 			).call()
 			return
 		elif currentSlideshowType == "ending":
-			await get_tree().create_timer(1).timeout
+			transition_animation_player.play("transition")
+			await transition_animation_player.animation_finished
+			slideshow_bg.visible = false
 			thanksForPlaying_animator.play("show")
 			return
 	

@@ -2,6 +2,7 @@ extends Control
 
 @onready var numberUI: TextureRect = $"../intensity/TextureRect"
 @onready var fuelUI = $"../intensity/AnimatedSprite2D"
+@onready var overdrive_shader: ColorRect = $"../overdriveShader"
 
 var numbers = [
 	"res://assets/sprites/fuel numbers/00_fuel numbers.png",
@@ -19,6 +20,8 @@ var numbers = [
 ]
 
 var value = 1
+var shaderTween: Tween
+var overdrive = false
 
 func _on_game_energy_drink_collected() -> void:
 	value += 1
@@ -28,7 +31,7 @@ func updateUI():
 	set_meta("value", value)
 	if value <= 11: # maybe 12
 		numberUI.texture = load(numbers[value])
-	
+	#print("Value: ", value, " | Overdrive: ", overdrive)
 	if value == 10: # 10-11
 		fuelUI.play("10")
 	elif value == 8: # 8-9
@@ -41,6 +44,28 @@ func updateUI():
 		fuelUI.play("2")
 	else: # 0-1
 		pass
+	
+	if value >= 11:
+		overdrive = true
+		#print("ACTIVATING 11 MODE")
+		if shaderTween and shaderTween.is_valid():
+			shaderTween.kill()
+		
+		shaderTween = create_tween()
+		shaderTween.set_ease(Tween.EASE_OUT)
+		shaderTween.set_trans(Tween.TRANS_CUBIC)
+		shaderTween.tween_property(overdrive_shader.material, "shader_parameter/hue_shift", 0.05, 0.5)
+	else:
+		if overdrive == false: return
+		overdrive = false
+		#print("DEACTIVATING 11 MODE - value: ", value)
+		if shaderTween and shaderTween.is_valid():
+			shaderTween.kill()
+		
+		shaderTween = create_tween()
+		shaderTween.set_ease(Tween.EASE_OUT)
+		shaderTween.set_trans(Tween.TRANS_CUBIC)
+		shaderTween.tween_property(overdrive_shader.material, "shader_parameter/hue_shift", 0, 0.5)
 
 
 func _on_game_stage_start() -> void:

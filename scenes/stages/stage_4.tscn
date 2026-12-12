@@ -5,10 +5,15 @@
 [ext_resource type="PackedScene" uid="uid://ctn0nj6keaswa" path="res://scenes/stageObjects/dive_orb.tscn" id="2_vd455"]
 [ext_resource type="PackedScene" uid="uid://c5g2t6fn2emq" path="res://scenes/stageObjects/gauntlet.tscn" id="3_lg08p"]
 [ext_resource type="PackedScene" uid="uid://q66v1xbhe8wt" path="res://scenes/stageObjects/enemy_spawner.tscn" id="4_7abwa"]
+[ext_resource type="Texture2D" uid="uid://cug87lm3hk6ov" path="res://assets/sprites/004_IMG_0657.png" id="4_qxc8x"]
 [ext_resource type="PackedScene" uid="uid://g4qd5o52wx45" path="res://scenes/stageObjects/dialog_area.tscn" id="5_7abwa"]
+[ext_resource type="Texture2D" uid="uid://ubw3hrw7btrx" path="res://assets/sprites/000_IMG_0653.png" id="5_omewy"]
 [ext_resource type="PackedScene" uid="uid://b1c4btgqj35i3" path="res://scenes/stageObjects/finish_area.tscn" id="6_1c2ek"]
+[ext_resource type="Texture2D" uid="uid://crdk7s2g2aqsj" path="res://assets/sprites/001_IMG_0656.png" id="6_ds15u"]
 [ext_resource type="PackedScene" uid="uid://qj58sf0xyxhc" path="res://scenes/big_drink.tscn" id="7_fmg1f"]
+[ext_resource type="Texture2D" uid="uid://ilemmbhudsuk" path="res://assets/sprites/002_IMG_0654.png" id="7_spb8r"]
 [ext_resource type="PackedScene" uid="uid://phjdwaceqdjq" path="res://scenes/drink_spawner.tscn" id="8_1ak51"]
+[ext_resource type="Texture2D" uid="uid://c6e6fbj2u2yct" path="res://assets/sprites/003_IMG_0655.png" id="8_gdyyv"]
 [ext_resource type="Script" uid="uid://5d2yvki3muts" path="res://scripts/boss_here.gd" id="9_pbn5s"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t8527"]
@@ -52,6 +57,39 @@ texture_region_size = Vector2i(256, 256)
 1:4/0 = 0
 1:4/0/z_index = -2
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q0jpb"]
+texture = ExtResource("4_qxc8x")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, -6.2768555, -128, -9.415283)
+0:0/0/custom_data_1 = 15
+0:0/0/custom_data_2 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oujey"]
+texture = ExtResource("5_omewy")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vjv43"]
+texture = ExtResource("6_ds15u")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+0:0/0/custom_data_0 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_swhgc"]
+texture = ExtResource("7_spb8r")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h5yxp"]
+texture = ExtResource("8_gdyyv")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+
 [sub_resource type="TileSet" id="TileSet_mm8m8"]
 tile_size = Vector2i(256, 256)
 physics_layer_0/collision_layer = 1
@@ -62,6 +100,11 @@ custom_data_layer_1/type = 2
 custom_data_layer_2/name = "diveOrb"
 custom_data_layer_2/type = 1
 sources/0 = SubResource("TileSetAtlasSource_t8527")
+sources/6 = SubResource("TileSetAtlasSource_oujey")
+sources/7 = SubResource("TileSetAtlasSource_vjv43")
+sources/8 = SubResource("TileSetAtlasSource_swhgc")
+sources/9 = SubResource("TileSetAtlasSource_h5yxp")
+sources/10 = SubResource("TileSetAtlasSource_q0jpb")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mm8m8"]
 size = Vector2(20, 825)
