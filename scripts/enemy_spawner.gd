@@ -11,6 +11,8 @@ const ENERGY_DRINK = preload("uid://bowdhikca77go")
 const BOSS = preload("uid://dt5ak3fr6ujgq")
 const FINISH_AREA = preload("uid://b1c4btgqj35i3")
 
+signal spawn
+
 func _ready() -> void:
 	gauntlet.spawnEnemies.connect(spawn_enemy)
 
@@ -43,3 +45,5 @@ func spawn_enemy(activatedSpawners):
 			elif metaEnemy == "finish":
 				newEnemy.get_node("CollisionShape2D").scale = 500
 			else: enemies.add_child(newEnemy)
+			
+			spawn.emit(newEnemy)

@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://3exj78ekep7m" path="res://assets/sprites/spikesTile.png" id="14_rysoc"]
 [ext_resource type="Texture2D" uid="uid://by8alafns8ovt" path="res://assets/sprites/fish1.png" id="15_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://gh46esjeug4s" path="res://assets/sprites/other animations/basicEnemyDeath.png" id="16_264po"]
+[ext_resource type="Script" uid="uid://d26qkqcieeian" path="res://scripts/boss_health.gd" id="19_264po"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vtaks"]
 atlas = ExtResource("7_gee14")
@@ -563,6 +564,59 @@ _data = {
 &"show": SubResource("Animation_rysoc")
 }
 
+[sub_resource type="Animation" id="Animation_ssvqc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_264po"]
+resource_name = "appear"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1kice"]
+resource_name = "death"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(0.51375306, 1.11904e-06, 1.92523e-07, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1kice"]
+_data = {
+&"RESET": SubResource("Animation_ssvqc"),
+&"appear": SubResource("Animation_264po"),
+&"death": SubResource("Animation_1kice")
+}
+
 [node name="Game" type="Node2D" unique_id=263533681]
 scale = Vector2(1, 1.0040809)
 script = ExtResource("1_lbhrr")
@@ -573,6 +627,7 @@ position = Vector2(0, 116)
 rotation = -0.0008111069
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=2080167908]
+zoom = Vector2(0.75, 0.75)
 position_smoothing_enabled = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=239082088]
@@ -851,8 +906,33 @@ offset_bottom = 23.0
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/thanksForPlaying" unique_id=1565344644]
 libraries/ = SubResource("AnimationLibrary_ssvqc")
 
+[node name="bossHealth" type="ProgressBar" parent="CanvasLayer" unique_id=1258533365]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -200.0
+offset_bottom = 200.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-25, 100)
+value = 100.0
+fill_mode = 3
+show_percentage = false
+script = ExtResource("19_264po")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/bossHealth" unique_id=253034842]
+libraries/ = SubResource("AnimationLibrary_1kice")
+
 [node name="currentStage" type="Node" parent="." unique_id=2025099382]
 
+[connection signal="bossHealthChanged" from="." to="CanvasLayer/bossHealth" method="_on_game_boss_health_changed"]
+[connection signal="bossSpawned" from="." to="CanvasLayer/bossHealth" method="_on_game_boss_spawned"]
 [connection signal="endGame" from="." to="." method="_on_end_game"]
 [connection signal="energyDrinkCollected" from="." to="CanvasLayer/energyMeter" method="_on_game_energy_drink_collected"]
 [connection signal="energyDrinkCollected" from="." to="CanvasLayer/intensity" method="_on_game_energy_drink_collected"]
@@ -867,3 +947,4 @@ libraries/ = SubResource("AnimationLibrary_ssvqc")
 [connection signal="playerDied" from="CanvasLayer/energyMeter" to="player" method="_on_energy_meter_player_died"]
 [connection signal="retry" from="CanvasLayer/energyMeter" to="." method="_on_energy_meter_retry"]
 [connection signal="retry" from="CanvasLayer/energyMeter" to="player" method="_on_energy_meter_retry"]
+[connection signal="retry" from="CanvasLayer/energyMeter" to="CanvasLayer/intensity" method="_on_energy_meter_retry"]

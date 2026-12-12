@@ -8,18 +8,26 @@ extends CharacterBody2D
 @onready var missile_spawn: Node2D = $flipNode/missileSpawn
 @onready var attacks_node: Node = $"../../bossAttacks"
 @onready var jumpHitboxCollider: CollisionShape2D = $jumpHitbox/CollisionShape2D
+@onready var punch_spawn: Node2D = $flipNode/punchSpawn
+@onready var punch_reach: Node2D = $flipNode/punchReach
+@onready var hurtbox: Area2D = $hurtbox
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -2000.0
+const JUMP_VELOCITY = -3000.0
 
 const MISSILE = preload("uid://cc7amidxcxexp")
 const SHOCKWAVE = preload("uid://b7i1pfxpx5xf8")
+const FIST = preload("uid://bgfym4v7s0nht")
+const PUNCH_LINK = preload("uid://c20rfkdpdy1gd")
 
-var attackBreather = 1 # in seconds
+signal hurt
+
+var attackBreather = 2 # in seconds
 var attackDB = false
 var attacking = false
 
-var health = 5
+var health = 25
+var maxHealth = health
 var dead = false
 
 var lastAttack = "missiles"
@@ -29,6 +37,9 @@ var triggerJump = false
 var moveX = true
 var gravityModifier = 1
 var xModifier = 1
+
+var iFrameTime = 0.25
+var invincible = false
 
 var attacks = {
 	"jump": jump,
@@ -45,6 +56,16 @@ func _physics_process(delta: float) -> void:
 	
 	if dead: velocity.x = 0; move_and_slide(); return
 	
+	for body in hurtbox.get_overlapping_bodies():
+		if body.name == "player" and body.get_meta("diving", false) == true and not invincible:
+			health -= 1
+			print("ow")
+			hurt.emit(health, maxHealth)
+			
+			triggerIFrames()
+			
+			if health <= 0 and not dead: die(); return
+			animation_player.play("hurt")
 	
 	if triggerJump and not jumping:
 		triggerJump = false
@@ -67,7 +88,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, SPEED * direction * xModifier, SPEED * 250)
 	
 	if attacking and not jumping:
-		velocity = Vector2.ZERO
+		velocity.x = 0
 	
 	if moveX == false: velocity.x = 0
 	move_and_slide()
@@ -86,19 +107,22 @@ func jump():
 	# attack stuff
 	face_player()
 	triggerJump = true
-	animated_sprite.play("jump")
+	if dead: return
+	if not dead: animated_sprite.play("jump")
 	xModifier = 2
 	await get_tree().create_timer(0.5).timeout
 	xModifier = 25
 	while animated_sprite.is_playing() == true:
 		face_player()
 		await get_tree().process_frame
-	animated_sprite.play("fall")
+	if not dead: animated_sprite.play("fall")
+	if dead: return
 	moveX = false
-	gravityModifier = 2
+	gravityModifier = 5
 	
 	while jumping == true: await get_tree().process_frame
-	animated_sprite.play("land")
+	if dead: return
+	if not dead: animated_sprite.play("land")
 	(func():
 		jumpHitboxCollider.set_deferred("disabled", false)
 		await get_tree().create_timer(0.25).timeout
@@ -110,12 +134,13 @@ func jump():
 		var newShockwave = SHOCKWAVE.instantiate()
 		newShockwave.direction = giveDirection
 		newShockwave.global_position = global_position - get_node("CollisionShape2D").position
-		newShockwave.global_position.y += (get_node("CollisionShape2D").shape.height / 2) + 48
+		newShockwave.global_position.y += (get_node("CollisionShape2D").shape.height / 2) - 80
 		attacks_node.add_child(newShockwave)
 		
 		giveDirection = -giveDirection
 	
 	await animated_sprite.animation_finished
+	if dead: return
 	moveX = true
 	gravityModifier = 1
 	
@@ -127,13 +152,14 @@ func missiles():
 	face_player()
 	if not dead: animated_sprite.play("missiles")
 	await animated_sprite.animation_finished
+	animated_sprite.play("firingMissiles")
 	for i in range(randi_range(5,10)):
 		if dead: return
 		var newMissile = MISSILE.instantiate()
 		newMissile.global_position = missile_spawn.global_position
 		newMissile.boss = self
 		attacks_node.add_child(newMissile)
-		await get_tree().create_timer(randf_range(0.25, 0.45)).timeout
+		await get_tree().create_timer(randf_range(0.05, 0.15)).timeout
 	
 	if not dead: animated_sprite.play_backwards("missiles")
 	await animated_sprite.animation_finished
@@ -144,6 +170,52 @@ func missiles():
 func punch():
 	attacking = true
 	attackDB = true
+	
+	if dead: return
+	face_player()
+	animated_sprite.play("windup")
+	await animated_sprite.animation_finished
+	if dead: return
+	animated_sprite.play("punching")
+	
+	var newFist = FIST.instantiate()
+	newFist.global_position = punch_spawn.global_position
+	if direction == -1: newFist.flip_v = true
+	attacks_node.add_child(newFist)
+	
+	var newLink = PUNCH_LINK.instantiate()
+	newLink.firstObj = punch_spawn
+	newLink.secondObj = newFist
+	if direction == -1: newLink.flip_h = false
+	if newLink.flip_h == true:
+		newLink.get_node("hitbox").position.x = 350
+		newLink.offset.x = -50
+	else:
+		newLink.get_node("hitbox").position.x = 50
+		newLink.offset.x = 50
+	
+	attacks_node.add_child(newLink)
+	
+	var fistTween = create_tween()
+	fistTween.set_ease(Tween.EASE_OUT)
+	fistTween.set_trans(Tween.TRANS_SINE)
+	fistTween.tween_property(newFist, "global_position", punch_reach.global_position, 1)
+	
+	await fistTween.finished
+	if dead: return
+	var fistOUTTween = create_tween()
+	fistOUTTween.set_ease(Tween.EASE_IN)
+	fistOUTTween.set_trans(Tween.TRANS_SINE)
+	fistOUTTween.tween_property(newFist, "global_position", punch_spawn.global_position, 1)
+	
+	await fistOUTTween.finished
+	if dead: return
+	newFist.queue_free()
+	newLink.queue_free()
+	animated_sprite.play_backwards("windup")
+	
+	await animated_sprite.animation_finished
+	if dead: return
 	# attack stuff
 	attacking = false
 	attack_debounce(attackBreather)
@@ -163,18 +235,18 @@ func face_player():
 	else:
 		flip_node.scale = Vector2(-1, 1)
 
-func _on_hurtbox_body_entered(body: Node2D) -> void:
-	if body.name == "player" and body.get_meta("diving", false) == true:
-		health -= 1
-		print("ow")
-		
-		if health <= 0 and not dead: die(); return
-		animation_player.play("hurt")
-
 func die():
 	dead = true
 	animation_player.play("death") # DO NOT PERFORM QUEUE_FREE() WITH THIS!!!!!
 	animated_sprite.play("death")
 	
+	for attack in attacks_node.get_children(): # remove punch attack stuff
+		attack.queue_free()
+	
 	await get_tree().create_timer(3).timeout
 	finish_area.set_deferred("monitoring", true)
+
+func triggerIFrames():
+	invincible = true
+	await get_tree().create_timer(iFrameTime).timeout
+	invincible = false

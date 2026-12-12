@@ -47,3 +47,9 @@ func _on_game_stage_start() -> void:
 	value = 1
 	set_meta("value", 1)
 	updateUI()
+
+
+func _on_energy_meter_retry() -> void:
+	value = 1
+	set_meta("value", 1)
+	updateUI()

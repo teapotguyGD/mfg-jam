@@ -1,7 +1,7 @@
-extends Sprite2D
+extends AnimatedSprite2D
 
 var direction
-const SPEED = 500
+const SPEED = 1250
 
 func _ready() -> void:
 	if direction == 1:

@@ -10,22 +10,27 @@ var direction
 var rangeOfError = 30.0 # in degrees
 var hit = false
 
-const SPEED = 1000
+var initalDirection = Vector2.UP.rotated(deg_to_rad(randf_range(-rangeOfError, rangeOfError)))
+var targeting = false
+
+var SPEED = 1500
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	add_collision_exception_with(boss)
 	
-	direction = global_position.direction_to(player.global_position)
-	direction = direction.rotated(deg_to_rad(randf_range(-rangeOfError, rangeOfError))) # give the accuracy error
-	
-	look_at(global_position + direction)
-	
-	get_tree().create_timer(5).timeout.connect(explode) # makes sure it explodes on its own if it shoots into the sky
+	get_node("CollisionShape2D").set_deferred("disabled", true)
+	look_at(global_position + initalDirection)
+	await get_tree().create_timer(1).timeout
+	get_node("CollisionShape2D").set_deferred("disabled", false)
+	targetPlayer()
 
 func _physics_process(_delta: float) -> void:
 	if not hit:
-		velocity = direction * SPEED
+		if targeting:
+			velocity = direction * SPEED
+		else:
+			velocity = initalDirection * SPEED
 	else: velocity = Vector2.ZERO
 	
 	move_and_slide()
@@ -39,3 +44,13 @@ func explode():
 	
 	animated_sprite.play("explode")
 	animation_player.play("explode") # performs queue_free() at the end AND activates hitbox
+
+func targetPlayer():
+	direction = global_position.direction_to(player.global_position)
+	direction = direction.rotated(deg_to_rad(randf_range(-rangeOfError, rangeOfError))) # give the accuracy error
+	#SPEED *= 1.5
+	
+	look_at(global_position + direction)
+	targeting = true
+	
+	get_tree().create_timer(5).timeout.connect(explode) # makes sure it explodes on its own if it shoots into the sky

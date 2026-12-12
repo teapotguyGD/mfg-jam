@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c20rfkdpdy1gd"]
+
+[ext_resource type="Texture2D" uid="uid://bys2byvhxmpol" path="res://assets/sprites/IMG_0711.png" id="1_4a45e"]
+[ext_resource type="Script" uid="uid://7ochnuix7wg1" path="res://scripts/punch_link.gd" id="2_4a45e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qyj8n"]
+size = Vector2(164, 40)
+
+[node name="punchLink" type="Sprite2D" unique_id=116603682]
+z_index = -1
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_4a45e")
+offset = Vector2(50, 0)
+flip_h = true
+script = ExtResource("2_4a45e")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=770549985]
+position = Vector2(50, 0)
+scale = Vector2(10, 10)
+collision_mask = 2
+metadata/damage = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=635733046]
+position = Vector2(-16, 0)
+shape = SubResource("RectangleShape2D_qyj8n")
+debug_color = Color(0.99482137, 0, 0.2233446, 0.41960785)

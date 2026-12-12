@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://qj58sf0xyxhc"]
+
+[ext_resource type="Texture2D" uid="uid://uewx80mpkcsd" path="res://assets/sprites/IMG_0625.png" id="1_2ss2h"]
+[ext_resource type="Script" uid="uid://cl3vmafgb8ifw" path="res://scripts/big_drink.gd" id="2_46uel"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qyj8n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2ss2h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wfjue"]
+radius = 11.0
+
+[sub_resource type="Animation" id="Animation_6pckv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_mw5cm"]
+resource_name = "collect"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(4.415934, 4.415934, 4.415934, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0bao7"]
+_data = {
+&"RESET": SubResource("Animation_6pckv"),
+&"collect": SubResource("Animation_mw5cm")
+}
+
+[node name="bigDrink" type="AnimatedSprite2D" unique_id=1978996167]
+scale = Vector2(0.08, 0.08)
+sprite_frames = SubResource("SpriteFrames_qyj8n")
+script = ExtResource("2_46uel")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=946958872]
+scale = Vector2(50, 50)
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1635514926]
+shape = SubResource("CircleShape2D_wfjue")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=96758289]
+libraries/ = SubResource("AnimationLibrary_0bao7")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

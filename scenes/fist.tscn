@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bgfym4v7s0nht"]
+
+[ext_resource type="Texture2D" uid="uid://bvyaxy5mdt5l8" path="res://assets/sprites/IMG_0673.png" id="1_4sgr7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qyj8n"]
+size = Vector2(150, 218.5)
+
+[node name="fist" type="Sprite2D" unique_id=305623119]
+rotation = -1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_4sgr7")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1828457153]
+scale = Vector2(4, 4)
+collision_mask = 2
+metadata/damage = 20
+metadata/diveSaves = true
+metadata/diveOrb = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=10733386]
+position = Vector2(-3.4999995, -11.75)
+shape = SubResource("RectangleShape2D_qyj8n")
+debug_color = Color(0.99999994, 0.0136424685, 0.040768035, 0.41960785)

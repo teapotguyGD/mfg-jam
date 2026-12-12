@@ -17,6 +17,8 @@ signal nextStage
 signal stageStart
 signal startGame
 signal endGame
+signal bossHealthChanged
+signal bossSpawned
 
 const STAGES = [ # stages IN ORDER
 preload("uid://ci5r0rg8xclb4"),
@@ -62,6 +64,11 @@ func next_stage():
 	
 	drinks = stage.get_node("Drinks")
 	drinks.child_entered_tree.connect(connectDrink)
+	
+	var hasBoss = stage.get_node_or_null("bossHere")
+	if hasBoss != null:
+		hasBoss.bossAdded.connect(bossSpawned.emit)
+		hasBoss.bossHurt.connect(bossHealthChanged.emit)
 	
 	stageStart.emit()
 	

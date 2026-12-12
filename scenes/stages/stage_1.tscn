@@ -204,39 +204,30 @@ position = Vector2(541, 10)
 
 [node name="diveOrb" parent="diveOrbs" unique_id=399329000 instance=ExtResource("9_afnug")]
 position = Vector2(1060, -277)
-scale = Vector2(1, 1.0040809)
 
 [node name="diveOrb2" parent="diveOrbs" unique_id=750830918 instance=ExtResource("9_afnug")]
 position = Vector2(1290, -380.99997)
-scale = Vector2(1, 1.0040809)
 
 [node name="diveOrb6" parent="diveOrbs" unique_id=1337011634 instance=ExtResource("9_afnug")]
 position = Vector2(2042, -357)
-scale = Vector2(1, 1.0040809)
 
 [node name="diveOrb8" parent="diveOrbs" unique_id=487861416 instance=ExtResource("9_afnug")]
 position = Vector2(2042, -357)
-scale = Vector2(1, 1.0040809)
 
 [node name="diveOrb9" parent="diveOrbs" unique_id=1426396125 instance=ExtResource("9_afnug")]
 position = Vector2(2042, -531)
-scale = Vector2(1, 1.0040809)
 
 [node name="diveOrb3" parent="diveOrbs" unique_id=1084187082 instance=ExtResource("9_afnug")]
 position = Vector2(1113, -581)
-scale = Vector2(1, 1.0040809)
 
 [node name="diveOrb4" parent="diveOrbs" unique_id=724368333 instance=ExtResource("9_afnug")]
 position = Vector2(867, -707.99994)
-scale = Vector2(1, 1.0040809)
 
 [node name="diveOrb5" parent="diveOrbs" unique_id=1099527155 instance=ExtResource("9_afnug")]
 position = Vector2(600, -844.00006)
-scale = Vector2(1, 1.0040809)
 
 [node name="diveOrb7" parent="diveOrbs" unique_id=874224028 instance=ExtResource("9_afnug")]
 position = Vector2(-185, -263)
-scale = Vector2(1, 1.0040809)
 
 [node name="Waypoints" type="Node" parent="." unique_id=64285009]
 

@@ -1,13 +1,34 @@
 [gd_scene format=3 uid="uid://dt5ak3fr6ujgq"]
 
 [ext_resource type="Script" uid="uid://dcisr7qm0cggc" path="res://scripts/boss.gd" id="1_wqpjq"]
-[ext_resource type="Texture2D" uid="uid://ch8dmafextt5" path="res://assets/sprites/player/playerDeath.png" id="2_0onds"]
-[ext_resource type="Texture2D" uid="uid://bmqijplseq8yl" path="res://assets/sprites/player/jump.png" id="3_2cdgk"]
-[ext_resource type="Texture2D" uid="uid://bm6vs36tvgakc" path="res://assets/sprites/player/wall hang 3.png" id="4_qsl3t"]
-[ext_resource type="Texture2D" uid="uid://1sdcj2mwoya3" path="res://assets/sprites/player/intoDive-1.png" id="7_5f346"]
-[ext_resource type="Texture2D" uid="uid://cs4gndh5031hf" path="res://assets/sprites/player/intoDive-2.png" id="8_0onds"]
-[ext_resource type="Texture2D" uid="uid://dq5pmrnlphndt" path="res://assets/sprites/player/dive.png" id="9_lfs1x"]
+[ext_resource type="Texture2D" uid="uid://bqmqqysiylqhr" path="res://assets/sprites/boss animations/death/000_IMG_0695.png" id="2_pbxxu"]
+[ext_resource type="Texture2D" uid="uid://dkhr1p2mspof4" path="res://assets/sprites/boss animations/death/001_IMG_0696.png" id="3_eyxkr"]
+[ext_resource type="Texture2D" uid="uid://c2fli1g7iupj8" path="res://assets/sprites/boss animations/jump/000_IMG_0658.png" id="4_gqd3i"]
+[ext_resource type="Texture2D" uid="uid://d2rdogqf61yc7" path="res://assets/sprites/boss animations/death/002_IMG_0697.png" id="4_hhysf"]
+[ext_resource type="Texture2D" uid="uid://b2oi3xu5286f" path="res://assets/sprites/boss animations/death/003_IMG_0698.png" id="5_g25uh"]
+[ext_resource type="Texture2D" uid="uid://v3si3afioq22" path="res://assets/sprites/boss animations/jump/001_IMG_0659.png" id="5_mautr"]
+[ext_resource type="Texture2D" uid="uid://d1a456obvga3s" path="res://assets/sprites/boss animations/jump/002_IMG_0660.png" id="6_ho3mf"]
+[ext_resource type="Texture2D" uid="uid://c0ssf3qgwugpp" path="res://assets/sprites/boss animations/death/004_IMG_0699.png" id="6_o4ffm"]
+[ext_resource type="Texture2D" uid="uid://ndls8h52mo08" path="res://assets/sprites/boss animations/jump/003_IMG_0664.png" id="7_7apjh"]
+[ext_resource type="Texture2D" uid="uid://6fcoieh04tbk" path="res://assets/sprites/boss animations/death/005_IMG_0700.png" id="7_lngmi"]
+[ext_resource type="Texture2D" uid="uid://rm5c5eo857qp" path="res://assets/sprites/boss animations/punch windup/002_IMG_0672.png" id="8_lfs1x"]
+[ext_resource type="Texture2D" uid="uid://crlkfiv3v0xuy" path="res://assets/sprites/boss animations/death/006_IMG_0701.png" id="8_q24ql"]
+[ext_resource type="Texture2D" uid="uid://xgj68e4mj8ii" path="res://assets/sprites/boss animations/jump/004_IMG_0659.png" id="8_qh5fr"]
+[ext_resource type="Texture2D" uid="uid://cx7kgp4to5ycw" path="res://assets/sprites/boss animations/missiles/000_IMG_0658.png" id="9_4dlq0"]
+[ext_resource type="Texture2D" uid="uid://colfr1wcxqees" path="res://assets/sprites/boss animations/death/007_IMG_0702.png" id="9_g2c66"]
 [ext_resource type="Texture2D" uid="uid://dt1ef38bydb07" path="res://assets/sprites/player/slow run (2).png" id="10_8eiau"]
+[ext_resource type="Texture2D" uid="uid://dwkntpuimkngi" path="res://assets/sprites/boss animations/missiles/001_IMG_0659.png" id="10_25au8"]
+[ext_resource type="Texture2D" uid="uid://ceeuuhhsk68xr" path="res://assets/sprites/boss animations/death/008_IMG_0703.png" id="10_giyuy"]
+[ext_resource type="Texture2D" uid="uid://cs7j7nk5w4il6" path="res://assets/sprites/boss animations/punch windup/000_IMG_0667.png" id="10_vn2fc"]
+[ext_resource type="Texture2D" uid="uid://cjobo3idwlyv6" path="res://assets/sprites/boss animations/death/009_IMG_0704.png" id="11_cqmr5"]
+[ext_resource type="Texture2D" uid="uid://nyvysyu7nb1h" path="res://assets/sprites/boss animations/punch windup/001_IMG_0671.png" id="11_gqd3i"]
+[ext_resource type="Texture2D" uid="uid://b04yip04xwe6h" path="res://assets/sprites/boss animations/missiles/002_IMG_0684.png" id="11_nk50o"]
+[ext_resource type="Texture2D" uid="uid://gvmtjb1mw2t5" path="res://assets/sprites/boss animations/missiles/003_IMG_0685.png" id="12_325t2"]
+[ext_resource type="Texture2D" uid="uid://clmecoltidj5k" path="res://assets/sprites/groundDeath005.png" id="12_x1tdt"]
+[ext_resource type="Texture2D" uid="uid://blt4vkvfsahfd" path="res://assets/sprites/boss animations/missiles/004_IMG_0686.png" id="13_bagrn"]
+[ext_resource type="Texture2D" uid="uid://bq3huhgb522w6" path="res://assets/sprites/boss animations/missiles/005_IMG_0687.png" id="14_p3gxo"]
+[ext_resource type="Texture2D" uid="uid://dmo8lfab1b1nb" path="res://assets/sprites/boss animations/missiles/006_IMG_0688.png" id="15_0dd2w"]
+[ext_resource type="Texture2D" uid="uid://deno3qes8l1tn" path="res://assets/sprites/boss animations/missiles/007_IMG_0689.png" id="16_tj5kv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fmg1f"]
 radius = 85.0
@@ -27,12 +48,24 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hurtbox/CollisionShape2D2:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_2cdgk"]
 resource_name = "death"
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = true
+tracks/0/enabled = false
 tracks/0/path = NodePath("flipNode/AnimatedSprite2D:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
@@ -41,6 +74,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(4.415934, 4.415934, 4.415934, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hurtbox/CollisionShape2D2:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_qsl3t"]
@@ -65,70 +110,6 @@ _data = {
 &"death": SubResource("Animation_2cdgk"),
 &"hurt": SubResource("Animation_qsl3t")
 }
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lfs1x"]
-atlas = ExtResource("2_0onds")
-region = Rect2(0, 0, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8eiau"]
-atlas = ExtResource("2_0onds")
-region = Rect2(2604, 0, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_25au8"]
-atlas = ExtResource("2_0onds")
-region = Rect2(5208, 0, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nk50o"]
-atlas = ExtResource("2_0onds")
-region = Rect2(7812, 0, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_325t2"]
-atlas = ExtResource("2_0onds")
-region = Rect2(0, 3683, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bagrn"]
-atlas = ExtResource("2_0onds")
-region = Rect2(2604, 3683, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p3gxo"]
-atlas = ExtResource("2_0onds")
-region = Rect2(5208, 3683, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0dd2w"]
-atlas = ExtResource("2_0onds")
-region = Rect2(7812, 3683, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tj5kv"]
-atlas = ExtResource("2_0onds")
-region = Rect2(0, 7366, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e1yhm"]
-atlas = ExtResource("2_0onds")
-region = Rect2(2604, 7366, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pbxxu"]
-atlas = ExtResource("2_0onds")
-region = Rect2(5208, 7366, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_eyxkr"]
-atlas = ExtResource("2_0onds")
-region = Rect2(7812, 7366, 2604, 3683)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0onds"]
-atlas = ExtResource("3_2cdgk")
-region = Rect2(7440, 0, 2480, 3508)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qsl3t"]
-atlas = ExtResource("3_2cdgk")
-region = Rect2(0, 0, 2480, 3508)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2avx2"]
-atlas = ExtResource("3_2cdgk")
-region = Rect2(2480, 0, 2480, 3508)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5f346"]
-atlas = ExtResource("3_2cdgk")
-region = Rect2(4960, 0, 2480, 3508)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vn2fc"]
 atlas = ExtResource("10_8eiau")
@@ -161,49 +142,46 @@ region = Rect2(4712, 3816, 2356, 3816)
 [sub_resource type="SpriteFrames" id="SpriteFrames_1c2ek"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lfs1x")
+"duration": 1.25,
+"texture": ExtResource("2_pbxxu")
+}, {
+"duration": 1.25,
+"texture": ExtResource("3_eyxkr")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8eiau")
+"texture": ExtResource("4_hhysf")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_25au8")
+"texture": ExtResource("5_g25uh")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_nk50o")
+"texture": ExtResource("6_o4ffm")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_325t2")
+"texture": ExtResource("7_lngmi")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bagrn")
+"texture": ExtResource("8_q24ql")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_p3gxo")
+"texture": ExtResource("9_g2c66")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0dd2w")
+"texture": ExtResource("10_giyuy")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tj5kv")
+"texture": ExtResource("11_cqmr5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_e1yhm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pbxxu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_eyxkr")
+"texture": ExtResource("12_x1tdt")
 }],
 "loop": 0,
 "name": &"death",
-"speed": 10.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0onds")
+"texture": ExtResource("7_7apjh")
 }],
 "loop": 1,
 "name": &"fall",
@@ -211,13 +189,30 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qsl3t")
+"texture": ExtResource("14_p3gxo")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2avx2")
+"texture": ExtResource("15_0dd2w")
 }, {
-"duration": 15.0,
-"texture": SubResource("AtlasTexture_5f346")
+"duration": 1.0,
+"texture": ExtResource("16_tj5kv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_bagrn")
+}],
+"loop": 1,
+"name": &"firingMissiles",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_gqd3i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_mautr")
+}, {
+"duration": 7.5,
+"texture": ExtResource("6_ho3mf")
 }],
 "loop": 0,
 "name": &"jump",
@@ -225,24 +220,38 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_qsl3t")
+"texture": ExtResource("8_qh5fr")
 }],
 "loop": 0,
 "name": &"land",
-"speed": 1.0
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_5f346")
+"texture": ExtResource("9_4dlq0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_0onds")
+"texture": ExtResource("10_25au8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_lfs1x")
+"texture": ExtResource("11_nk50o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_325t2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_bagrn")
 }],
 "loop": 0,
 "name": &"missiles",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_lfs1x")
+}],
+"loop": 1,
+"name": &"punching",
 "speed": 5.0
 }, {
 "frames": [{
@@ -270,12 +279,24 @@ animations = [{
 "loop": 1,
 "name": &"walk",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_vn2fc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_gqd3i")
+}],
+"loop": 0,
+"name": &"windup",
+"speed": 4.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3omev"]
 size = Vector2(162, 427)
 
 [node name="boss" type="CharacterBody2D" unique_id=903852490]
+scale = Vector2(0.5, 0.5)
 collision_layer = 2
 script = ExtResource("1_wqpjq")
 
@@ -298,17 +319,24 @@ libraries/ = SubResource("AnimationLibrary_2avx2")
 [node name="flipNode" type="Node2D" parent="." unique_id=1249740623]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="flipNode" unique_id=1195277846]
-scale = Vector2(0.15, 0.15)
+position = Vector2(0, -32)
+scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_1c2ek")
-animation = &"land"
+animation = &"jump"
 autoplay = "walk"
 
 [node name="missileSpawn" type="Node2D" parent="flipNode" unique_id=746683724]
-position = Vector2(127, -12)
+position = Vector2(-274, -262)
+
+[node name="punchSpawn" type="Node2D" parent="flipNode" unique_id=2040418513]
+position = Vector2(174, 0)
+
+[node name="punchReach" type="Node2D" parent="flipNode" unique_id=1762472638]
+position = Vector2(2500, 0)
 
 [node name="jumpHitbox" type="Area2D" parent="." unique_id=1199135990]
 collision_mask = 2
-metadata/damage = 35
+metadata/damage = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="jumpHitbox" unique_id=1173647213]
 position = Vector2(4, 27.5)

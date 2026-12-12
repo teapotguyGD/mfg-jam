@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://phjdwaceqdjq"]
+
+[ext_resource type="Script" uid="uid://dwpu0wob0g28l" path="res://scripts/drink_spawner.gd" id="1_rtcpy"]
+
+[node name="drinkSpawner" type="Node2D" unique_id=426530888]
+script = ExtResource("1_rtcpy")
