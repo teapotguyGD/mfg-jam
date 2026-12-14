@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cadkwjxxwrgl8"
+path="res://.godot/imported/12 final battle.ogg-5d3bf481b28417c2ddfe47a5fee5d8ac.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/12 final battle.ogg"
+dest_files=["res://.godot/imported/12 final battle.ogg-5d3bf481b28417c2ddfe47a5fee5d8ac.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs4gndh5031hf"
-path.s3tc="res://.godot/imported/intoDive-2.png-af6ac709eed19ad26e893cae8c2b51f1.s3tc.ctex"
+uid="uid://basf5ypdny70j"
+path="res://.godot/imported/intoDive-2.png-af6ac709eed19ad26e893cae8c2b51f1.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/player/intoDive-2.png"
-dest_files=["res://.godot/imported/intoDive-2.png-af6ac709eed19ad26e893cae8c2b51f1.s3tc.ctex"]
+dest_files=["res://.godot/imported/intoDive-2.png-af6ac709eed19ad26e893cae8c2b51f1.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

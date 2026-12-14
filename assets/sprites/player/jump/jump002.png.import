@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5p4kefncvbyc"
-path.s3tc="res://.godot/imported/jump002.png-c6f79ed1729399915cf7106321fb98f4.s3tc.ctex"
+uid="uid://dhaw7qruypl3w"
+path="res://.godot/imported/jump002.png-c6f79ed1729399915cf7106321fb98f4.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/player/jump/jump002.png"
-dest_files=["res://.godot/imported/jump002.png-c6f79ed1729399915cf7106321fb98f4.s3tc.ctex"]
+dest_files=["res://.godot/imported/jump002.png-c6f79ed1729399915cf7106321fb98f4.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

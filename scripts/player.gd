@@ -5,6 +5,10 @@ extends CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hurt_animator: AnimationPlayer = $hurtAnimator
+@onready var slideshowMusic: AudioStreamPlayer2D = $slideshow
+@onready var dive_orb: AudioStreamPlayer2D = $diveOrb
+@onready var player_death: AudioStreamPlayer = $PlayerDeath
+@onready var player_hurt: AudioStreamPlayer = $PlayerHurt
 
 const BASE_SPEED = 500.0
 const JUMP_VELOCITY = -800.0
@@ -52,6 +56,7 @@ var currentStage = 0
 func _ready() -> void:
 	add_to_group("player")
 	doLiterallyNOTHING = true
+	slideshowMusic.play()
 
 func _physics_process(delta: float) -> void:
 	if doLiterallyNOTHING: return
@@ -132,7 +137,12 @@ func _physics_process(delta: float) -> void:
 					velocity.x = lastDir * (speed * 1.5)
 					velocity.y = JUMP_VELOCITY * 1.3
 				else: velocity = Vector2.ZERO
-				if not endDive: await get_tree().create_timer(0.2).timeout # slight pause to show impact better
+				if endDive:
+					dive_orb.pitch_scale = 1.5 + randf_range(-0.1, 0.1)
+					dive_orb.volume_db = -10 + randf_range(-3, 3)
+					dive_orb.play()
+				if not endDive:
+					await get_tree().create_timer(0.2).timeout # slight pause to show impact better
 				diving = false
 				(func():
 					await get_tree().create_timer(0.2 if endDive else 0.01).timeout
@@ -247,18 +257,25 @@ func hurt(damage, iTime):
 	).call()
 	takeDamage.emit(damage)
 	hurt_animator.play("hurt")
+	player_hurt.play()
 
 func _on_game_next_stage() -> void:
 	currentStage += 1
-	if currentStage > 4: # number here is the last stage number, TEST THIS PLEASE AT THE END TEST ITTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT LOOK AT MEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+	if currentStage > 5:
 		inputlock = true
 		jumping = false
+		
+		await get_tree().create_timer(1).timeout
+		var inTween = create_tween()
+		inTween.tween_property(slideshowMusic, "volume_db", 0, 1)
 	else:
 		doNathan = true
 		animated_sprite.flip_h = false
 		jumping = false
 
 func _on_game_stage_start() -> void:
+	var outTween = create_tween()
+	outTween.tween_property(slideshowMusic, "volume_db", -40, 1)
 	await get_tree().create_timer(1.25).timeout
 	
 	doNathan = false # make another thing for entering the stage
@@ -269,6 +286,8 @@ func _on_energy_meter_player_died() -> void:
 	jumping = false
 	diving = false
 	animated_sprite.play("death")
+	player_death.play()
+	currentStage -= 1
 
 
 func _on_energy_meter_retry() -> void:
@@ -302,3 +321,6 @@ func _on_energy_meter_retry() -> void:
 
 func _on_game_start_game() -> void:
 	doLiterallyNOTHING = false
+
+func _on_slideshow_finished() -> void:
+	slideshowMusic.play() # loop music

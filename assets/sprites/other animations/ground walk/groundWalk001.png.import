@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyxudulbx122h"
-path.s3tc="res://.godot/imported/groundWalk001.png-dbfb8d4a7105615dcc727063080f8d69.s3tc.ctex"
+uid="uid://k7vuc66kh3aw"
+path="res://.godot/imported/groundWalk001.png-dbfb8d4a7105615dcc727063080f8d69.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/other animations/ground walk/groundWalk001.png"
-dest_files=["res://.godot/imported/groundWalk001.png-dbfb8d4a7105615dcc727063080f8d69.s3tc.ctex"]
+dest_files=["res://.godot/imported/groundWalk001.png-dbfb8d4a7105615dcc727063080f8d69.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

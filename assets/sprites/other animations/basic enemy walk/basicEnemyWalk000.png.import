@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cm5er43aro0ix"
-path.s3tc="res://.godot/imported/basicEnemyWalk000.png-4233202e975e9e8f5babf01b9cd5f008.s3tc.ctex"
+uid="uid://cwmukh4anowh6"
+path="res://.godot/imported/basicEnemyWalk000.png-4233202e975e9e8f5babf01b9cd5f008.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/other animations/basic enemy walk/basicEnemyWalk000.png"
-dest_files=["res://.godot/imported/basicEnemyWalk000.png-4233202e975e9e8f5babf01b9cd5f008.s3tc.ctex"]
+dest_files=["res://.godot/imported/basicEnemyWalk000.png-4233202e975e9e8f5babf01b9cd5f008.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

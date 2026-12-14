@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmo8lfab1b1nb"
-path.s3tc="res://.godot/imported/006_IMG_0688.png-c1b7fe707b43485963021813a720223a.s3tc.ctex"
+uid="uid://c1t5c2fvngrb1"
+path="res://.godot/imported/006_IMG_0688.png-c1b7fe707b43485963021813a720223a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/boss animations/missiles/006_IMG_0688.png"
-dest_files=["res://.godot/imported/006_IMG_0688.png-c1b7fe707b43485963021813a720223a.s3tc.ctex"]
+dest_files=["res://.godot/imported/006_IMG_0688.png-c1b7fe707b43485963021813a720223a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

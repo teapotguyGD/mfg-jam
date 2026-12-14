@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwxbuja0hiw0f"
-path.s3tc="res://.godot/imported/003_IMG_0763.png-36a1c7b03f3bc59f8a7e448ac78a4c90.s3tc.ctex"
+uid="uid://b2bhkcaujnb8e"
+path="res://.godot/imported/003_IMG_0763.png-36a1c7b03f3bc59f8a7e448ac78a4c90.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/slideshowSprites/beginning/003_IMG_0763.png"
-dest_files=["res://.godot/imported/003_IMG_0763.png-36a1c7b03f3bc59f8a7e448ac78a4c90.s3tc.ctex"]
+dest_files=["res://.godot/imported/003_IMG_0763.png-36a1c7b03f3bc59f8a7e448ac78a4c90.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

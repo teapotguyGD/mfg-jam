@@ -11,6 +11,7 @@ extends CharacterBody2D
 @onready var punch_spawn: Node2D = $flipNode/punchSpawn
 @onready var punch_reach: Node2D = $flipNode/punchReach
 @onready var hurtbox: Area2D = $hurtbox
+@onready var sounds: Node = $sounds
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -3000.0
@@ -26,7 +27,7 @@ var attackBreather = 2 # in seconds
 var attackDB = false
 var attacking = false
 
-var health = 25
+var health = 35
 var maxHealth = health
 var dead = false
 
@@ -65,7 +66,9 @@ func _physics_process(delta: float) -> void:
 			triggerIFrames()
 			
 			if health <= 0 and not dead: die(); return
-			animation_player.play("hurt")
+			if not dead:
+				animation_player.play("hurt")
+				playSound(sounds.get_node("AudioStreamPlayer2D"))
 	
 	if triggerJump and not jumping:
 		triggerJump = false
@@ -129,6 +132,8 @@ func jump():
 		jumpHitboxCollider.set_deferred("disabled", true)
 	).call()
 	# shockwaves and direct damage
+	playSound(sounds.get_node("BossSlam"))
+	
 	var giveDirection = 1
 	for i in range(2):
 		var newShockwave = SHOCKWAVE.instantiate()
@@ -159,6 +164,7 @@ func missiles():
 		newMissile.global_position = missile_spawn.global_position
 		newMissile.boss = self
 		attacks_node.add_child(newMissile)
+		playSound(sounds.get_node("MissileLaunch"))
 		await get_tree().create_timer(randf_range(0.05, 0.15)).timeout
 	
 	if not dead: animated_sprite.play_backwards("missiles")
@@ -201,6 +207,10 @@ func punch():
 	fistTween.set_trans(Tween.TRANS_SINE)
 	fistTween.tween_property(newFist, "global_position", punch_reach.global_position, 1)
 	
+	sounds.get_node("Boing").pitch_scale = 1 + randf_range(-0.2, 0.2)
+	sounds.get_node("Boing").volume_db = -20 + randf_range(-3, 3)
+	sounds.get_node("Boing").play()
+	
 	await fistTween.finished
 	if dead: return
 	var fistOUTTween = create_tween()
@@ -240,6 +250,10 @@ func die():
 	animation_player.play("death") # DO NOT PERFORM QUEUE_FREE() WITH THIS!!!!!
 	animated_sprite.play("death")
 	
+	var themeTween = create_tween()
+	themeTween.tween_property(sounds.get_node("BossTheme"), "volume_db", -40, 1.5)
+	sounds.get_node("death").play()
+	
 	for attack in attacks_node.get_children(): # remove punch attack stuff
 		attack.queue_free()
 	
@@ -250,3 +264,12 @@ func triggerIFrames():
 	invincible = true
 	await get_tree().create_timer(iFrameTime).timeout
 	invincible = false
+
+func playSound(sound):
+	sound.pitch_scale = 1 + randf_range(-0.2, 0.2)
+	sound.volume_db = -10 + randf_range(-3, 3)
+	sound.play()
+
+
+func _on_boss_theme_finished() -> void:
+	sounds.get_node("BossTheme").play()

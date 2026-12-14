@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5yr0e7cf568r"
-path.s3tc="res://.godot/imported/003_IMG_0785.png-be4d3d6b57bf41d7f00ceac12ea584d7.s3tc.ctex"
+uid="uid://csln5w7mo7pdf"
+path="res://.godot/imported/003_IMG_0785.png-be4d3d6b57bf41d7f00ceac12ea584d7.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/boss animations/walk/003_IMG_0785.png"
-dest_files=["res://.godot/imported/003_IMG_0785.png-be4d3d6b57bf41d7f00ceac12ea584d7.s3tc.ctex"]
+dest_files=["res://.godot/imported/003_IMG_0785.png-be4d3d6b57bf41d7f00ceac12ea584d7.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

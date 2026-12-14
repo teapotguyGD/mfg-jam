@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var player: CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var missile_explode: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 var boss
 
@@ -44,6 +45,10 @@ func explode():
 	
 	animated_sprite.play("explode")
 	animation_player.play("explode") # performs queue_free() at the end AND activates hitbox
+	
+	missile_explode.volume_db = -10 + randf_range(-3, 3)
+	missile_explode.pitch_scale = 1 + randf_range(-0.2, 0.2)
+	missile_explode.play()
 
 func targetPlayer():
 	direction = global_position.direction_to(player.global_position)

@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmypo27l6k670"
-path.s3tc="res://.godot/imported/tile003.png-a68cd576cfd58178c3cb935e2bc4f805.s3tc.ctex"
+uid="uid://d4bw1q2n0ykli"
+path="res://.godot/imported/tile003.png-a68cd576cfd58178c3cb935e2bc4f805.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/other animations/air stun/tile003.png"
-dest_files=["res://.godot/imported/tile003.png-a68cd576cfd58178c3cb935e2bc4f805.s3tc.ctex"]
+dest_files=["res://.godot/imported/tile003.png-a68cd576cfd58178c3cb935e2bc4f805.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

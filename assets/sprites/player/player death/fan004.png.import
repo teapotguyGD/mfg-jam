@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qsqyesiu1b8n"
-path.s3tc="res://.godot/imported/fan004.png-f33b75075f34ab6884f4fec3a931b2ff.s3tc.ctex"
+uid="uid://casl5vx8qrai7"
+path="res://.godot/imported/fan004.png-f33b75075f34ab6884f4fec3a931b2ff.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/player/player death/fan004.png"
-dest_files=["res://.godot/imported/fan004.png-f33b75075f34ab6884f4fec3a931b2ff.s3tc.ctex"]
+dest_files=["res://.godot/imported/fan004.png-f33b75075f34ab6884f4fec3a931b2ff.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

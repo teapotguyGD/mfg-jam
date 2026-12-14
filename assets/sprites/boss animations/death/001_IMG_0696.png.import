@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkhr1p2mspof4"
-path.s3tc="res://.godot/imported/001_IMG_0696.png-f6e73a742da4f98d4b200f97ec568bd7.s3tc.ctex"
+uid="uid://dq8n2awd7wewi"
+path="res://.godot/imported/001_IMG_0696.png-f6e73a742da4f98d4b200f97ec568bd7.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/boss animations/death/001_IMG_0696.png"
-dest_files=["res://.godot/imported/001_IMG_0696.png-f6e73a742da4f98d4b200f97ec568bd7.s3tc.ctex"]
+dest_files=["res://.godot/imported/001_IMG_0696.png-f6e73a742da4f98d4b200f97ec568bd7.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

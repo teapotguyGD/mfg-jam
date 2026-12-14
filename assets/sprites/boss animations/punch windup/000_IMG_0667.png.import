@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs7j7nk5w4il6"
-path.s3tc="res://.godot/imported/000_IMG_0667.png-4cade2b4273cca0dac1cbdbb802834c8.s3tc.ctex"
+uid="uid://cq8f1cyrdggk1"
+path="res://.godot/imported/000_IMG_0667.png-4cade2b4273cca0dac1cbdbb802834c8.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/boss animations/punch windup/000_IMG_0667.png"
-dest_files=["res://.godot/imported/000_IMG_0667.png-4cade2b4273cca0dac1cbdbb802834c8.s3tc.ctex"]
+dest_files=["res://.godot/imported/000_IMG_0667.png-4cade2b4273cca0dac1cbdbb802834c8.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -22,10 +22,10 @@ signal bossHealthChanged
 signal bossSpawned
 
 const STAGES = [ # stages IN ORDER
-#preload("uid://vuvu36wygvcn"),
 preload("uid://dw72ydhsn7tl5"),
-#preload("uid://b3ol26ch20r38"),
-#preload("uid://cvn3up2edwdc1"),
+preload("uid://vuvu36wygvcn"),
+preload("uid://dwxhd7wa2e41i"),
+preload("uid://sb42pvcaeadb"),
 preload("uid://ci5r0rg8xclb4"),
 ]
 
@@ -38,6 +38,9 @@ var stageNumber = 0
 var talking = false
 var talkingTime = 5
 var gameStarted = false
+var bossTheme = null
+
+var stageThemePlayer
 
 func _ready() -> void:
 	_slideshow("beginning")
@@ -46,8 +49,8 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("continueSlideshow") and not gameStarted:
 		next_slide()
 
-func _on_collected():
-	energyDrinkCollected.emit()
+func _on_collected(magnitude):
+	energyDrinkCollected.emit(magnitude)
 	print("emit game signal")
 
 func next_stage():
@@ -68,9 +71,12 @@ func next_stage():
 	drinks = stage.get_node("Drinks")
 	drinks.child_entered_tree.connect(connectDrink)
 	
+	stageThemePlayer = stage.get_node_or_null("levelTheme")
+	
 	var hasBoss = stage.get_node_or_null("bossHere")
 	if hasBoss != null:
 		hasBoss.bossAdded.connect(bossSpawned.emit)
+		hasBoss.bossAdded.connect(getBossTheme)
 		hasBoss.bossHurt.connect(bossHealthChanged.emit)
 	
 	stageStart.emit()
@@ -170,7 +176,6 @@ func next_slide():
 			thanksForPlaying_animator.play("show")
 			return
 	
-	
 	var slideTweenINTO = create_tween()
 	slideTweenINTO.tween_property(slideshowTextures[currentSlide], "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.5)
 	
@@ -182,3 +187,14 @@ func next_slide():
 
 func _on_end_game() -> void:
 	for stage in current_stage.get_children(): stage.queue_free()
+
+func _on_energy_meter_player_died() -> void:
+	if stageThemePlayer != null:
+		var tween = create_tween()
+		tween.tween_property(stageThemePlayer, "volume_db", -40, 1.5)
+	if bossTheme != null:
+		var tween = create_tween()
+		tween.tween_property(bossTheme, "volume_db", -40, 1.5)
+
+func getBossTheme(boss):
+	bossTheme = boss.get_node("sounds/BossTheme")

@@ -1,18 +1,8 @@
 [gd_scene format=3 uid="uid://bowdhikca77go"]
 
-[ext_resource type="Texture2D" uid="uid://uewx80mpkcsd" path="res://assets/sprites/IMG_0625.png" id="1_bao5j"]
+[ext_resource type="Texture2D" uid="uid://bmdui7w6qjkdx" path="res://assets/sprites/IMG_0625.png" id="1_bao5j"]
 [ext_resource type="Script" uid="uid://6npkdyu0hbgg" path="res://scripts/energy_drink.gd" id="2_6pckv"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_qyj8n"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_bao5j")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="AudioStream" uid="uid://bnunqw3s42oj7" path="res://assets/audio/sfx/energyDrink.wav" id="3_ecm7s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wfjue"]
 radius = 11.0
@@ -84,13 +74,13 @@ _data = {
 &"spawn": SubResource("Animation_840jq")
 }
 
-[node name="energyDrink" type="AnimatedSprite2D" unique_id=1978996167]
-scale = Vector2(0.04, 0.04)
-sprite_frames = SubResource("SpriteFrames_qyj8n")
+[node name="energyDrink" type="Sprite2D" unique_id=2065804108]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_bao5j")
 script = ExtResource("2_6pckv")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=946958872]
-scale = Vector2(50, 50)
+scale = Vector2(12.5, 12.5)
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1635514926]
@@ -99,5 +89,8 @@ shape = SubResource("CircleShape2D_wfjue")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=96758289]
 libraries/ = SubResource("AnimationLibrary_8e5wi")
 autoplay = &"spawn"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=238892396]
+stream = ExtResource("3_ecm7s")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

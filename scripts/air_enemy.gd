@@ -5,6 +5,9 @@ extends CharacterBody2D
 @onready var hitbox: CollisionShape2D = $hitbox/CollisionShape2D
 @onready var hurtbox: Area2D = $hurtbox
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var attackSound: AudioStreamPlayer2D = $attack
+@onready var stuckSound: AudioStreamPlayer2D = $stuck
+@onready var death: AudioStreamPlayer2D = $death
 
 const SPEED = 250.0
 const ATTACK_SPEED = 500 # speed of the attack dash
@@ -140,6 +143,10 @@ func attack():
 	if not dead: hitbox.set_deferred("disabled", false)
 	animated_sprite.play("drill")
 	
+	attackSound.volume_db = 0 + randf_range(-3, 3)
+	attackSound.pitch_scale = 1 + randf_range(-0.1, 0.1)
+	attackSound.play()
+	
 	hitGround = false
 	natrualEndedAttack = false
 	(func():
@@ -150,6 +157,11 @@ func attack():
 	while not hitGround and not natrualEndedAttack: await get_tree().process_frame # wait until hitGround is true
 	# hit ground stuff
 	animated_sprite.play("stunned")
+	attackSound.stop()
+	
+	stuckSound.volume_db = -5 + randf_range(-3, 3)
+	stuckSound.pitch_scale = 1 + randf_range(-0.1, 0.1)
+	stuckSound.play()
 	
 	if animated_sprite.rotation_degrees >= 0:
 		animated_sprite.rotation_degrees -= 30
@@ -181,12 +193,16 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 		).call()
 		
 		if health <= 0 and not dead: die(); return
-		animation_player.play("hurt")
+		if not dead: animation_player.play("hurt")
 
 func die():
 	dead = true
 	animation_player.play("death")
 	animated_sprite.play("death")
+	
+	death.pitch_scale = 1 + randf_range(-0.1, 0.1)
+	death.volume_db = -10 + randf_range(-3, 3)
+	death.play()
 
 func reposition():
 	animated_sprite.play("float")

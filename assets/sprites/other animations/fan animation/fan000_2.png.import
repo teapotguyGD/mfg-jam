@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpvdgdatbfd2h"
-path.s3tc="res://.godot/imported/fan000_2.png-bd83e140ad9a24026b5513d10747283f.s3tc.ctex"
+uid="uid://c2tsq14uuc8xt"
+path="res://.godot/imported/fan000_2.png-bd83e140ad9a24026b5513d10747283f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/other animations/fan animation/fan000_2.png"
-dest_files=["res://.godot/imported/fan000_2.png-bd83e140ad9a24026b5513d10747283f.s3tc.ctex"]
+dest_files=["res://.godot/imported/fan000_2.png-bd83e140ad9a24026b5513d10747283f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

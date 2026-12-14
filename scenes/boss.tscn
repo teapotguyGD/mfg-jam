@@ -1,37 +1,43 @@
 [gd_scene format=3 uid="uid://dt5ak3fr6ujgq"]
 
 [ext_resource type="Script" uid="uid://dcisr7qm0cggc" path="res://scripts/boss.gd" id="1_wqpjq"]
-[ext_resource type="Texture2D" uid="uid://bqmqqysiylqhr" path="res://assets/sprites/boss animations/death/000_IMG_0695.png" id="2_pbxxu"]
-[ext_resource type="Texture2D" uid="uid://dkhr1p2mspof4" path="res://assets/sprites/boss animations/death/001_IMG_0696.png" id="3_eyxkr"]
-[ext_resource type="Texture2D" uid="uid://c2fli1g7iupj8" path="res://assets/sprites/boss animations/jump/000_IMG_0658.png" id="4_gqd3i"]
-[ext_resource type="Texture2D" uid="uid://d2rdogqf61yc7" path="res://assets/sprites/boss animations/death/002_IMG_0697.png" id="4_hhysf"]
-[ext_resource type="Texture2D" uid="uid://b2oi3xu5286f" path="res://assets/sprites/boss animations/death/003_IMG_0698.png" id="5_g25uh"]
-[ext_resource type="Texture2D" uid="uid://v3si3afioq22" path="res://assets/sprites/boss animations/jump/001_IMG_0659.png" id="5_mautr"]
-[ext_resource type="Texture2D" uid="uid://d1a456obvga3s" path="res://assets/sprites/boss animations/jump/002_IMG_0660.png" id="6_ho3mf"]
-[ext_resource type="Texture2D" uid="uid://c0ssf3qgwugpp" path="res://assets/sprites/boss animations/death/004_IMG_0699.png" id="6_o4ffm"]
-[ext_resource type="Texture2D" uid="uid://ndls8h52mo08" path="res://assets/sprites/boss animations/jump/003_IMG_0664.png" id="7_7apjh"]
-[ext_resource type="Texture2D" uid="uid://6fcoieh04tbk" path="res://assets/sprites/boss animations/death/005_IMG_0700.png" id="7_lngmi"]
-[ext_resource type="Texture2D" uid="uid://rm5c5eo857qp" path="res://assets/sprites/boss animations/punch windup/002_IMG_0672.png" id="8_lfs1x"]
-[ext_resource type="Texture2D" uid="uid://crlkfiv3v0xuy" path="res://assets/sprites/boss animations/death/006_IMG_0701.png" id="8_q24ql"]
-[ext_resource type="Texture2D" uid="uid://xgj68e4mj8ii" path="res://assets/sprites/boss animations/jump/004_IMG_0659.png" id="8_qh5fr"]
-[ext_resource type="Texture2D" uid="uid://cx7kgp4to5ycw" path="res://assets/sprites/boss animations/missiles/000_IMG_0658.png" id="9_4dlq0"]
-[ext_resource type="Texture2D" uid="uid://colfr1wcxqees" path="res://assets/sprites/boss animations/death/007_IMG_0702.png" id="9_g2c66"]
-[ext_resource type="Texture2D" uid="uid://dwkntpuimkngi" path="res://assets/sprites/boss animations/missiles/001_IMG_0659.png" id="10_25au8"]
-[ext_resource type="Texture2D" uid="uid://ceeuuhhsk68xr" path="res://assets/sprites/boss animations/death/008_IMG_0703.png" id="10_giyuy"]
-[ext_resource type="Texture2D" uid="uid://cs7j7nk5w4il6" path="res://assets/sprites/boss animations/punch windup/000_IMG_0667.png" id="10_vn2fc"]
-[ext_resource type="Texture2D" uid="uid://cjobo3idwlyv6" path="res://assets/sprites/boss animations/death/009_IMG_0704.png" id="11_cqmr5"]
-[ext_resource type="Texture2D" uid="uid://nyvysyu7nb1h" path="res://assets/sprites/boss animations/punch windup/001_IMG_0671.png" id="11_gqd3i"]
-[ext_resource type="Texture2D" uid="uid://b04yip04xwe6h" path="res://assets/sprites/boss animations/missiles/002_IMG_0684.png" id="11_nk50o"]
-[ext_resource type="Texture2D" uid="uid://gvmtjb1mw2t5" path="res://assets/sprites/boss animations/missiles/003_IMG_0685.png" id="12_325t2"]
-[ext_resource type="Texture2D" uid="uid://clmecoltidj5k" path="res://assets/sprites/groundDeath005.png" id="12_x1tdt"]
-[ext_resource type="Texture2D" uid="uid://blt4vkvfsahfd" path="res://assets/sprites/boss animations/missiles/004_IMG_0686.png" id="13_bagrn"]
-[ext_resource type="Texture2D" uid="uid://bq3huhgb522w6" path="res://assets/sprites/boss animations/missiles/005_IMG_0687.png" id="14_p3gxo"]
-[ext_resource type="Texture2D" uid="uid://dmo8lfab1b1nb" path="res://assets/sprites/boss animations/missiles/006_IMG_0688.png" id="15_0dd2w"]
-[ext_resource type="Texture2D" uid="uid://deno3qes8l1tn" path="res://assets/sprites/boss animations/missiles/007_IMG_0689.png" id="16_tj5kv"]
-[ext_resource type="Texture2D" uid="uid://ho1fv4mw0vud" path="res://assets/sprites/boss animations/walk/000_IMG_0658.png" id="27_g25uh"]
-[ext_resource type="Texture2D" uid="uid://cp1immyk7q8xx" path="res://assets/sprites/boss animations/walk/001_IMG_0783.png" id="28_o4ffm"]
-[ext_resource type="Texture2D" uid="uid://bsla2d02ll1ds" path="res://assets/sprites/boss animations/walk/002_IMG_0658.png" id="29_lngmi"]
-[ext_resource type="Texture2D" uid="uid://5yr0e7cf568r" path="res://assets/sprites/boss animations/walk/003_IMG_0785.png" id="30_q24ql"]
+[ext_resource type="Texture2D" uid="uid://bp3ymsn3diio4" path="res://assets/sprites/boss animations/death/000_IMG_0695.png" id="2_pbxxu"]
+[ext_resource type="Texture2D" uid="uid://dq8n2awd7wewi" path="res://assets/sprites/boss animations/death/001_IMG_0696.png" id="3_eyxkr"]
+[ext_resource type="Texture2D" uid="uid://dgv65ka063pq7" path="res://assets/sprites/boss animations/jump/000_IMG_0658.png" id="4_gqd3i"]
+[ext_resource type="Texture2D" uid="uid://dbscfpfbcvf5v" path="res://assets/sprites/boss animations/death/002_IMG_0697.png" id="4_hhysf"]
+[ext_resource type="Texture2D" uid="uid://bsm8hftwjpid0" path="res://assets/sprites/boss animations/death/003_IMG_0698.png" id="5_g25uh"]
+[ext_resource type="Texture2D" uid="uid://bqst6do386lp1" path="res://assets/sprites/boss animations/jump/001_IMG_0659.png" id="5_mautr"]
+[ext_resource type="Texture2D" uid="uid://ci67pbnhwg2s0" path="res://assets/sprites/boss animations/jump/002_IMG_0660.png" id="6_ho3mf"]
+[ext_resource type="Texture2D" uid="uid://bca4xukcoxn7" path="res://assets/sprites/boss animations/death/004_IMG_0699.png" id="6_o4ffm"]
+[ext_resource type="Texture2D" uid="uid://b1dafke0vpkpb" path="res://assets/sprites/boss animations/jump/003_IMG_0664.png" id="7_7apjh"]
+[ext_resource type="Texture2D" uid="uid://k7qg87ons2ym" path="res://assets/sprites/boss animations/death/005_IMG_0700.png" id="7_lngmi"]
+[ext_resource type="Texture2D" uid="uid://dogesugj4sy5k" path="res://assets/sprites/boss animations/punch windup/002_IMG_0672.png" id="8_lfs1x"]
+[ext_resource type="Texture2D" uid="uid://c0g5yrxquvnjy" path="res://assets/sprites/boss animations/death/006_IMG_0701.png" id="8_q24ql"]
+[ext_resource type="Texture2D" uid="uid://kykggpfjgtus" path="res://assets/sprites/boss animations/jump/004_IMG_0659.png" id="8_qh5fr"]
+[ext_resource type="Texture2D" uid="uid://csxdnbpaq0p82" path="res://assets/sprites/boss animations/missiles/000_IMG_0658.png" id="9_4dlq0"]
+[ext_resource type="Texture2D" uid="uid://d2v7012p1nluf" path="res://assets/sprites/boss animations/death/007_IMG_0702.png" id="9_g2c66"]
+[ext_resource type="Texture2D" uid="uid://dg25ijv7nsg1d" path="res://assets/sprites/boss animations/missiles/001_IMG_0659.png" id="10_25au8"]
+[ext_resource type="Texture2D" uid="uid://bfadk626mhkn7" path="res://assets/sprites/boss animations/death/008_IMG_0703.png" id="10_giyuy"]
+[ext_resource type="Texture2D" uid="uid://cq8f1cyrdggk1" path="res://assets/sprites/boss animations/punch windup/000_IMG_0667.png" id="10_vn2fc"]
+[ext_resource type="Texture2D" uid="uid://x1wwue6qfvnm" path="res://assets/sprites/boss animations/death/009_IMG_0704.png" id="11_cqmr5"]
+[ext_resource type="Texture2D" uid="uid://clxkd4rb4auio" path="res://assets/sprites/boss animations/punch windup/001_IMG_0671.png" id="11_gqd3i"]
+[ext_resource type="Texture2D" uid="uid://dk5sviwbynptm" path="res://assets/sprites/boss animations/missiles/002_IMG_0684.png" id="11_nk50o"]
+[ext_resource type="Texture2D" uid="uid://bvkrj8ekvq1xh" path="res://assets/sprites/boss animations/missiles/003_IMG_0685.png" id="12_325t2"]
+[ext_resource type="Texture2D" uid="uid://32yeisjrw14l" path="res://assets/sprites/groundDeath005.png" id="12_x1tdt"]
+[ext_resource type="Texture2D" uid="uid://c6x0po0iwshwo" path="res://assets/sprites/boss animations/missiles/004_IMG_0686.png" id="13_bagrn"]
+[ext_resource type="Texture2D" uid="uid://xirp7ngw2fkv" path="res://assets/sprites/boss animations/missiles/005_IMG_0687.png" id="14_p3gxo"]
+[ext_resource type="Texture2D" uid="uid://c1t5c2fvngrb1" path="res://assets/sprites/boss animations/missiles/006_IMG_0688.png" id="15_0dd2w"]
+[ext_resource type="Texture2D" uid="uid://4hjru20rasge" path="res://assets/sprites/boss animations/missiles/007_IMG_0689.png" id="16_tj5kv"]
+[ext_resource type="Texture2D" uid="uid://bj84nlduadfhl" path="res://assets/sprites/boss animations/walk/000_IMG_0658.png" id="27_g25uh"]
+[ext_resource type="Texture2D" uid="uid://rk1g22u5yq7n" path="res://assets/sprites/boss animations/walk/001_IMG_0783.png" id="28_o4ffm"]
+[ext_resource type="Texture2D" uid="uid://dvvnjv3aaqm1m" path="res://assets/sprites/boss animations/walk/002_IMG_0658.png" id="29_lngmi"]
+[ext_resource type="Texture2D" uid="uid://csln5w7mo7pdf" path="res://assets/sprites/boss animations/walk/003_IMG_0785.png" id="30_q24ql"]
+[ext_resource type="AudioStream" uid="uid://fv26g1engnft" path="res://assets/audio/sfx/boing.wav" id="33_lngmi"]
+[ext_resource type="AudioStream" uid="uid://1jfo0ji83ppv" path="res://assets/audio/sfx/bossSlam.wav" id="34_g2c66"]
+[ext_resource type="AudioStream" uid="uid://pftak1r14wat" path="res://assets/audio/sfx/missileLaunch.wav" id="34_q24ql"]
+[ext_resource type="AudioStream" uid="uid://b3nu5g8pfxctu" path="res://assets/audio/sfx/bossHit.wav" id="36_g2c66"]
+[ext_resource type="AudioStream" uid="uid://5ny35voxtehs" path="res://assets/audio/bossTheme.mp3" id="37_giyuy"]
+[ext_resource type="AudioStream" uid="uid://dd8qc720yhj7e" path="res://assets/audio/sfx/bossDeath.wav" id="38_cqmr5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fmg1f"]
 radius = 85.0
@@ -285,12 +291,11 @@ libraries/ = SubResource("AnimationLibrary_2avx2")
 [node name="flipNode" type="Node2D" parent="." unique_id=1249740623]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="flipNode" unique_id=1195277846]
-position = Vector2(0, -32)
-scale = Vector2(0.3, 0.3)
+position = Vector2(0, -8)
+scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_1c2ek")
-animation = &"walk"
+animation = &"death"
 autoplay = "walk"
-frame_progress = 0.7981009
 
 [node name="missileSpawn" type="Node2D" parent="flipNode" unique_id=746683724]
 position = Vector2(-274, -262)
@@ -311,4 +316,28 @@ shape = SubResource("RectangleShape2D_3omev")
 disabled = true
 debug_color = Color(0.9993934, 0, 0.12844995, 0.41960785)
 
+[node name="sounds" type="Node" parent="." unique_id=1505225121]
+
+[node name="Boing" type="AudioStreamPlayer" parent="sounds" unique_id=1284615584]
+stream = ExtResource("33_lngmi")
+
+[node name="BossSlam" type="AudioStreamPlayer" parent="sounds" unique_id=703466323]
+stream = ExtResource("34_g2c66")
+
+[node name="MissileLaunch" type="AudioStreamPlayer" parent="sounds" unique_id=721029148]
+stream = ExtResource("34_q24ql")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="sounds" unique_id=52952847]
+stream = ExtResource("36_g2c66")
+
+[node name="BossTheme" type="AudioStreamPlayer" parent="sounds" unique_id=207605201]
+stream = ExtResource("37_giyuy")
+volume_db = -5.0
+autoplay = true
+
+[node name="death" type="AudioStreamPlayer" parent="sounds" unique_id=1752489263]
+stream = ExtResource("38_cqmr5")
+volume_db = -10.0
+
 [connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="finished" from="sounds/BossTheme" to="." method="_on_boss_theme_finished"]

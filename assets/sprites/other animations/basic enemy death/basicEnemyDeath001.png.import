@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dds4gik7kldik"
-path.s3tc="res://.godot/imported/basicEnemyDeath001.png-606b74b8c0d49e7019f7239b893368e9.s3tc.ctex"
+uid="uid://m8fhirnjsjli"
+path="res://.godot/imported/basicEnemyDeath001.png-606b74b8c0d49e7019f7239b893368e9.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/other animations/basic enemy death/basicEnemyDeath001.png"
-dest_files=["res://.godot/imported/basicEnemyDeath001.png-606b74b8c0d49e7019f7239b893368e9.s3tc.ctex"]
+dest_files=["res://.godot/imported/basicEnemyDeath001.png-606b74b8c0d49e7019f7239b893368e9.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

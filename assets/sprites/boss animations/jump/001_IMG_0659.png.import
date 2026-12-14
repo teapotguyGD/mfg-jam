@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://v3si3afioq22"
-path.s3tc="res://.godot/imported/001_IMG_0659.png-7f384972b6cd11f96087fe635178f8f1.s3tc.ctex"
+uid="uid://bqst6do386lp1"
+path="res://.godot/imported/001_IMG_0659.png-7f384972b6cd11f96087fe635178f8f1.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/boss animations/jump/001_IMG_0659.png"
-dest_files=["res://.godot/imported/001_IMG_0659.png-7f384972b6cd11f96087fe635178f8f1.s3tc.ctex"]
+dest_files=["res://.godot/imported/001_IMG_0659.png-7f384972b6cd11f96087fe635178f8f1.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyeld8na16qns"
-path.s3tc="res://.godot/imported/06_fuel numbers.png-d551d215629518822c2f28b7fcb31738.s3tc.ctex"
+uid="uid://croopwxhaisr3"
+path="res://.godot/imported/06_fuel numbers.png-d551d215629518822c2f28b7fcb31738.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/fuel numbers/06_fuel numbers.png"
-dest_files=["res://.godot/imported/06_fuel numbers.png-d551d215629518822c2f28b7fcb31738.s3tc.ctex"]
+dest_files=["res://.godot/imported/06_fuel numbers.png-d551d215629518822c2f28b7fcb31738.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

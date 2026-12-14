@@ -12,6 +12,7 @@ var activeTween: Tween
 var dead = false
 var canRetry = false
 var gameStarted = false
+var drain = true
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("retry") and canRetry:
@@ -26,13 +27,13 @@ func _process(delta: float) -> void:
 	if not gameStarted: return
 	
 	var drainRate = baseDrainRate + (drainRateIncrement * (intensity.get_meta("value", null) - 1))
-	value -= drainRate * delta
+	if drain: value -= drainRate * delta
 	if value <= 0 and not dead:
 		dead = true
 		_death()
 
-func _on_game_energy_drink_collected() -> void:
-	change_value(value + 40)
+func _on_game_energy_drink_collected(magnitude) -> void:
+	change_value(value + 50 * magnitude)
 	print("drink")
 
 func change_value(endValue):
@@ -65,3 +66,7 @@ func _death():
 
 func _on_game_start_game() -> void:
 	gameStarted = true
+
+
+func _on_game_end_game() -> void:
+	drain = false

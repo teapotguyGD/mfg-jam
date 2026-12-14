@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b3adrp1v2w7ym" path="res://scripts/missile.gd" id="2_6cx5e"]
 [ext_resource type="Texture2D" uid="uid://bcr5bg71n1kso" path="res://assets/sprites/explosionx64.png" id="2_35udt"]
-[ext_resource type="Texture2D" uid="uid://bal5uityvn0iu" path="res://assets/sprites/other animations/missile/000_IMG_0690.png" id="3_fre4m"]
-[ext_resource type="Texture2D" uid="uid://buyweho4wpb0m" path="res://assets/sprites/other animations/missile/001_IMG_0691.png" id="4_tnlbb"]
-[ext_resource type="Texture2D" uid="uid://b4lwpn6ps134f" path="res://assets/sprites/other animations/missile/002_IMG_0692.png" id="5_1mjoe"]
-[ext_resource type="Texture2D" uid="uid://bgkipgtrlimhd" path="res://assets/sprites/other animations/missile/003_IMG_0693.png" id="6_x1ift"]
-[ext_resource type="Texture2D" uid="uid://cje1tahv6jifn" path="res://assets/sprites/other animations/missile/004_IMG_0694.png" id="7_2pufl"]
+[ext_resource type="Texture2D" uid="uid://b64wk2v0suysi" path="res://assets/sprites/other animations/missile/000_IMG_0690.png" id="3_fre4m"]
+[ext_resource type="Texture2D" uid="uid://bjeoxj4sj8082" path="res://assets/sprites/other animations/missile/001_IMG_0691.png" id="4_tnlbb"]
+[ext_resource type="Texture2D" uid="uid://cnx68slkgyc3x" path="res://assets/sprites/other animations/missile/002_IMG_0692.png" id="5_1mjoe"]
+[ext_resource type="Texture2D" uid="uid://q1oqcpp7h7hw" path="res://assets/sprites/other animations/missile/003_IMG_0693.png" id="6_x1ift"]
+[ext_resource type="Texture2D" uid="uid://5qse7mr2xydm" path="res://assets/sprites/other animations/missile/004_IMG_0694.png" id="7_2pufl"]
+[ext_resource type="AudioStream" uid="uid://c7oa4mksw8i1l" path="res://assets/audio/sfx/missileExplode.wav" id="8_tnlbb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qyj8n"]
 radius = 64.0
@@ -35,7 +36,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0.1, 0.1)]
+"values": [Vector2(0.4, 0.4)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -235,11 +236,11 @@ autoplay = &"spawn"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1527334199]
 rotation = 1.5707964
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_np454")
 animation = &"fly"
 autoplay = "fly"
-frame_progress = 0.45422605
+frame_progress = 0.0929654
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1849469639]
 position = Vector2(8.1712415e-14, 0.5)
@@ -252,3 +253,6 @@ rotation = 1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=869338882]
 shape = SubResource("RectangleShape2D_qyj8n")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=924909988]
+stream = ExtResource("8_tnlbb")

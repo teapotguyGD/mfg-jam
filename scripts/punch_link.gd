@@ -3,7 +3,7 @@ extends Sprite2D
 var firstObj
 var secondObj
 
-var scaleRatio = 0.1
+var scaleRatio = 0.4
 
 func _process(_delta: float) -> void:
 	if firstObj != null and secondObj != null:

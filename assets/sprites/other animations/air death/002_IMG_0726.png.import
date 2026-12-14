@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6lw6lx32hwur"
-path.s3tc="res://.godot/imported/002_IMG_0726.png-006917c0df1882da8d156cf236ab512b.s3tc.ctex"
+uid="uid://ckrnjakcodonl"
+path="res://.godot/imported/002_IMG_0726.png-006917c0df1882da8d156cf236ab512b.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/other animations/air death/002_IMG_0726.png"
-dest_files=["res://.godot/imported/002_IMG_0726.png-006917c0df1882da8d156cf236ab512b.s3tc.ctex"]
+dest_files=["res://.godot/imported/002_IMG_0726.png-006917c0df1882da8d156cf236ab512b.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

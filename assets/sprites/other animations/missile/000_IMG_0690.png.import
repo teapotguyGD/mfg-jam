@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bal5uityvn0iu"
-path.s3tc="res://.godot/imported/000_IMG_0690.png-151c34a5bdab54e1b4a1246ccf7b8c4c.s3tc.ctex"
+uid="uid://b64wk2v0suysi"
+path="res://.godot/imported/000_IMG_0690.png-151c34a5bdab54e1b4a1246ccf7b8c4c.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/other animations/missile/000_IMG_0690.png"
-dest_files=["res://.godot/imported/000_IMG_0690.png-151c34a5bdab54e1b4a1246ccf7b8c4c.s3tc.ctex"]
+dest_files=["res://.godot/imported/000_IMG_0690.png-151c34a5bdab54e1b4a1246ccf7b8c4c.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

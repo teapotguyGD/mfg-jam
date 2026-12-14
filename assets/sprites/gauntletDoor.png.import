@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfydauisbtjo7"
-path.s3tc="res://.godot/imported/gauntletDoor.png-1bbb0750ca28ae9d1f4f1ac4a6b55304.s3tc.ctex"
+uid="uid://4f7sb5dx01js"
+path="res://.godot/imported/gauntletDoor.png-1bbb0750ca28ae9d1f4f1ac4a6b55304.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/gauntletDoor.png"
-dest_files=["res://.godot/imported/gauntletDoor.png-1bbb0750ca28ae9d1f4f1ac4a6b55304.s3tc.ctex"]
+dest_files=["res://.godot/imported/gauntletDoor.png-1bbb0750ca28ae9d1f4f1ac4a6b55304.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

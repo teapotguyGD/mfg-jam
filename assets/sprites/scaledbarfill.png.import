@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mdmmt3h2ejp8"
+uid="uid://cy4q7l8ykrpc5"
 path="res://.godot/imported/scaledbarfill.png-02e3e3e83da158cf66520d1d01910def.ctex"
 metadata={
 "vram_texture": false
@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/scaledbarfill.png-02e3e3e83da158cf66520d1d019
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

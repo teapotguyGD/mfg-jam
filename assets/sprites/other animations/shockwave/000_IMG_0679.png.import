@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dax3lm6eimv5m"
-path.s3tc="res://.godot/imported/000_IMG_0679.png-e1cc6fc6338970ef474e55e10e9df901.s3tc.ctex"
+uid="uid://cn7mowbw2pdea"
+path="res://.godot/imported/000_IMG_0679.png-e1cc6fc6338970ef474e55e10e9df901.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/other animations/shockwave/000_IMG_0679.png"
-dest_files=["res://.godot/imported/000_IMG_0679.png-e1cc6fc6338970ef474e55e10e9df901.s3tc.ctex"]
+dest_files=["res://.godot/imported/000_IMG_0679.png-e1cc6fc6338970ef474e55e10e9df901.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

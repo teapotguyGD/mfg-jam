@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk5xkn5bglqqf"
-path.s3tc="res://.godot/imported/airAttack000.png-fa124acba9ba987c9aa7dc57253023f1.s3tc.ctex"
+uid="uid://d27tdabao1wya"
+path="res://.godot/imported/airAttack000.png-fa124acba9ba987c9aa7dc57253023f1.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/other animations/air attack/airAttack000.png"
-dest_files=["res://.godot/imported/airAttack000.png-fa124acba9ba987c9aa7dc57253023f1.s3tc.ctex"]
+dest_files=["res://.godot/imported/airAttack000.png-fa124acba9ba987c9aa7dc57253023f1.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

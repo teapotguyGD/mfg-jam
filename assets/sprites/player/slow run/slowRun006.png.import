@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://br5336vgy2hx8"
-path.s3tc="res://.godot/imported/slowRun006.png-ea7b7501e4e840531bb658a5ad5ab778.s3tc.ctex"
+uid="uid://dq6yu1dvkuhwo"
+path="res://.godot/imported/slowRun006.png-ea7b7501e4e840531bb658a5ad5ab778.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/player/slow run/slowRun006.png"
-dest_files=["res://.godot/imported/slowRun006.png-ea7b7501e4e840531bb658a5ad5ab778.s3tc.ctex"]
+dest_files=["res://.godot/imported/slowRun006.png-ea7b7501e4e840531bb658a5ad5ab778.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

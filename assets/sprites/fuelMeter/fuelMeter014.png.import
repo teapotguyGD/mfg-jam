@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://34427vlflsyl"
-path.s3tc="res://.godot/imported/fuelMeter014.png-20894d3790d6ea81cef8bdff687eff42.s3tc.ctex"
+uid="uid://bnc3lkoetc2rs"
+path="res://.godot/imported/fuelMeter014.png-20894d3790d6ea81cef8bdff687eff42.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/fuelMeter/fuelMeter014.png"
-dest_files=["res://.godot/imported/fuelMeter014.png-20894d3790d6ea81cef8bdff687eff42.s3tc.ctex"]
+dest_files=["res://.godot/imported/fuelMeter014.png-20894d3790d6ea81cef8bdff687eff42.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

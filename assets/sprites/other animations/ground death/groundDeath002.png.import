@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cagnk7lmhj721"
-path.s3tc="res://.godot/imported/groundDeath002.png-c03cb1a2df300ee672b202847b9040a1.s3tc.ctex"
+uid="uid://cscyyaoeekpol"
+path="res://.godot/imported/groundDeath002.png-c03cb1a2df300ee672b202847b9040a1.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/other animations/ground death/groundDeath002.png"
-dest_files=["res://.godot/imported/groundDeath002.png-c03cb1a2df300ee672b202847b9040a1.s3tc.ctex"]
+dest_files=["res://.godot/imported/groundDeath002.png-c03cb1a2df300ee672b202847b9040a1.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

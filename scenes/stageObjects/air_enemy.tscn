@@ -1,22 +1,28 @@
 [gd_scene format=3 uid="uid://coyam2khqio4s"]
 
 [ext_resource type="Script" uid="uid://c5k822r5vjywy" path="res://scripts/air_enemy.gd" id="1_mviqa"]
-[ext_resource type="Texture2D" uid="uid://i2j7ww6sckqu" path="res://assets/sprites/other animations/air death/000_IMG_0724.png" id="2_dis0b"]
-[ext_resource type="Texture2D" uid="uid://b88mhu6eyfmep" path="res://assets/sprites/other animations/air death/001_IMG_0725.png" id="3_h13nj"]
-[ext_resource type="Texture2D" uid="uid://c6lw6lx32hwur" path="res://assets/sprites/other animations/air death/002_IMG_0726.png" id="4_efgp2"]
-[ext_resource type="Texture2D" uid="uid://dk5xkn5bglqqf" path="res://assets/sprites/other animations/air attack/airAttack000.png" id="4_yt6g3"]
-[ext_resource type="Texture2D" uid="uid://c1xwrsxt4vlhh" path="res://assets/sprites/other animations/air death/003_IMG_0727.png" id="5_ireld"]
-[ext_resource type="Texture2D" uid="uid://b6loahm1eh82p" path="res://assets/sprites/other animations/air attack/airAttack001.png" id="5_nl5bi"]
-[ext_resource type="Texture2D" uid="uid://clmecoltidj5k" path="res://assets/sprites/groundDeath005.png" id="6_0b3is"]
-[ext_resource type="Texture2D" uid="uid://cu400ehnhk3yy" path="res://assets/sprites/other animations/air attack/airAttack002.png" id="6_6c6s7"]
-[ext_resource type="Texture2D" uid="uid://bujwiuuymg8fk" path="res://assets/sprites/other animations/air walk/airWalk000.png" id="7_31peu"]
-[ext_resource type="Texture2D" uid="uid://ui4ntuyimgo" path="res://assets/sprites/other animations/air walk/airWalk001.png" id="8_4sxu4"]
-[ext_resource type="Texture2D" uid="uid://306775fbl7id" path="res://assets/sprites/other animations/air walk/airWalk002.png" id="9_4t75k"]
-[ext_resource type="Texture2D" uid="uid://bnfjb4htad2wt" path="res://assets/sprites/other animations/air stun/tile000.png" id="13_h13nj"]
-[ext_resource type="Texture2D" uid="uid://brdp586pxh0fa" path="res://assets/sprites/other animations/air stun/tile001.png" id="14_efgp2"]
-[ext_resource type="Texture2D" uid="uid://c8kbbhnbcd6y6" path="res://assets/sprites/other animations/air stun/tile002.png" id="15_ireld"]
-[ext_resource type="Texture2D" uid="uid://cmypo27l6k670" path="res://assets/sprites/other animations/air stun/tile003.png" id="16_0b3is"]
-[ext_resource type="Texture2D" uid="uid://buakoi7hax5dj" path="res://assets/sprites/other animations/air stun/tile004.png" id="17_y0evf"]
+[ext_resource type="Texture2D" uid="uid://cfo6v7kuhrrks" path="res://assets/sprites/other animations/air death/000_IMG_0724.png" id="2_dis0b"]
+[ext_resource type="Texture2D" uid="uid://pccddr233f3y" path="res://assets/sprites/other animations/air death/001_IMG_0725.png" id="3_h13nj"]
+[ext_resource type="Texture2D" uid="uid://ckrnjakcodonl" path="res://assets/sprites/other animations/air death/002_IMG_0726.png" id="4_efgp2"]
+[ext_resource type="Texture2D" uid="uid://d27tdabao1wya" path="res://assets/sprites/other animations/air attack/airAttack000.png" id="4_yt6g3"]
+[ext_resource type="Texture2D" uid="uid://c7aab7qb2jog7" path="res://assets/sprites/other animations/air death/003_IMG_0727.png" id="5_ireld"]
+[ext_resource type="Texture2D" uid="uid://jujdvvmqc2ic" path="res://assets/sprites/other animations/air attack/airAttack001.png" id="5_nl5bi"]
+[ext_resource type="Texture2D" uid="uid://32yeisjrw14l" path="res://assets/sprites/groundDeath005.png" id="6_0b3is"]
+[ext_resource type="Texture2D" uid="uid://dhw0ucnjhmqu" path="res://assets/sprites/other animations/air attack/airAttack002.png" id="6_6c6s7"]
+[ext_resource type="Texture2D" uid="uid://ciiysne8ci8d3" path="res://assets/sprites/other animations/air walk/airWalk000.png" id="7_31peu"]
+[ext_resource type="Texture2D" uid="uid://cvuaj5jtpct5h" path="res://assets/sprites/other animations/air walk/airWalk001.png" id="8_4sxu4"]
+[ext_resource type="Texture2D" uid="uid://vxihflap17yi" path="res://assets/sprites/other animations/air walk/airWalk002.png" id="9_4t75k"]
+[ext_resource type="Texture2D" uid="uid://0iy7rkfkd8lk" path="res://assets/sprites/other animations/air stun/tile000.png" id="13_h13nj"]
+[ext_resource type="Texture2D" uid="uid://drrbya6q6qtgl" path="res://assets/sprites/other animations/air stun/tile001.png" id="14_efgp2"]
+[ext_resource type="Texture2D" uid="uid://b58k620md0pgi" path="res://assets/sprites/other animations/air stun/tile002.png" id="15_ireld"]
+[ext_resource type="Texture2D" uid="uid://d4bw1q2n0ykli" path="res://assets/sprites/other animations/air stun/tile003.png" id="16_0b3is"]
+[ext_resource type="Texture2D" uid="uid://bgi06vw8feoxx" path="res://assets/sprites/other animations/air stun/tile004.png" id="17_y0evf"]
+[ext_resource type="AudioStream" uid="uid://tgbp1a8ntxr3" path="res://assets/audio/sfx/airEnemyAttack.wav" id="18_efgp2"]
+[ext_resource type="AudioStream" uid="uid://d1843gvf41ovp" path="res://assets/audio/sfx/airEnemyStuck.mp3" id="19_ireld"]
+[ext_resource type="AudioStream" uid="uid://bxcifrkt7fmqu" path="res://assets/audio/sfx/enemyDeath.wav" id="20_0b3is"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0b3is"]
+load_path = "res://.godot/imported/airAttack000.png-fa124acba9ba987c9aa7dc57253023f1.ctex"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qyj8n"]
 animations = [{
@@ -90,7 +96,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_yt6g3")
+"texture": SubResource("CompressedTexture2D_0b3is")
 }],
 "loop": 0,
 "name": &"windup",
@@ -124,7 +130,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -148,7 +154,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0.05, 0.05)]
+"values": [Vector2(0.2, 0.2)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -245,7 +251,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(3, 3)]
+"values": [Vector2(0, 0), Vector2(0.2, 0.2)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -296,7 +302,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0.05, 0.05), Vector2(0, 0)]
+"values": [Vector2(0.2, 0.2), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -360,13 +366,12 @@ script = ExtResource("1_mviqa")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=70926320]
 z_index = -1
-scale = Vector2(0.05, 0.05)
+scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_qyj8n")
-animation = &"stunned"
+animation = &"float"
 autoplay = "float"
-frame = 4
-frame_progress = 1.0
-offset = Vector2(-100, -300)
+frame_progress = 0.23671907
+offset = Vector2(-25, -75)
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=2115489010]
 shape = SubResource("CircleShape2D_wfjue")
@@ -382,6 +387,7 @@ metadata/diveSaves = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=141047132]
 shape = SubResource("CircleShape2D_qyj8n")
+disabled = true
 debug_color = Color(0.9416121, 0.23374704, 0.17698544, 0.41960785)
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=1577426768]
@@ -390,5 +396,15 @@ metadata/diveOrb = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1126142070]
 shape = SubResource("CircleShape2D_hsylt")
+
+[node name="attack" type="AudioStreamPlayer2D" parent="." unique_id=470426076]
+stream = ExtResource("18_efgp2")
+
+[node name="stuck" type="AudioStreamPlayer2D" parent="." unique_id=2011204552]
+stream = ExtResource("19_ireld")
+volume_db = -5.0
+
+[node name="death" type="AudioStreamPlayer2D" parent="." unique_id=1550126824]
+stream = ExtResource("20_0b3is")
 
 [connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]

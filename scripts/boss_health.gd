@@ -26,3 +26,8 @@ func _on_game_boss_health_changed(newValue, maxHealth) -> void:
 
 func _on_game_boss_spawned(_boss) -> void:
 	animation_player.play("appear")
+
+func _on_energy_meter_retry() -> void:
+	animation_player.play("RESET")
+	value = max_value
+	dead = false

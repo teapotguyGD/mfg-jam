@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3u7hk7gm50yc"
-path.s3tc="res://.godot/imported/groundAttack000.png-5d936493c4650d9dc560f3993c8eb507.s3tc.ctex"
+uid="uid://m4m43u4ym014"
+path="res://.godot/imported/groundAttack000.png-5d936493c4650d9dc560f3993c8eb507.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/other animations/ground attack/groundAttack000.png"
-dest_files=["res://.godot/imported/groundAttack000.png-5d936493c4650d9dc560f3993c8eb507.s3tc.ctex"]
+dest_files=["res://.godot/imported/groundAttack000.png-5d936493c4650d9dc560f3993c8eb507.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

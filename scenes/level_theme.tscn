@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dpmy0c8e4pj7e"]
+
+[ext_resource type="AudioStream" uid="uid://lq3u2qmpoiya" path="res://assets/audio/plainGAME.mp3" id="1_nm4u5"]
+[ext_resource type="Script" uid="uid://wkegnvig2ilc" path="res://scripts/level_theme.gd" id="2_e0hg0"]
+
+[node name="levelTheme" type="AudioStreamPlayer" unique_id=14651921]
+stream = ExtResource("1_nm4u5")
+volume_db = -40.0
+autoplay = true
+script = ExtResource("2_e0hg0")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

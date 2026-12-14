@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ctn0nj6keaswa"]
 
-[ext_resource type="Texture2D" uid="uid://epudjjvncvrh" path="res://assets/sprites/other animations/dive orb/000_IMG_0706.png" id="1_qdljv"]
-[ext_resource type="Texture2D" uid="uid://d4any842uauy2" path="res://assets/sprites/other animations/dive orb/001_IMG_0707.png" id="2_bgxiv"]
-[ext_resource type="Texture2D" uid="uid://kt1gtu7kqj6x" path="res://assets/sprites/other animations/dive orb/002_IMG_0708.png" id="3_jhbgy"]
+[ext_resource type="Texture2D" uid="uid://ch5xbmx8vovdw" path="res://assets/sprites/other animations/dive orb/000_IMG_0706.png" id="1_qdljv"]
+[ext_resource type="Texture2D" uid="uid://cdxfw3cm4jesg" path="res://assets/sprites/other animations/dive orb/001_IMG_0707.png" id="2_bgxiv"]
+[ext_resource type="Texture2D" uid="uid://xvv3nedf51u6" path="res://assets/sprites/other animations/dive orb/002_IMG_0708.png" id="3_jhbgy"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qyj8n"]
 animations = [{
@@ -25,15 +25,15 @@ animations = [{
 radius = 20.0
 
 [node name="diveOrb" type="AnimatedSprite2D" unique_id=1394049339]
-scale = Vector2(0.07, 0.07)
+scale = Vector2(0.14, 0.14)
 sprite_frames = SubResource("SpriteFrames_qyj8n")
 autoplay = "default"
-frame_progress = 0.7381267
-offset = Vector2(-50, 25)
+frame_progress = 0.57938075
+offset = Vector2(-25, 12.5)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1944855075]
 metadata/diveOrb = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1670661197]
-scale = Vector2(20, 20)
+scale = Vector2(10, 10)
 shape = SubResource("CircleShape2D_qyj8n")

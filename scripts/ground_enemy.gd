@@ -8,6 +8,9 @@ extends CharacterBody2D
 @onready var pivot: Node = $pivot
 @onready var hitbox: CollisionShape2D = $pivot/hitbox/CollisionShape2D
 @onready var hurtbox: Area2D = $hurtbox
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var punch: AudioStreamPlayer2D = $punch
+@onready var death: AudioStreamPlayer2D = $death
 
 const SPEED = 100
 
@@ -26,6 +29,8 @@ var dead = false
 
 var spawned = false
 func _ready() -> void:
+	if [1, 2].pick_random() == 1: switchDirection()
+	
 	animation_player.play("spawn")
 	await animation_player.animation_finished
 	spawned = true
@@ -66,7 +71,11 @@ func attack():
 	
 	if not dead: animated_sprite.play("attack") # if not dead is probably unneccesary for this line, but better to be safe than sorry
 	await get_tree().create_timer(0.2).timeout # windup time
-	if not dead: hitbox.set_deferred("disabled", false)
+	if not dead:
+		hitbox.set_deferred("disabled", false)
+		punch.pitch_scale = 1 + randf_range(-0.1, 0.1)
+		punch.volume_db = -5 + randf_range(-3, 3)
+		punch.play()
 	await get_tree().create_timer(0.4).timeout # attacking time
 	hitbox.set_deferred("disabled", true)
 	if animated_sprite.is_playing(): await animated_sprite.animation_finished
@@ -86,9 +95,17 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 			invincible = false).call()
 		
 		if health <= 0 and not dead: die(); return
-		animation_player.play("hurt")
+		if not dead:
+			animation_player.play("hurt")
+			audio_stream_player_2d.pitch_scale = 1 + randf_range(-0.1, 0.1)
+			audio_stream_player_2d.volume_db = -10 + randf_range(-3, 3)
+			audio_stream_player_2d.play()
 
 func die():
 	dead = true
 	animation_player.play("death")
 	animated_sprite.play("death")
+	
+	death.volume_db = -10 + randf_range(-3, 3)
+	death.pitch_scale = 1 + randf_range(-0.1, 0.1)
+	death.play()

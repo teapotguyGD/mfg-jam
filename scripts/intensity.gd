@@ -23,31 +23,34 @@ var value = 1
 var shaderTween: Tween
 var overdrive = false
 
-func _on_game_energy_drink_collected() -> void:
-	value += 1
+func _on_game_energy_drink_collected(magnitude) -> void:
+	value += magnitude
 	updateUI()
 
 func updateUI():
 	set_meta("value", value)
-	if value <= 11: # maybe 12
-		numberUI.texture = load(numbers[value])
-	#print("Value: ", value, " | Overdrive: ", overdrive)
-	if value == 10: # 10-11
+	var usedValue = value
+	if usedValue > 11: usedValue = 11
+	
+	if usedValue <= 11: # maybe 12
+		numberUI.texture = load(numbers[usedValue])
+	#print("Value: ", usedValue, " | Overdrive: ", overdrive)
+	if usedValue >= 10: # 10-11
 		fuelUI.play("10")
-	elif value == 8: # 8-9
+	elif usedValue == 8: # 8-9
 		fuelUI.play("8")
-	elif value == 6: # 6-7
+	elif usedValue == 6: # 6-7
 		fuelUI.play("6")
-	elif value == 4: # 4-5
+	elif usedValue == 4: # 4-5
 		fuelUI.play("4")
-	elif value == 2: # 2-3
+	elif usedValue == 2: # 2-3
 		fuelUI.play("2")
 	else: # 0-1
 		pass
 	
-	if value >= 11:
+	if usedValue >= 11:
 		overdrive = true
-		#print("ACTIVATING 11 MODE")
+		overdrive_shader.visible = true
 		if shaderTween and shaderTween.is_valid():
 			shaderTween.kill()
 		
@@ -58,6 +61,7 @@ func updateUI():
 	else:
 		if overdrive == false: return
 		overdrive = false
+		overdrive_shader.visible = false
 		#print("DEACTIVATING 11 MODE - value: ", value)
 		if shaderTween and shaderTween.is_valid():
 			shaderTween.kill()

@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qey6dqgl3swk"
-path.s3tc="res://.godot/imported/run000.png-bae77056903c30bee6047bd5bc3797e7.s3tc.ctex"
+uid="uid://b4mpfhf4vamvo"
+path="res://.godot/imported/run000.png-bae77056903c30bee6047bd5bc3797e7.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/sprites/player/run/run000.png"
-dest_files=["res://.godot/imported/run000.png-bae77056903c30bee6047bd5bc3797e7.s3tc.ctex"]
+dest_files=["res://.godot/imported/run000.png-bae77056903c30bee6047bd5bc3797e7.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

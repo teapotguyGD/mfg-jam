@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://l3wxq6wreeye"]
 
 [ext_resource type="Script" uid="uid://lnft7a2fl2mu" path="res://scripts/basic_enemy.gd" id="1_cuegt"]
-[ext_resource type="Texture2D" uid="uid://b8if6ja30ma82" path="res://assets/sprites/other animations/basic enemy death/basicEnemyDeath000.png" id="2_t8y08"]
-[ext_resource type="Texture2D" uid="uid://dds4gik7kldik" path="res://assets/sprites/other animations/basic enemy death/basicEnemyDeath001.png" id="3_1fmce"]
-[ext_resource type="Texture2D" uid="uid://cynps4432gqq3" path="res://assets/sprites/other animations/basic enemy death/basicEnemyDeath002.png" id="4_20fnc"]
-[ext_resource type="Texture2D" uid="uid://bfbgr16ok82j8" path="res://assets/sprites/other animations/basic enemy death/basicEnemyDeath003.png" id="5_ma15o"]
-[ext_resource type="Texture2D" uid="uid://bqek24y5ai2cv" path="res://assets/sprites/other animations/basic enemy death/basicEnemyDeath004.png" id="6_whbp3"]
-[ext_resource type="Texture2D" uid="uid://clmecoltidj5k" path="res://assets/sprites/groundDeath005.png" id="7_rk267"]
-[ext_resource type="Texture2D" uid="uid://cm5er43aro0ix" path="res://assets/sprites/other animations/basic enemy walk/basicEnemyWalk000.png" id="8_iehuf"]
-[ext_resource type="Texture2D" uid="uid://cne7rthldnbwk" path="res://assets/sprites/other animations/basic enemy walk/basicEnemyWalk001.png" id="9_wjmwl"]
-[ext_resource type="Texture2D" uid="uid://b76c8be7n6x5t" path="res://assets/sprites/other animations/basic enemy walk/basicEnemyWalk002.png" id="10_c3qre"]
-[ext_resource type="Texture2D" uid="uid://bvtb0xq80hp4p" path="res://assets/sprites/other animations/basic enemy walk/basicEnemyWalk003.png" id="11_hkpv6"]
+[ext_resource type="Texture2D" uid="uid://bnr33u3wq5dw5" path="res://assets/sprites/other animations/basic enemy death/basicEnemyDeath000.png" id="2_t8y08"]
+[ext_resource type="Texture2D" uid="uid://m8fhirnjsjli" path="res://assets/sprites/other animations/basic enemy death/basicEnemyDeath001.png" id="3_1fmce"]
+[ext_resource type="Texture2D" uid="uid://b16mex5fiof2s" path="res://assets/sprites/other animations/basic enemy death/basicEnemyDeath002.png" id="4_20fnc"]
+[ext_resource type="Texture2D" uid="uid://utlpu213ng67" path="res://assets/sprites/other animations/basic enemy death/basicEnemyDeath003.png" id="5_ma15o"]
+[ext_resource type="Texture2D" uid="uid://br8dfpjxo1cy7" path="res://assets/sprites/other animations/basic enemy death/basicEnemyDeath004.png" id="6_whbp3"]
+[ext_resource type="Texture2D" uid="uid://32yeisjrw14l" path="res://assets/sprites/groundDeath005.png" id="7_rk267"]
+[ext_resource type="Texture2D" uid="uid://cwmukh4anowh6" path="res://assets/sprites/other animations/basic enemy walk/basicEnemyWalk000.png" id="8_iehuf"]
+[ext_resource type="Texture2D" uid="uid://cc6f5peeq2wk" path="res://assets/sprites/other animations/basic enemy walk/basicEnemyWalk001.png" id="9_wjmwl"]
+[ext_resource type="Texture2D" uid="uid://d18pj0rlp3654" path="res://assets/sprites/other animations/basic enemy walk/basicEnemyWalk002.png" id="10_c3qre"]
+[ext_resource type="Texture2D" uid="uid://d1kgqpdui3o5t" path="res://assets/sprites/other animations/basic enemy walk/basicEnemyWalk003.png" id="11_hkpv6"]
+[ext_resource type="AudioStream" uid="uid://rd1bgxgqqq0h" path="res://assets/audio/sfx/diveEnemy.wav" id="12_1fmce"]
+[ext_resource type="AudioStream" uid="uid://bxcifrkt7fmqu" path="res://assets/audio/sfx/enemyDeath.wav" id="13_20fnc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aptn8"]
 size = Vector2(64, 64)
@@ -214,11 +216,13 @@ position = Vector2(32, 0)
 target_position = Vector2(0, 40)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="pivot" unique_id=1274915682]
-scale = Vector2(0.035, 0.035)
+scale = Vector2(0.14, 0.14)
 sprite_frames = SubResource("SpriteFrames_hdnrd")
 animation = &"death"
 autoplay = "move"
-offset = Vector2(0, -300)
+frame = 5
+frame_progress = 1.0
+offset = Vector2(20, -75)
 flip_h = true
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=80820443]
@@ -227,5 +231,11 @@ metadata/diveOrb = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=460077618]
 shape = SubResource("RectangleShape2D_2vl57")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=410628793]
+stream = ExtResource("12_1fmce")
+
+[node name="death" type="AudioStreamPlayer2D" parent="." unique_id=1612749954]
+stream = ExtResource("13_20fnc")
 
 [connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
